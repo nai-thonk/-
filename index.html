@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งปัญหาบอท – นายโถง</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c62626;--deep:#7a1a1a;--dark:#1a0505;--glow:0 0 12px rgba(255,255,255,.7);--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Prompt',sans-serif;color:#fff;background:radial-gradient(ellipse 70% 55% at 50% 85%,var(--red),var(--deep) 55%,var(--dark));background-attachment:fixed;font-weight:300}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px;min-height:100vh}
+.screen{display:none}.screen.on{display:block}
+h1,h2{font-family:'Oswald','Prompt',sans-serif;font-weight:500;text-shadow:var(--glow);margin:0 0 6px;letter-spacing:.02em}
+h2{font-size:1.5rem}
+.sub{margin:0 0 22px;opacity:.85}
+label{display:block;margin:16px 0 6px;font-weight:400}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font:inherit}
+input:focus,textarea:focus,button:focus-visible,.char:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:90px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;cursor:pointer}
+.seg button.sel{background:#fff;color:var(--deep);font-weight:500}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.btn{margin-top:22px;width:100%;padding:13px;border:0;border-radius:14px;background:#fff;color:var(--deep);font:inherit;font-weight:500;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.err{color:#ffd1d1;min-height:1.3em;margin-top:10px;font-size:.92rem}
+.msg-box{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px;line-height:1.8;margin-bottom:26px;min-height:150px}
+.apps{display:flex;justify-content:space-around;gap:16px;opacity:0;transition:opacity .8s}
+.apps.show{opacity:1}
+.app{background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.app img{width:104px;height:104px;border-radius:26px;display:block;margin:0 auto 12px;box-shadow:0 0 22px rgba(255,255,255,.35)}
+.app span{font-family:'Oswald',sans-serif;font-size:1.25rem;text-shadow:var(--glow)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+.back{background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:18px;margin-top:20px}
+.char{cursor:pointer;text-align:center;text-decoration:none;color:#fff;display:block}
+.char .pic{aspect-ratio:3/4;border-radius:26px;border:1px solid #000;background:linear-gradient(#c5eaff,#eefaff 60%,#8aa300 60%);background-size:cover;background-position:center;box-shadow:0 6px 18px rgba(0,0,0,.4);overflow:hidden}
+.char .pic{width:100%;display:block;padding:0;cursor:pointer;transition:transform .15s}
+.char .pic:hover{transform:scale(1.03)}
+.char .nm{display:block;margin-top:8px;font-size:.95rem;color:#fff;text-shadow:var(--glow);text-decoration:underline;text-underline-offset:3px}
+.char .genre{font-size:.78rem;opacity:.7;margin-top:2px}
+.b.sys{align-self:center;background:none;border:1px dashed var(--line);font-size:.82rem;text-align:center}
+.note{font-size:.85rem;opacity:.7;margin-top:18px}
+.chat{height:calc(100vh - 210px);min-height:320px;overflow-y:auto;border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:pop .25s}
+.b.them{background:rgba(255,255,255,.14);border-bottom-left-radius:4px;align-self:flex-start}
+.b.me{background:#fff;color:var(--deep);border-bottom-right-radius:4px;align-self:flex-end}
+.b small{display:block;opacity:.6;font-size:.72rem;margin-top:3px}
+.typing{opacity:.6;font-size:.85rem;align-self:flex-start}
+.send{display:flex;gap:8px;margin-top:12px}
+.send textarea{resize:none;height:48px}
+.send .btn{width:auto;margin:0;padding:0 20px}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1: ลงทะเบียน -->
+<section class="screen on" id="s-reg">
+  <h1>แจ้งปัญหาบอท</h1>
+  <p class="sub">ก่อนเริ่ม ขอช่องทางติดต่อไว้ 1 อย่าง เผื่อครีเอตเตอร์ติดต่อกลับ</p>
+  <label>เลือกช่องทางติดต่อ</label>
+  <div class="seg" id="plat">
+    <button type="button" data-p="Facebook">Facebook</button>
+    <button type="button" data-p="Gmail">Gmail</button>
+    <button type="button" data-p="Discord">Discord</button>
+    <button type="button" disabled>Instagram (ยังไม่รับ)</button>
+  </div>
+  <label for="contact" id="clabel">ลิงก์ / ที่อยู่ติดต่อ</label>
+  <input id="contact" autocomplete="off" placeholder="เลือกช่องทางก่อน">
+  <label for="nick">ชื่อเล่นที่เรียกได้</label>
+  <input id="nick" maxlength="30" placeholder="เช่น น้องมิ้นท์">
+  <div class="err" id="regErr" role="alert"></div>
+  <button class="btn" id="regBtn">ต่อไป</button>
+</section>
+
+<!-- 2: คู่มือ + แอป -->
+<section class="screen" id="s-guide">
+  <div class="msg-box"><span id="typed"></span></div>
+  <div class="apps" id="apps">
+    <button class="app" data-app="Rubii AI"><img src="https://i.postimg.cc/FFSfzK5C/mi-m-ch-x-34-20261128173835.png" alt="Rubii AI"><span>RUBII AI</span></button>
+    <button class="app" data-app="Puean AI"><img src="https://i.postimg.cc/zGz3xSLg/mi-m-ch-x-34-20261128174039.png" alt="Puean AI"><span>PUEAN AI</span></button>
+  </div>
+</section>
+
+<!-- 3: ตัวละคร -->
+<section class="screen" id="s-chars">
+  <div class="top">
+    <button class="back" data-go="s-guide">← กลับ</button>
+  </div>
+  <h2>CHARACTER FOR NAITHONG</h2>
+  <p class="sub" id="appName"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">กดที่รูป = เลือกบอทตัวที่เล่นแล้วเจอปัญหา · กดที่ชื่อ = เปิดลิงก์แชร์บอทตัวนั้น</p>
+  <button class="btn" id="toChat">กดส่งข้อความหาครีเอตเตอร์ว่าพบปัญหาอะไร</button>
+</section>
+
+<!-- 4: แชท -->
+<section class="screen" id="s-chat">
+  <div class="top">
+    <button class="back" data-go="s-chars">← กลับ</button>
+    <strong id="chatTitle">นายโถง</strong>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="send">
+    <textarea id="txt" maxlength="800" placeholder="พิมพ์ข้อความ…"></textarea>
+    <button class="btn" id="sendBtn">ส่ง</button>
+  </div>
+  <div class="err" id="chatErr" role="alert"></div>
+</section>
+
+</div>
+
+<script>
+/* ================= ตั้งค่าตรงนี้ ================= */
+const SCRIPT_URL = 'วาง_URL_Apps_Script_ที่ลงท้าย_/exec_ตรงนี้';
+const CREATOR = 'นายโถง';
+
+// ตัวละครสำรอง (ใช้เมื่อโหลดจากชีต Characters ไม่ได้) — ปกติเพิ่ม/ลบ/แก้ในชีต Characters
+const CHARACTERS = {
+  'Rubii AI': [
+    { name: 'ตัวละคร 1', genre: 'แนวโรแมนติก', img: '', link: '' },
+    { name: 'ตัวละคร 2', genre: 'แนวแฟนตาซี', img: '', link: '' },
+    { name: 'ตัวละคร 3', genre: 'แนวแฟนตาซี', img: '', link: '' }
+  ],
+  'Puean AI': [
+    { name: 'ตัวละคร 1', genre: 'แนวโรแมนติก', img: '', link: '' },
+    { name: 'ตัวละคร 2', genre: 'แนวแฟนตาซี', img: '', link: '' },
+    { name: 'ตัวละคร 3', genre: 'แนวแฟนตาซี', img: '', link: '' }
+  ]
+};
+
+const GUIDE_TEXT = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
+const GREET = [
+  'สวัสดีครับ ผมนายโถง คุณมีตรงไหนสงสัยบอทตัวนี้ตรงไหนหรือตัวนี้มีปัญหาอะไร สามารถพิมพ์มาได้เลยนะครับ',
+  'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ'
+];
+const POLL_MS = 8000;      // เช็คคำตอบใหม่ทุกกี่ ms
+const COOLDOWN_MS = 4000;  // กันสแปม: ส่งได้ทุกกี่ ms
+/* ================================================= */
+
+const $ = s => document.querySelector(s);
+const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+let user = null, currentApp = '', currentChar = '', seenReplies = new Set(), lastSend = 0, pollTimer = null, greeted = false;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0,0);
+  if (id !== 's-chat') { clearInterval(pollTimer); pollTimer = null; }
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+
+function post(payload){
+  return fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+}
+
+/* ---------- 1: ลงทะเบียน ---------- */
+let platform = '';
+const hints = {
+  Facebook: ['ลิงก์ Facebook', 'https://facebook.com/ชื่อคุณ'],
+  Gmail: ['อีเมล Gmail', 'name@gmail.com'],
+  Discord: ['ชื่อผู้ใช้ หรือลิงก์ Discord', 'username หรือ https://discord.com/users/…']
+};
+document.querySelectorAll('#plat button[data-p]').forEach(b => b.onclick = () => {
+  platform = b.dataset.p;
+  document.querySelectorAll('#plat button').forEach(x => x.classList.toggle('sel', x === b));
+  $('#clabel').textContent = hints[platform][0];
+  $('#contact').placeholder = hints[platform][1];
+  $('#contact').focus();
+});
+
+function validContact(p, v){
+  if (p === 'Facebook') return /^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.com|fb\.me)\/\S+/i.test(v);
+  if (p === 'Gmail') return /^[a-z0-9._%+-]+@(gmail|googlemail)\.com$/i.test(v);
+  if (p === 'Discord') return v.length >= 2 && !/instagram\.com/i.test(v);
+  return false;
+}
+
+$('#regBtn').onclick = async () => {
+  const contact = $('#contact').value.trim(), nick = $('#nick').value.trim(), err = $('#regErr');
+  err.textContent = '';
+  if (!platform) return err.textContent = 'เลือกช่องทางติดต่อ 1 อย่างก่อนนะครับ';
+  if (!contact) return err.textContent = 'ใส่ลิงก์หรือที่อยู่ติดต่อด้วยครับ';
+  if (!validContact(platform, contact)) return err.textContent = platform === 'Gmail' ? 'ต้องเป็นอีเมล @gmail.com' : platform === 'Facebook' ? 'ลิงก์ Facebook ต้องขึ้นต้นด้วย facebook.com/…' : 'ตรวจสอบข้อมูล Discord อีกครั้งครับ';
+  if (!nick) return err.textContent = 'ใส่ชื่อเล่นที่เราเรียกได้ด้วยครับ';
+  const btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+  const sid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  try { await post({ type:'register', sid, platform, contact, nick }); }
+  catch(e){ err.textContent = 'ส่งข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งครับ'; btn.disabled = false; btn.textContent = 'ต่อไป'; return; }
+  user = { sid, platform, contact, nick };
+  store.set('naithong_user', JSON.stringify(user));
+  btn.disabled = false; btn.textContent = 'ต่อไป';
+  startGuide();
+};
+
+/* ---------- 2: คู่มือ ---------- */
+function startGuide(){
+  show('s-guide');
+  const el = $('#typed'), apps = $('#apps');
+  el.textContent = ''; apps.classList.remove('show');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { el.textContent = GUIDE_TEXT; apps.classList.add('show'); return; }
+  let i = 0;
+  const t = setInterval(() => {
+    el.textContent = GUIDE_TEXT.slice(0, ++i);
+    if (i >= GUIDE_TEXT.length) { clearInterval(t); apps.classList.add('show'); }
+  }, 28);
+}
+document.querySelectorAll('.app').forEach(b => b.onclick = () => openApp(b.dataset.app));
+
+/* ---------- 3: ตัวละคร (เฉพาะแอปที่เลือก) ---------- */
+async function loadCharacters(app){
+  if (SCRIPT_URL.startsWith('http')) {
+    try {
+      const r = await fetch(SCRIPT_URL + '?action=characters&app=' + encodeURIComponent(app));
+      const d = await r.json();
+      if (Array.isArray(d.characters)) return d.characters;
+    } catch(e){}
+  }
+  return CHARACTERS[app] || [];
+}
+async function openApp(app){
+  currentApp = app;
+  $('#appName').textContent = app;
+  const grid = $('#grid');
+  grid.innerHTML = '<p class="note">กำลังโหลดตัวละคร…</p>';
+  show('s-chars');
+  const list = await loadCharacters(app);
+  grid.innerHTML = '';
+  if (!list.length) grid.innerHTML = '<p class="note">ยังไม่มีตัวละครในแอปนี้</p>';
+  list.forEach(c => {
+    const card = document.createElement('div'); card.className = 'char';
+    const pic = document.createElement('button'); pic.type = 'button'; pic.className = 'pic';
+    pic.setAttribute('aria-label', 'แจ้งปัญหาเกี่ยวกับ ' + c.name);
+    if (c.img && /^https?:\/\//i.test(c.img)) pic.style.backgroundImage = `url("${c.img.replace(/"/g,'%22')}")`;
+    pic.onclick = () => openChat(c);
+    let nm;
+    if (c.link && /^https?:\/\//i.test(c.link)) { nm = document.createElement('a'); nm.href = c.link; nm.target = '_blank'; nm.rel = 'noopener noreferrer'; }
+    else { nm = document.createElement('span'); nm.style.textDecoration = 'none'; }
+    nm.className = 'nm'; nm.textContent = c.name;
+    const gn = document.createElement('div'); gn.className = 'genre'; gn.textContent = c.genre || '';
+    card.append(pic, nm, gn); grid.append(card);
+  });
+}
+$('#toChat').onclick = () => openChat(null);
+
+/* ---------- 4: แชทกับครีเอตเตอร์ ---------- */
+const chat = $('#chat');
+function bubble(text, who, extra){
+  const d = document.createElement('div'); d.className = 'b ' + who; d.textContent = text;
+  if (extra) { const s = document.createElement('small'); s.textContent = extra; d.append(s); }
+  chat.append(d); chat.scrollTop = chat.scrollHeight; return d;
+}
+function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function openChat(c){
+  currentChar = c ? c.name : '';
+  $('#chatTitle').textContent = CREATOR + ' · ' + currentApp + (currentChar ? ' · ' + currentChar : '');
+  show('s-chat');
+  if (currentChar) bubble('คุณกำลังแจ้งปัญหาเกี่ยวกับ: ' + currentChar + (c.genre ? ' (' + c.genre + ')' : ''), 'sys');
+  if (!greeted) {
+    greeted = true; chat.innerHTML = '';
+    for (const g of GREET) {
+      const t = document.createElement('div'); t.className = 'typing'; t.textContent = CREATOR + ' กำลังพิมพ์…';
+      chat.append(t); chat.scrollTop = chat.scrollHeight;
+      await wait(1100); t.remove(); bubble(g, 'them');
+    }
+  }
+  clearInterval(pollTimer);
+  pollReplies(); pollTimer = setInterval(pollReplies, POLL_MS);
+}
+
+$('#sendBtn').onclick = sendMsg;
+$('#txt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+
+async function sendMsg(){
+  const box = $('#txt'), text = box.value.trim(), err = $('#chatErr');
+  err.textContent = '';
+  if (!text) return;
+  if (Date.now() - lastSend < COOLDOWN_MS) return err.textContent = 'รอสักครู่ก่อนส่งข้อความถัดไปนะครับ (กันสแปม)';
+  lastSend = Date.now();
+  box.value = '';
+  const b = bubble(text, 'me', 'กำลังส่ง…');
+  try {
+    await post({ type:'message', sid:user.sid, nick:user.nick, app:currentApp, character:currentChar, text });
+    b.querySelector('small').textContent = 'ส่งแล้ว';
+  } catch(e){ b.querySelector('small').textContent = 'ส่งไม่สำเร็จ'; }
+}
+
+async function pollReplies(){
+  if (!user || !SCRIPT_URL.startsWith('http')) return;
+  try {
+    const r = await fetch(SCRIPT_URL + '?sid=' + encodeURIComponent(user.sid));
+    const data = await r.json();
+    (data.replies || []).sort((a,b) => a.at - b.at).forEach(x => {
+      if (seenReplies.has(x.id)) return;
+      seenReplies.add(x.id); bubble(x.a, 'them', CREATOR);
+    });
+  } catch(e){ /* เงียบไว้ แล้วลองใหม่รอบหน้า */ }
+}
+
+/* กลับมาแล้วไม่ต้องกรอกซ้ำ */
+try {
+  const saved = JSON.parse(store.get('naithong_user') || 'null');
+  if (saved && saved.sid) { user = saved; startGuide(); }
+} catch(e){}
+</script>
+</body>
+</html>
