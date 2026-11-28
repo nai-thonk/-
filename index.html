@@ -630,7 +630,7 @@ function renderHistoryRail(){
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'hist-item' + (k === activeKey ? ' active' : '');
-    btn.innerHTML = `${rm.char}<small>${rm.app} · ${rm.msgs.length} ข้อความ</small>`;
+    btn.innerHTML = `${esc(rm.char)}<small>${esc(rm.app)} · ${rm.msgs.length} ข้อความ</small>`;
     btn.onclick = () => openRoom(rm.app, rm.char, rm.genre);
     listEl.append(btn);
   });
@@ -777,7 +777,7 @@ async function pollReplies(){
     if (changed) {
       saveRooms();
       if ($('#s-chat').classList.contains('on')) {
-            btn.innerHTML = `${esc(rm.char)}<small>${esc(rm.app)} · ${rm.msgs.length} ข้อความ</small>`;
+        renderHistoryRail();
         renderCurrentRoom();
       }
     }
@@ -788,14 +788,15 @@ const adminPass = new URLSearchParams(location.search).get('admin');
 let activeThread = null;
 let selectedAdminMsg = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 async function loadAdmin(){
   show('s-admin');
   const box = $('#adminList');
   box.innerHTML = 'กำลังโหลดข้อความ…';
   try {
-    const r = await fetch(SCRIPT_URL + '?action=admin_list&key=' + encodeURIComponent(adminPass));
+    const r = await fetch(SCRIPT_URL + '?action=admin_list&key=' + encodeURIComponent(adminPass || ''));
     const d = await r.json();
-        if (d.error) { box.innerHTML = '<p class="err">รหัสผ่านแอดมินไม่ถูกต้อง</p>'; return; }
+    if (d.error) { box.innerHTML = '<p class="err">รหัสผ่านแอดมินไม่ถูกต้อง</p>'; return; }
     if (!Array.isArray(d.threads)) { box.innerHTML = '<p class="err">Apps Script ยังเป็นเวอร์ชันเก่า ให้ Deploy เป็น New version ก่อน</p>'; return; }
     if (!d.threads.length) { box.innerHTML = '<p class="note">ยังไม่มีข้อความจากผู้เล่น</p>'; return; }
     box.innerHTML = '';
@@ -807,16 +808,6 @@ async function loadAdmin(){
         <div>
           <strong>${esc(th.nick)}</strong> <small style="opacity:.7">(${esc(th.platform)}: ${esc(th.contact)})</small>
           <div style="font-size:.86rem;opacity:.88;margin-top:4px">[${esc(last.app)} · ${esc(last.char || 'ทั่วไป')}] ${esc(last.q)}</div>
-          <small style="opacity:.62">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${fmtTime(last.sentAt)}</small>
-        </div>
-        ${th.unread ? '<span class="badge">รอตอบ ' + th.unread + '</span>' : '<span style="opacity:.55;font-size:.8rem">ตอบครบแล้ว</span>'}
-      `;
-      div.onclick = () => openAdminChat(th);
-      box.append(div);
-    });
-        <div>
-          <strong>${th.nick}</strong> <small style="opacity:.7">(${th.platform}: ${th.contact})</small>
-          <div style="font-size:.86rem;opacity:.88;margin-top:4px">[${last.app} · ${last.char || 'ทั่วไป'}] ${last.q}</div>
           <small style="opacity:.62">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${fmtTime(last.sentAt)}</small>
         </div>
         ${th.unread ? '<span class="badge">รอตอบ ' + th.unread + '</span>' : '<span style="opacity:.55;font-size:.8rem">ตอบครบแล้ว</span>'}
@@ -888,7 +879,7 @@ $('#adminSendBtn').onclick = async () => {
   try { await postJson({ type:'admin_reply', key:adminPass, row:target.row, reply:txt }); } catch(e){}
   await new Promise(r => setTimeout(r, 1500));
   try {
-    const r = await fetch(SCRIPT_URL + '?action=admin_list&key=' + encodeURIComponent(adminPass));
+    const r = await fetch(SCRIPT_URL + '?action=admin_list&key=' + encodeURIComponent(adminPass || ''));
     const d = await r.json();
     const th = (d.threads || []).find(t => t.sid === activeThread.sid);
     const m = th && th.msgs.find(x => x.row === target.row);
@@ -904,6 +895,24 @@ $('#adminSendBtn').onclick = async () => {
   } catch(e){ hint.textContent = '✗ ตรวจสอบผลไม่สำเร็จ ลองรีเฟรชหน้า'; }
   btn.disabled = false;
 };
+
+$('#adminRefresh').onclick = loadAdmin;
+$('#adminBack').onclick = () => show('s-admin');
+
+// เริ่มต้นระบบ
+updateLoginUI();
+if (adminPass !== null) {
+  loadAdmin();
+} else {
+  try {
+    const saved = JSON.parse(store.get('naithong_acc_v3') || 'null');
+    if (saved && saved.sid) {
+      user = saved;
+      loadRooms();
+      startGuide();
+    }
+  } catch(e){}
+}
 </script>
 </body>
 </html>
