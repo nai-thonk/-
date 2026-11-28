@@ -40,6 +40,7 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{outline:2px 
 .char .pic{width:100%;display:block;padding:0;cursor:pointer;transition:transform .15s}
 .char .pic:hover{transform:scale(1.03)}
 .char .nm{display:block;margin-top:8px;font-size:.95rem;color:#fff;text-shadow:var(--glow);text-decoration:underline;text-underline-offset:3px}
+.char .added{font-size:.72rem;opacity:.7;margin-bottom:6px}
 .char .genre{font-size:.78rem;opacity:.7;margin-top:2px}
 .b.sys{align-self:center;background:none;border:1px dashed var(--line);font-size:.82rem;text-align:center}
 .note{font-size:.85rem;opacity:.7;margin-top:18px}
@@ -162,7 +163,7 @@ function post(payload){
 let platform = '';
 const hints = {
   Facebook: ['ลิงก์ Facebook', 'https://facebook.com/ชื่อคุณ'],
-  Gmail: ['อีเมล Gmail', 'name@gmail.com'],
+  Gmail: ['ชื่อ Gmail (พิมพ์แค่ชื่อก็ได้)', 'เช่น somchai123 หรือ somchai123@gmail.com'],
   Discord: ['ชื่อผู้ใช้ หรือลิงก์ Discord', 'username หรือ https://discord.com/users/…']
 };
 document.querySelectorAll('#plat button[data-p]').forEach(b => b.onclick = () => {
@@ -175,18 +176,19 @@ document.querySelectorAll('#plat button[data-p]').forEach(b => b.onclick = () =>
 
 function validContact(p, v){
   if (p === 'Facebook') return /^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.com|fb\.me)\/\S+/i.test(v);
-  if (p === 'Gmail') return /^[a-z0-9._%+-]+@(gmail|googlemail)\.com$/i.test(v);
+  if (p === 'Gmail') return /^[a-z0-9.]{3,40}(@(gmail|googlemail)\.com)?$/i.test(v);
   if (p === 'Discord') return v.length >= 2 && !/instagram\.com/i.test(v);
   return false;
 }
 
 $('#regBtn').onclick = async () => {
-  const contact = $('#contact').value.trim(), nick = $('#nick').value.trim(), err = $('#regErr');
+  let contact = $('#contact').value.trim(); const nick = $('#nick').value.trim(), err = $('#regErr');
   err.textContent = '';
   if (!platform) return err.textContent = 'เลือกช่องทางติดต่อ 1 อย่างก่อนนะครับ';
   if (!contact) return err.textContent = 'ใส่ลิงก์หรือที่อยู่ติดต่อด้วยครับ';
-  if (!validContact(platform, contact)) return err.textContent = platform === 'Gmail' ? 'ต้องเป็นอีเมล @gmail.com' : platform === 'Facebook' ? 'ลิงก์ Facebook ต้องขึ้นต้นด้วย facebook.com/…' : 'ตรวจสอบข้อมูล Discord อีกครั้งครับ';
+  if (!validContact(platform, contact)) return err.textContent = platform === 'Gmail' ? 'ใส่ชื่อ Gmail เป็นตัวอักษรอังกฤษ/ตัวเลข (ไม่ต้องใส่ @gmail.com ก็ได้)' : platform === 'Facebook' ? 'ลิงก์ Facebook ต้องขึ้นต้นด้วย facebook.com/…' : 'ตรวจสอบข้อมูล Discord อีกครั้งครับ';
   if (!nick) return err.textContent = 'ใส่ชื่อเล่นที่เราเรียกได้ด้วยครับ';
+  if (platform === 'Gmail' && !contact.includes('@')) contact += '@gmail.com';
   const btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
   const sid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
   try { await post({ type:'register', sid, platform, contact, nick }); }
@@ -243,6 +245,11 @@ async function openApp(app){
     else { nm = document.createElement('span'); nm.style.textDecoration = 'none'; }
     nm.className = 'nm'; nm.textContent = c.name;
     const gn = document.createElement('div'); gn.className = 'genre'; gn.textContent = c.genre || '';
+    if (c.added) {
+      const ad = document.createElement('div'); ad.className = 'added';
+      ad.textContent = 'เพิ่มเมื่อ ' + new Date(c.added).toLocaleString('th-TH', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Bangkok' }) + ' น.';
+      card.append(ad);
+    }
     card.append(pic, nm, gn); grid.append(card);
   });
 }
@@ -284,11 +291,13 @@ async function sendMsg(){
   if (Date.now() - lastSend < COOLDOWN_MS) return err.textContent = 'รอสักครู่ก่อนส่งข้อความถัดไปนะครับ (กันสแปม)';
   lastSend = Date.now();
   box.value = '';
-  const b = bubble(text, 'me', 'กำลังส่ง…');
+  const when = new Date().toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit', timeZone:'Asia/Bangkok' });
+  const tag = (currentChar || currentApp) + ' · ' + when + ' น.';
+  const b = bubble(text, 'me', tag + ' · กำลังส่ง…');
   try {
     await post({ type:'message', sid:user.sid, nick:user.nick, app:currentApp, character:currentChar, text });
-    b.querySelector('small').textContent = 'ส่งแล้ว';
-  } catch(e){ b.querySelector('small').textContent = 'ส่งไม่สำเร็จ'; }
+    b.querySelector('small').textContent = tag + ' · ส่งแล้ว';
+  } catch(e){ b.querySelector('small').textContent = tag + ' · ส่งไม่สำเร็จ'; }
 }
 
 async function pollReplies(){
