@@ -193,10 +193,10 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
 <body>
 <div class="wrap">
 
-<!-- 1: สมัคร / Log in ล็อกบัญชีด้วยอีเมล + รหัสผ่าน -->
+<!-- 1: สมัคร / Log in ล็อกบัญชีด้วยอีเมล + รหัสผ่านเดิมเท่านั้น -->
 <section class="screen on" id="s-reg">
   <h1>แจ้งปัญหาบอท</h1>
-  <p class="sub">ล็อกบัญชีด้วยอีเมลและรหัสผ่าน เพื่อเก็บประวัติแชทไม่ให้ปนกับคนอื่นและจำข้อความได้ตลอด</p>
+  <p class="sub">ล็อกบัญชีด้วยอีเมลและรหัสผ่านเดิมเท่านั้น บัญชีที่สมัครแล้วห้ามสมัครซ้ำและต้องใช้รหัสเดิมเสมอ</p>
 
   <div class="login-bar">
     <span id="loginPrompt">คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้</span>
@@ -207,7 +207,7 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
   <input id="email" type="email" autocomplete="email" placeholder="เช่น name@gmail.com">
 
   <label for="pass">รหัสผ่าน / PIN ล็อกบัญชี (อย่างน้อย 4 ตัวอักษร) *</label>
-  <input id="pass" type="password" autocomplete="current-password" placeholder="ตั้งหรือกรอกรหัสผ่านของบัญชีคุณ">
+  <input id="pass" type="password" autocomplete="current-password" placeholder="ตั้งรหัสผ่านใหม่ หรือกรอกรหัสผ่านเดิม">
 
   <div id="regOnlyFields">
     <label>ช่องทางติดต่อกลับเพิ่มเติม (ไม่บังคับกรอกลิงก์)</label>
@@ -320,7 +320,7 @@ const CHARACTERS = {
 };
 
 const GUIDE_TEXT = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
-const POLL_MS = 7000;
+const POLL_MS = 5000;
 const COOLDOWN_MS = 3000;
 
 const $ = s => document.querySelector(s);
@@ -366,8 +366,8 @@ async function postJson(payload){
 
 function updateLoginUI(){
   $('#loginPrompt').textContent = isLoginMode
-    ? 'กำลังเข้าสู่บัญชีเดิมที่ล็อกไว้ กรอกอีเมลและรหัสผ่านของคุณ'
-    : 'คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้';
+    ? 'กำลังเข้าสู่บัญชีเดิมที่ล็อกไว้ กรอกอีเมลและรหัสผ่านเดิมของคุณ'
+    : 'คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้ (อีเมลซ้ำสมัครใหม่ไม่ได้)';
   $('#toggleLoginBtn').textContent = isLoginMode ? 'กลับไปหน้าสมัครใหม่' : 'Log in เข้าบัญชีเดิม';
   $('#regBtn').textContent = isLoginMode ? 'Log in เข้าบัญชีเดิม' : 'สมัครและล็อกบัญชี';
   $('#regOnlyFields').style.display = isLoginMode ? 'none' : 'block';
@@ -416,10 +416,21 @@ $('#regBtn').onclick = async () => {
       }
       user = d.user;
     } else {
-      await postJson({ type:'register', email, pass, platform, nick });
-      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
-      const hex = [...new Uint8Array(digest)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
-      user = { sid: 'acc_' + hex, email, nick, platform };
+      const regUrl = `${SCRIPT_URL}?action=register_check&email=${encodeURIComponent(email)}&pass=${encodeURIComponent(pass)}&platform=${encodeURIComponent(platform)}&nick=${encodeURIComponent(nick)}&t=${Date.now()}`;
+      const r = await fetch(regUrl);
+      const d = await r.json();
+      if (!d || !d.ok) {
+        err.textContent = (d && d.error) || 'อีเมลนี้ถูกสมัครไปแล้ว กรุณาใช้โหมด Log in และรหัสผ่านเดิม';
+        btn.disabled = false;
+        updateLoginUI();
+        return;
+      }
+      user = {
+        sid: d.sid,
+        email: d.email || email,
+        nick: d.nick || nick,
+        platform: d.platform || platform
+      };
     }
 
     store.set('naithong_locked_acc', JSON.stringify(user));
@@ -693,7 +704,7 @@ async function syncHistoryFromSheet(){
   try {
     const r = await fetch(`${SCRIPT_URL}?sid=${encodeURIComponent(user.sid)}&t=${Date.now()}`);
     const data = await r.json();
-    const list = data.replies || [];
+    const list = Array.isArray(data.replies) ? data.replies : [];
     let changed = false;
 
     list.forEach(item => {
@@ -707,12 +718,12 @@ async function syncHistoryFromSheet(){
 
       let target = item.msgId ? rooms[key].msgs.find(x => x.id === item.msgId) : null;
       if (!target && item.q) {
-        target = rooms[key].msgs.find(x => x.q === item.q && (!x.a || x.a === item.a));
+        target = rooms[key].msgs.find(x => x.q === item.q && x.a !== item.a);
       }
 
       if (!target && item.q) {
         rooms[key].msgs.push({
-          id: item.id || ('h_' + Math.random()),
+          id: item.msgId || item.id || ('h_' + Math.random()),
           q: item.q,
           qAt: item.qAt || Date.now(),
           a: item.a || '',
@@ -720,11 +731,16 @@ async function syncHistoryFromSheet(){
           status: item.a ? 'ตอบกลับแล้ว' : 'ส่งแล้ว'
         });
         changed = true;
-      } else if (target && item.a && target.a !== item.a) {
-        target.a = item.a;
-        target.aAt = item.at || Date.now();
-        target.status = 'ตอบกลับแล้ว';
-        changed = true;
+      } else if (target) {
+        if (item.a && target.a !== item.a) {
+          target.a = item.a;
+          target.aAt = item.at || Date.now();
+          target.status = 'ตอบกลับแล้ว';
+          changed = true;
+        } else if (!item.a && target.status === 'กำลังส่ง…') {
+          target.status = 'ส่งแล้ว';
+          changed = true;
+        }
       }
     });
 
