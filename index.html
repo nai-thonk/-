@@ -3,873 +3,962 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แจ้งปัญหาบอท – นายโถง</title>
-<link href="https://script.google.com/macros/s/AKfycbz7Qzhu8QlTBCdtXP7iYw7yn1NAKG9SP1_gfgQB9lYDcohkeu1ZyiB8F9tnHIdekG4cww/exec">
+<title>NAITHONG · ศูนย์แจ้งปัญหา & พูดคุยระบบบอท</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#c62626;
-  --deep:#6e1414;
-  --dark:#160404;
-  --glow:0 0 14px rgba(255,255,255,.65);
-  --card:rgba(255,255,255,.07);
-  --card-hover:rgba(255,255,255,.13);
-  --line:rgba(255,255,255,.22)
+  --bg-1:#0d0203;
+  --bg-2:#2c0609;
+  --crimson:#b81d24;
+  --crimson-bright:#ff3b47;
+  --glass:rgba(20,5,7,.72);
+  --card:rgba(255,255,255,.06);
+  --card-hover:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.16);
+  --border-glow:rgba(255,80,90,.55);
+  --text:#fff5f5;
+  --muted:rgba(255,235,235,.68);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{
   font-family:'Prompt',sans-serif;
-  color:#fff;
+  color:var(--text);
   background:
-    radial-gradient(circle at 50% 18%, rgba(255,95,95,.16), transparent 45%),
-    radial-gradient(ellipse 75% 60% at 50% 90%, var(--red), var(--deep) 55%, var(--dark));
+    radial-gradient(circle at 18% 15%, rgba(255,45,60,.18), transparent 40%),
+    radial-gradient(circle at 82% 85%, rgba(184,29,36,.32), transparent 50%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, #150304 100%);
   background-attachment:fixed;
-  font-weight:300
+  font-weight:300;
+  overflow-x:hidden;
 }
-.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px;min-height:100vh}
-.screen{display:none}.screen.on{display:block;animation:fadeIn .25s ease}
-h1,h2,h3{font-family:'Oswald','Prompt',sans-serif;font-weight:500;text-shadow:var(--glow);margin:0 0 6px;letter-spacing:.02em}
-h2{font-size:1.5rem}
-.sub{margin:0 0 18px;opacity:.85;line-height:1.6}
-label{display:block;margin:14px 0 6px;font-weight:400}
-input,textarea{
-  width:100%;padding:12px 14px;border-radius:12px;
-  border:1px solid var(--line);background:rgba(0,0,0,.35);
-  color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s
+.shell{max-width:980px;margin:0 auto;padding:24px 16px 72px;min-height:100vh}
+.screen{display:none}
+.screen.on{display:block;animation:slideUp .32s cubic-bezier(.2,.8,.2,1)}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(255,59,71,.14);border:1px solid var(--border-glow);
+  font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;
 }
-input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
-  outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)
+.hero-badge span{width:8px;height:8px;border-radius:50%;background:var(--crimson-bright);box-shadow:0 0 10px var(--crimson-bright)}
+h1,h2,h3{font-family:'Oswald','Prompt',sans-serif;margin:0;letter-spacing:.03em}
+h1{font-size:2.1rem;line-height:1.15;text-shadow:0 0 24px rgba(255,59,71,.45)}
+h2{font-size:1.55rem}
+.lead{color:var(--muted);margin:8px 0 22px;line-height:1.65;font-size:.95rem}
+
+.panel{
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
 }
-.login-bar{
+
+.mode-switch{
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;
-  padding:12px 14px;margin-bottom:18px;font-size:.92rem
+  padding:14px 16px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  margin-bottom:20px;font-size:.9rem;
 }
-.login-btn{
-  padding:8px 14px;border-radius:10px;border:1px solid #fff;
-  background:#fff;color:var(--deep);font:inherit;font-weight:500;cursor:pointer
+.btn-ghost{
+  padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:.84rem;font-weight:500;
+  cursor:pointer;transition:.2s;
 }
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{
-  flex:1;min-width:95px;padding:10px;border-radius:12px;
-  border:1px solid var(--line);background:var(--card);color:#fff;
-  font:inherit;cursor:pointer;transition:.2s
+.btn-ghost:hover{background:#fff;color:var(--bg-2)}
+
+label{display:block;margin:16px 0 7px;font-weight:400;font-size:.92rem}
+.plat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.plat-btn{
+  padding:12px 8px;border-radius:14px;border:1px solid var(--border);
+  background:var(--card);color:#fff;font:inherit;font-size:.88rem;
+  cursor:pointer;transition:.2s;text-align:center;
 }
-.seg button:hover:not(:disabled){background:var(--card-hover)}
-.seg button.sel{background:#fff;color:var(--deep);font-weight:500;border-color:#fff}
-.seg button:disabled{opacity:.4;cursor:not-allowed}
-.btn{
-  margin-top:20px;width:100%;padding:13px 16px;border:0;border-radius:14px;
-  background:#fff;color:var(--deep);font:inherit;font-weight:500;
-  cursor:pointer;transition:transform .15s,box-shadow .2s
+.plat-btn:hover:not(:disabled){background:var(--card-hover);border-color:rgba(255,255,255,.4)}
+.plat-btn.sel{background:#fff;color:var(--bg-2);font-weight:600;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.35)}
+.plat-btn:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+
+input,textarea{
+  width:100%;padding:13px 16px;border-radius:14px;
+  border:1px solid var(--border);background:rgba(0,0,0,.42);
+  color:#fff;font:inherit;font-size:.95rem;transition:.2s;
 }
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,255,255,.22)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.err{color:#ffd1d1;min-height:1.3em;margin-top:10px;font-size:.92rem}
-.ok-note{color:#b9ffcf;font-size:.85rem;margin-top:8px}
-.msg-box{
-  position:relative;border:1px solid var(--line);
-  background:linear-gradient(145deg, rgba(255,255,255,.11), rgba(0,0,0,.28));
-  backdrop-filter:blur(8px);border-radius:18px;padding:22px;
-  line-height:1.85;margin-bottom:28px;min-height:120px;
-  box-shadow:0 12px 30px rgba(0,0,0,.35)
+input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,59,71,.28)}
+
+.btn-primary{
+  margin-top:22px;width:100%;padding:15px 20px;border:0;border-radius:16px;
+  background:linear-gradient(135deg, #ffffff 0%, #ffe6e8 100%);
+  color:var(--bg-2);font:inherit;font-weight:600;font-size:1rem;
+  cursor:pointer;transition:transform .18s, box-shadow .2s;
+  box-shadow:0 10px 28px rgba(255,59,71,.3);
 }
-.apps{
-  display:grid;grid-template-columns:repeat(2,minmax(140px,230px));
-  justify-content:center;gap:28px;opacity:0;transform:translateY(12px);
-  transition:opacity .65s ease, transform .65s ease
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,255,255,.35)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+
+.alert-err{color:#ff9ea3;font-size:.9rem;margin-top:12px;min-height:1.3em}
+.alert-ok{color:#9effbe;font-size:.9rem;margin-top:8px}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;font-size:.82rem;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
 }
-.apps.show{opacity:1;transform:none}
-.app{
-  background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(0,0,0,.32));
-  border:1px solid var(--line);border-radius:28px;padding:22px 16px 18px;
+
+.guide-card{
+  position:relative;padding:26px;border-radius:22px;
+  background:linear-gradient(145deg, rgba(255,59,71,.16), rgba(15,3,5,.78));
+  border:1px solid var(--border-glow);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);
+  margin-bottom:30px;min-height:135px;
+}
+.guide-tag{font-size:.75rem;letter-spacing:.12em;color:#ff9ea3;text-transform:uppercase;margin-bottom:8px;display:block}
+.guide-text{font-size:1.05rem;line-height:1.9;font-weight:300}
+.cursor{display:inline-block;width:2px;height:1.1em;background:#fff;vertical-align:middle;margin-left:3px;animation:blink .8s infinite}
+
+.app-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(160px,280px));
+  justify-content:center;gap:28px;
+  opacity:0;transform:translateY(18px);pointer-events:none;
+  transition:opacity .65s ease, transform .65s ease;
+}
+.app-grid.ready{opacity:1;transform:none;pointer-events:auto}
+.app-card{
+  background:linear-gradient(165deg, rgba(255,255,255,.11), rgba(15,3,5,.75));
+  border:1px solid var(--border);border-radius:30px;padding:24px 18px;
   color:#fff;font:inherit;cursor:pointer;text-align:center;
-  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-  box-shadow:0 10px 26px rgba(0,0,0,.38)
+  transition:transform .28s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
+  box-shadow:0 14px 35px rgba(0,0,0,.48);
 }
-.app:hover{
-  transform:translateY(-6px) scale(1.02);
-  border-color:rgba(255,255,255,.55);
-  box-shadow:0 16px 34px rgba(0,0,0,.5), 0 0 24px rgba(255,90,90,.28)
+.app-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  border-color:#fff;
+  box-shadow:0 22px 45px rgba(0,0,0,.65), 0 0 30px rgba(255,59,71,.38);
 }
-.app img{
-  width:160px;height:160px;object-fit:cover;border-radius:26px;
-  display:block;margin:0 auto 14px;border:1px solid rgba(255,255,255,.25);
-  box-shadow:0 8px 20px rgba(0,0,0,.45)
+.app-card img{
+  width:170px;height:170px;object-fit:cover;border-radius:28px;
+  display:block;margin:0 auto 16px;border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 10px 24px rgba(0,0,0,.55);
 }
-.app strong{display:block;font-family:'Oswald',sans-serif;font-size:1.32rem;letter-spacing:.04em;text-shadow:var(--glow)}
-.app small{display:block;opacity:.72;font-size:.78rem;margin-top:4px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
-.back{
-  background:rgba(255,255,255,.08);border:1px solid var(--line);
-  padding:7px 14px;border-radius:999px;color:#fff;font:inherit;
-  font-size:.88rem;cursor:pointer;transition:.2s
+.app-card strong{display:block;font-family:'Oswald',sans-serif;font-size:1.45rem;letter-spacing:.05em}
+.app-card span{display:block;font-size:.82rem;color:var(--muted);margin-top:5px}
+
+.char-scroller{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:20px;
+  max-height:66vh;
+  overflow-y:auto;
+  padding:4px 6px 12px 2px;
 }
-.back:hover{background:rgba(255,255,255,.18)}
-.user-pill{font-size:.82rem;opacity:.88;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px;margin-top:18px}
-.char{
-  background:var(--card);border:1px solid var(--line);border-radius:24px;
-  padding:10px;text-align:center;color:#fff;transition:transform .2s,background .2s
+.char-scroller::-webkit-scrollbar{width:7px}
+.char-scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:99px}
+
+.char-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .22s, border-color .22s, box-shadow .22s;
+  box-shadow:0 12px 30px rgba(0,0,0,.42);
 }
-.char:hover{transform:translateY(-4px);background:var(--card-hover)}
-.char .pic{
-  aspect-ratio:3/4;border-radius:18px;border:1px solid rgba(0,0,0,.45);
-  background:linear-gradient(#c5eaff,#eefaff 60%,#8aa300 60%);
+.char-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.5);box-shadow:0 18px 38px rgba(0,0,0,.6)}
+.char-poster{
+  width:100%;aspect-ratio:3/4;border-radius:18px;
+  background:linear-gradient(145deg, #3b0d11, #190406);
   background-size:cover;background-position:center;
-  box-shadow:0 6px 16px rgba(0,0,0,.38);width:100%;display:block;padding:0;cursor:pointer
+  border:1px solid rgba(255,255,255,.15);
+  position:relative;overflow:hidden;
 }
-.char .nm{
-  display:inline-block;margin-top:9px;font-size:.96rem;color:#fff;
-  text-shadow:var(--glow);text-decoration:underline;text-underline-offset:3px
+.char-genre{
+  position:absolute;bottom:10px;left:10px;
+  padding:4px 10px;border-radius:999px;font-size:.74rem;
+  background:rgba(0,0,0,.68);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);
 }
-.char .added{
-  font-size:.7rem;opacity:.85;margin-bottom:7px;
-  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);
-  padding:3px 8px;border-radius:99px;display:inline-block
+.char-title{
+  font-size:1.05rem;font-weight:500;color:#fff;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
 }
-.char .genre{font-size:.78rem;opacity:.75;margin-top:3px}
-.note{font-size:.85rem;opacity:.75;margin-top:16px;line-height:1.6}
-.chat-layout{
-  display:grid;grid-template-columns:230px 1fr;gap:14px;
-  height:calc(100vh - 210px);min-height:380px
+.char-title:hover{text-decoration:underline;color:#ffb8bc}
+.char-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
+.btn-share{
+  padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.82rem;
+  text-decoration:none;text-align:center;transition:.2s;display:block;
 }
-.history-rail{
-  border:1px solid var(--line);background:rgba(0,0,0,.32);
-  border-radius:18px;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px
+.btn-share:hover{background:rgba(255,255,255,.18)}
+.btn-ask{
+  padding:10px 12px;border-radius:12px;border:0;
+  background:#fff;color:var(--bg-2);font:inherit;font-size:.84rem;font-weight:600;
+  cursor:pointer;transition:.2s;
 }
-.history-title{font-size:.82rem;opacity:.75;font-weight:500;padding:2px 4px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
-.hist-item{
-  text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-  border-radius:12px;padding:9px 10px;color:#fff;font:inherit;font-size:.84rem;
-  cursor:pointer;transition:.18s
+.btn-ask:hover{background:#ffe3e5}
+
+.chat-wrap{
+  display:grid;grid-template-columns:240px 1fr;gap:16px;
+  height:calc(100vh - 190px);min-height:430px;
 }
-.hist-item:hover{background:rgba(255,255,255,.14)}
-.hist-item.active{background:#fff;color:var(--deep);font-weight:500;border-color:#fff}
-.hist-item small{display:block;font-size:.72rem;opacity:.72;margin-top:2px}
-.chat-main{display:flex;flex-direction:column;height:100%;min-width:0}
-.chat{
-  flex:1;overflow-y:auto;border:1px solid var(--line);
-  background:rgba(0,0,0,.28);border-radius:18px;padding:14px;
-  display:flex;flex-direction:column;gap:10px
+.room-list{
+  background:var(--glass);border:1px solid var(--border);border-radius:20px;
+  padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
 }
-.b{
-  max-width:84%;padding:10px 14px;border-radius:16px;
-  line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:pop .2s
+.room-list-head{font-size:.8rem;color:var(--muted);padding:4px 6px 8px;border-bottom:1px solid var(--border)}
+.room-tab{
+  text-align:left;padding:10px 12px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);
+  color:#fff;font:inherit;font-size:.84rem;cursor:pointer;transition:.18s;
 }
-.b.them{background:rgba(255,255,255,.15);border-bottom-left-radius:4px;align-self:flex-start}
-.b.me{background:#fff;color:var(--deep);border-bottom-right-radius:4px;align-self:flex-end}
-.b small{display:block;opacity:.68;font-size:.72rem;margin-top:4px}
-.send{display:flex;gap:8px;margin-top:10px}
-.send textarea{resize:none;height:50px}
-.send .btn{width:auto;margin:0;padding:0 20px}
-.thread{
-  border:1px solid var(--line);background:var(--card);border-radius:14px;
-  padding:14px;margin-bottom:10px;cursor:pointer;
-  display:flex;justify-content:space-between;align-items:center;gap:10px
+.room-tab:hover{background:rgba(255,255,255,.12)}
+.room-tab.active{background:#fff;color:var(--bg-2);font-weight:600;border-color:#fff}
+.room-tab small{display:block;font-size:.72rem;opacity:.72;margin-top:2px}
+
+.chat-box{
+  display:flex;flex-direction:column;height:100%;min-width:0;
+  background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:14px;
 }
-.thread:hover{background:var(--card-hover)}
-.badge{background:#fff;color:var(--deep);font-size:.75rem;font-weight:500;padding:3px 10px;border-radius:99px}
-.q-pick{
-  border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:12px;
-  padding:10px 12px;font-size:.84rem;cursor:pointer
+.chat-stream{
+  flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+  padding:6px 4px;
 }
-.q-pick.selected{border-color:#fff;background:rgba(255,255,255,.16)}
-@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media (max-width:680px){
-  .chat-layout{grid-template-columns:1fr;height:auto}
-  .history-rail{max-height:140px;flex-direction:row;overflow-x:auto;overflow-y:hidden}
-  .hist-item{min-width:140px;flex-shrink:0}
-  .chat{height:380px}
+.bubble{
+  max-width:82%;padding:12px 16px;border-radius:18px;
+  line-height:1.6;font-size:.93rem;white-space:pre-wrap;word-break:break-word;
+  animation:pop .22s ease;
 }
-@media (max-width:480px){
-  .apps{grid-template-columns:1fr 1fr;gap:14px}
-  .app img{width:112px;height:112px}
+.bubble.creator{
+  align-self:flex-start;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.16);
+  border-bottom-left-radius:4px;
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bubble.creator.reply{
+  background:linear-gradient(135deg, rgba(255,59,71,.28), rgba(255,255,255,.16));
+  border-color:var(--border-glow);
+}
+.bubble.player{
+  align-self:flex-end;
+  background:#fff;color:var(--bg-2);font-weight:400;
+  border-bottom-right-radius:4px;
+}
+.bubble small{display:block;font-size:.72rem;opacity:.68;margin-top:5px}
+
+.composer{display:flex;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.composer textarea{resize:none;height:54px;border-radius:14px}
+.composer button{
+  padding:0 22px;border-radius:14px;border:0;background:#fff;color:var(--bg-2);
+  font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.composer button:disabled{opacity:.45;cursor:not-allowed}
+
+.admin-card{
+  background:var(--glass);border:1px solid var(--border);border-radius:18px;
+  padding:16px;margin-bottom:12px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.2s;
+}
+.admin-card:hover{border-color:#fff;transform:translateX(4px)}
+.badge-wait{background:var(--crimson-bright);color:#fff;padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:500}
+.q-item{
+  padding:12px;border-radius:14px;border:1px solid var(--border);
+  background:rgba(0,0,0,.28);cursor:pointer;
+}
+.q-item.picked{border-color:#fff;background:rgba(255,59,71,.18)}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+
+@media (max-width:720px){
+  .plat-grid{grid-template-columns:repeat(2,1fr)}
+  .chat-wrap{grid-template-columns:1fr;height:auto}
+  .room-list{flex-direction:row;overflow-x:auto;max-height:110px}
+  .room-tab{min-width:155px;flex-shrink:0}
+  .chat-stream{height:400px}
+}
+@media (max-width:500px){
+  .app-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .app-card img{width:115px;height:115px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
 
-<!-- 1: สมัคร / Log in ล็อกบัญชีด้วยอีเมล + รหัสผ่านเดิมเท่านั้น -->
-<section class="screen on" id="s-reg">
-  <h1>แจ้งปัญหาบอท</h1>
-  <p class="sub">ล็อกบัญชีด้วยอีเมลและรหัสผ่านเดิมเท่านั้น บัญชีที่สมัครแล้วห้ามสมัครซ้ำและต้องใช้รหัสเดิมเสมอ</p>
+  <section class="screen on" id="s-auth">
+    <div class="hero-badge"><span></span> NAITHONG BOT SUPPORT HUB</div>
+    <h1>ศูนย์แจ้งปัญหา & พูดคุยระบบบอท</h1>
+    <p class="lead">กรุณาระบุช่องทางติดต่อที่ใช้งานจริง (ยังไม่รับ Instagram) พร้อมชื่อเล่นและรหัสผ่าน เพื่อสร้างห้องแชทส่วนตัวกับนายโถง</p>
 
-  <div class="login-bar">
-    <span id="loginPrompt">คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้</span>
-    <button type="button" class="login-btn" id="toggleLoginBtn">Log in เข้าบัญชีเดิม</button>
-  </div>
-
-  <label for="email">อีเมล (Gmail หรืออีเมลที่ใช้ล็อกบัญชี) *</label>
-  <input id="email" type="email" autocomplete="email" placeholder="เช่น name@gmail.com">
-
-  <label for="pass">รหัสผ่าน / PIN ล็อกบัญชี (อย่างน้อย 4 ตัวอักษร) *</label>
-  <input id="pass" type="password" autocomplete="current-password" placeholder="ตั้งรหัสผ่านใหม่ หรือกรอกรหัสผ่านเดิม">
-
-  <div id="regOnlyFields">
-    <label>ช่องทางติดต่อกลับเพิ่มเติม (ไม่บังคับกรอกลิงก์)</label>
-    <div class="seg" id="plat">
-      <button type="button" data-p="Facebook">Facebook</button>
-      <button type="button" data-p="Gmail">Gmail</button>
-      <button type="button" data-p="Discord">Discord</button>
-      <button type="button" disabled>Instagram (ยังไม่รับ)</button>
-    </div>
-
-    <label for="nick">ชื่อเล่นที่เรียกได้ *</label>
-    <input id="nick" maxlength="30" placeholder="เช่น น้องมิ้นท์">
-  </div>
-
-  <div class="err" id="regErr" role="alert"></div>
-  <div class="ok-note" id="regOk"></div>
-  <button class="btn" id="regBtn">สมัครและล็อกบัญชี</button>
-</section>
-
-<!-- 2: คู่มือ + แอป -->
-<section class="screen" id="s-guide">
-  <div class="top">
-    <span class="user-pill" id="userPill"></span>
-    <button class="back" id="switchAccBtn">ออกจากระบบ / สลับบัญชี</button>
-  </div>
-  <div class="msg-box"><span id="typed"></span></div>
-  <div class="apps" id="apps">
-    <button class="app" data-app="Rubii AI">
-      <img src="https://i.postimg.cc/FFSfzK5C/mi-m-ch-x-34-20261128173835.png" alt="Rubii AI">
-      <strong>RUBII AI</strong>
-      <small>กดเพื่อเข้าดูตัวละครและแจ้งปัญหา</small>
-    </button>
-    <button class="app" data-app="Puean AI">
-      <img src="https://i.postimg.cc/zGz3xSLg/mi-m-ch-x-34-20261128174039.png" alt="Puean AI">
-      <strong>PUEAN AI</strong>
-      <small>กดเพื่อเข้าดูตัวละครและแจ้งปัญหา</small>
-    </button>
-  </div>
-</section>
-
-<!-- 3: ตัวละคร -->
-<section class="screen" id="s-chars">
-  <div class="top">
-    <button class="back" data-go="s-guide">← กลับหน้าแอป</button>
-    <button class="back" id="openHistoryBtn">ดูประวัติแชทแยกตัวละคร</button>
-  </div>
-  <h2>CHARACTER FOR NAITHONG</h2>
-  <p class="sub" id="appName"></p>
-  <div class="grid" id="grid"></div>
-  <p class="note">กดที่รูป = เปิดแชทตัวละครนั้น (กดซ้ำครั้งที่ 2 จะเปิดค้างหน้าเดิม) · กดที่ชื่อ = เปิดลิงก์แชร์บอท</p>
-  <button class="btn" id="toChat">แจ้งปัญหาทั่วไป / ไม่ระบุตัวละคร</button>
-</section>
-
-<!-- 4: แชทแยกตามตัวละคร -->
-<section class="screen" id="s-chat">
-  <div class="top">
-    <button class="back" data-go="s-chars">← เลือกตัวละครอื่น</button>
-    <strong id="chatTitle">นายโถง</strong>
-  </div>
-
-  <div class="chat-layout">
-    <aside class="history-rail" id="historyRail">
-      <div class="history-title">ประวัติแชทตามตัวละคร</div>
-      <div id="historyList"></div>
-    </aside>
-
-    <div class="chat-main">
-      <div class="chat" id="chat" aria-live="polite"></div>
-      <div class="send">
-        <textarea id="txt" maxlength="800" placeholder="พิมพ์ข้อความถามเกี่ยวกับตัวละครนี้…"></textarea>
-        <button class="btn" id="sendBtn">ส่ง</button>
+    <div class="panel">
+      <div class="mode-switch">
+        <span id="authModeLabel">หากเคยลงทะเบียนไว้แล้ว กดปุ่มด้านขวาเพื่อ Log in เข้าบัญชีเดิม</span>
+        <button type="button" class="btn-ghost" id="toggleAuthBtn">Log in บัญชีเดิม</button>
       </div>
-      <div class="err" id="chatErr" role="alert"></div>
+
+      <div id="registerFields">
+        <label>1. เลือกช่องทางติดต่อกลับ *</label>
+        <div class="plat-grid" id="platGrid">
+          <button type="button" class="plat-btn sel" data-plat="Facebook">Facebook</button>
+          <button type="button" class="plat-btn" data-plat="Gmail">Gmail</button>
+          <button type="button" class="plat-btn" data-plat="Discord">Discord</button>
+          <button type="button" class="plat-btn" disabled>Instagram (ยังไม่รับ)</button>
+        </div>
+
+        <label for="nickInput">2. ชื่อเล่นที่สามารถเรียกได้ *</label>
+        <input id="nickInput" maxlength="40" placeholder="เช่น น้องมิ้นท์ / คุณอาร์ต">
+      </div>
+
+      <label for="contactInput" id="contactLabel">3. ลิงก์โปรไฟล์หรือข้อมูลติดต่อ (Facebook / Gmail / Discord) *</label>
+      <input id="contactInput" placeholder="วางลิงก์ Facebook, อีเมล Gmail หรือชื่อแท็ก Discord">
+
+      <label for="passInput">4. รหัสผ่านสำหรับล็อกบัญชี (อย่างน้อย 4 ตัวอักษร) *</label>
+      <input id="passInput" type="password" placeholder="ตั้งรหัสผ่าน (บัญชีเดิมต้องใช้รหัสเดิมเท่านั้น)">
+
+      <div class="alert-err" id="authErr"></div>
+      <div class="alert-ok" id="authOk"></div>
+      <button type="button" class="btn-primary" id="authSubmitBtn">ยืนยันข้อมูลและเข้าสู่คู่มือ</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 5: หน้าแอดมิน -->
-<section class="screen" id="s-admin">
-  <div class="top">
-    <h2>กล่องข้อความแอดมิน (นายโถง)</h2>
-    <button class="back" id="adminRefresh">↻ รีเฟรช</button>
-  </div>
-  <p class="sub">กดที่ชื่อผู้เล่นเพื่ออ่านคำถามทั้งหมดและตอบทีละข้อได้ง่ายขึ้น</p>
-  <div id="adminList">กำลังโหลดข้อความ…</div>
-</section>
+  <section class="screen" id="s-guide">
+    <div class="topbar">
+      <span class="pill" id="userBadge"></span>
+      <button type="button" class="btn-ghost" id="logoutBtn">ออกจากระบบ / สลับบัญชี</button>
+    </div>
 
-<section class="screen" id="s-admin-chat">
-  <div class="top">
-    <button class="back" id="adminBack">← รายชื่อทั้งหมด</button>
-    <strong id="adminChatTitle"></strong>
-  </div>
-  <div class="chat" id="adminChat"></div>
-  <div class="note" id="adminTargetHint" style="margin-top:8px">กำลังตอบ: ข้อความล่าสุดที่ยังไม่ตอบ</div>
-  <div class="send">
-    <textarea id="adminTxt" maxlength="1000" placeholder="พิมพ์คำตอบให้ผู้เล่นคนนี้…"></textarea>
-    <button class="btn" id="adminSendBtn">ส่งคำตอบ</button>
-  </div>
-</section>
+    <div class="guide-card">
+      <span class="guide-tag">ประกาศจากครีเอเตอร์ · นายโถง</span>
+      <div class="guide-text"><span id="typedGuide"></span><span class="cursor" id="guideCursor"></span></div>
+    </div>
+
+    <div class="app-grid" id="appGrid">
+      <button type="button" class="app-card" data-app="Rubii AI">
+        <img src="https://i.postimg.cc/FFSfzK5C/mi-m-ch-x-34-20261128173835.png" alt="Rubii AI">
+        <strong>RUBII AI</strong>
+        <span>คลิกเพื่อดูตัวละครฝั่ง Rubii AI</span>
+      </button>
+      <button type="button" class="app-card" data-app="Puean AI">
+        <img src="https://i.postimg.cc/zGz3xSLg/mi-m-ch-x-34-20261128174039.png" alt="Puean AI">
+        <strong>PUEAN AI</strong>
+        <span>คลิกเพื่อดูตัวละครฝั่ง Puean AI</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-chars">
+    <div class="topbar">
+      <button type="button" class="btn-ghost" data-nav="s-guide">← กลับหน้าเลือกแอป</button>
+      <button type="button" class="btn-ghost" id="openInboxBtn">กล่องแชททั้งหมดของฉัน</button>
+    </div>
+
+    <h2 id="charHeader">ตัวละครในระบบ</h2>
+    <p class="lead">กดที่ชื่อหรือปุ่มลิงก์แชร์เพื่อเข้าไปเล่นบอทในแอปนั้น หรือกด <strong>"ส่งข้อความหาครีเอตเตอร์นายโถง"</strong> เพื่อแจ้งปัญหาเฉพาะตัวละคร</p>
+
+    <div class="char-scroller" id="charGrid"></div>
+
+    <button type="button" class="btn-primary" id="generalIssueBtn">แจ้งปัญหาทั่วไป / สอบถามเรื่องอื่นๆ กับนายโถง</button>
+  </section>
+
+  <section class="screen" id="s-chat">
+    <div class="topbar">
+      <button type="button" class="btn-ghost" data-nav="s-chars">← กลับหน้ารายชื่อตัวละคร</button>
+      <strong id="chatHeaderTitle">ห้องแชท · นายโถง</strong>
+    </div>
+
+    <div class="chat-wrap">
+      <aside class="room-list">
+        <div class="room-list-head">ห้องสนทนาแยกตัวละคร</div>
+        <div id="roomTabs"></div>
+      </aside>
+
+      <div class="chat-box">
+        <div class="chat-stream" id="chatStream"></div>
+        <div class="composer">
+          <textarea id="msgInput" maxlength="1500" placeholder="พิมพ์รายละเอียดปัญหาหรือคำถามถึงนายโถง…"></textarea>
+          <button type="button" id="sendMsgBtn">ส่งข้อความ</button>
+        </div>
+        <div class="alert-err" id="chatErr"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-admin">
+    <div class="topbar">
+      <h2>แดชบอร์ดแอดมิน · นายโถง</h2>
+      <button type="button" class="btn-ghost" id="refreshAdminBtn">↻ รีเฟรชรายการ</button>
+    </div>
+    <p class="lead">เลือกผู้เล่นด้านล่างเพื่ออ่านคำถามทั้งหมดและพิมพ์คำตอบยาวๆ ส่งกลับเข้าห้องแชทของผู้เล่นคนนั้น</p>
+    <div id="adminThreads">กำลังโหลดข้อมูล…</div>
+  </section>
+
+  <section class="screen" id="s-admin-room">
+    <div class="topbar">
+      <button type="button" class="btn-ghost" id="backAdminBtn">← กลับหน้ารวมผู้เล่น</button>
+      <strong id="adminPlayerTitle"></strong>
+    </div>
+    <div class="chat-box" style="height:calc(100vh - 190px)">
+      <div class="chat-stream" id="adminMsgList"></div>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:8px" id="adminTargetNote">แตะที่ข้อความของผู้เล่นเพื่อเลือกข้อที่ต้องการตอบกลับ</div>
+      <div class="composer">
+        <textarea id="adminReplyInput" maxlength="3500" placeholder="พิมพ์คำตอบยาวๆ ให้น้องผู้เล่นตรงนี้ได้เลยครับ…"></textarea>
+        <button type="button" id="adminReplyBtn">ส่งคำตอบ</button>
+      </div>
+    </div>
+  </section>
 
 </div>
 
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7Qzhu8QlTBCdtXP7iYw7yn1NAKG9SP1_gfgQB9lYDcohkeu1ZyiB8F9tnHIdekG4cww/exec';
-const CREATOR = 'นายโถง';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKE8RgxYgIsusSlx1XHw_Hf8SdHuRCta53LVcX6nVOIU_c-3TuAEr2F4lTj4C6CYkpBQ/exec';
 
-const CHARACTERS = {
-  'Rubii AI': [{ name: 'ตัวละคร A', genre: 'โรแมนติก', img: '', link: '', added: Date.now() }],
-  'Puean AI': [{ name: 'ตัวละคร B', genre: 'แฟนตาซี', img: '', link: '', added: Date.now() }]
+const GUIDE_MESSAGE = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
+const AUTO_MSG_1 = 'สวัสดีครับ ผมนายโถง คุณมีตรงไหนสงสัยบอทตัวนี้ตรงไหนหรือตัวนี้มีปัญหาอะไร สามารถพิมพ์มาได้เลยนะครับ';
+const AUTO_MSG_2 = 'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ';
+
+const FALLBACK_CHARS = {
+  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', link: '' }],
+  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', link: '' }]
 };
-
-const GUIDE_TEXT = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
-const POLL_MS = 5000;
-const COOLDOWN_MS = 3000;
 
 const $ = s => document.querySelector(s);
 const store = {
-  get(k){ try{return localStorage.getItem(k)}catch(e){return null} },
-  set(k,v){ try{localStorage.setItem(k,v)}catch(e){} },
-  del(k){ try{localStorage.removeItem(k)}catch(e){} }
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); } catch (e) {} }
 };
 
 let isLoginMode = false;
-let platform = 'Gmail';
-let user = null;
-let currentApp = 'Rubii AI';
-let currentChar = '';
-let currentGenre = '';
-let lastSend = 0;
-let pollTimer = null;
-let rooms = {};
+let selectedPlatform = 'Facebook';
+let currentUser = null;
+let activeApp = 'Rubii AI';
+let activeChar = 'แจ้งปัญหาทั่วไป';
+let roomsData = {};
+let pollInterval = null;
+let lastSentAt = 0;
 
-function fmtTime(ts){
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('on', el.id === id));
+  window.scrollTo(0, 0);
+  if (id !== 's-chat' && pollInterval) {
+    clearInterval(pollInterval);
+    pollInterval = null;
+  }
+}
+
+document.querySelectorAll('[data-nav]').forEach(btn => {
+  btn.onclick = () => showScreen(btn.dataset.nav);
+});
+
+function formatThai(ts) {
   if (!ts) return '';
   return new Date(Number(ts)).toLocaleString('th-TH', {
-    day:'numeric', month:'short', year:'numeric',
-    hour:'2-digit', minute:'2-digit', timeZone:'Asia/Bangkok'
+    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok'
   }) + ' น.';
 }
 
-function show(id){
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-  window.scrollTo(0,0);
-  if (id !== 's-chat') { clearInterval(pollTimer); pollTimer = null; }
-}
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
-
-async function postJson(payload){
+async function apiPost(payload) {
   await fetch(SCRIPT_URL, {
-    method:'POST',
-    mode:'no-cors',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   });
 }
 
-function updateLoginUI(){
-  $('#loginPrompt').textContent = isLoginMode
-    ? 'กำลังเข้าสู่บัญชีเดิมที่ล็อกไว้ กรอกอีเมลและรหัสผ่านเดิมของคุณ'
-    : 'คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้ (อีเมลซ้ำสมัครใหม่ไม่ได้)';
-  $('#toggleLoginBtn').textContent = isLoginMode ? 'กลับไปหน้าสมัครใหม่' : 'Log in เข้าบัญชีเดิม';
-  $('#regBtn').textContent = isLoginMode ? 'Log in เข้าบัญชีเดิม' : 'สมัครและล็อกบัญชี';
-  $('#regOnlyFields').style.display = isLoginMode ? 'none' : 'block';
-  $('#regErr').textContent = '';
-  $('#regOk').textContent = '';
-}
-$('#toggleLoginBtn').onclick = () => { isLoginMode = !isLoginMode; updateLoginUI(); };
-
-document.querySelectorAll('#plat button[data-p]').forEach(b => b.onclick = () => {
-  platform = b.dataset.p;
-  document.querySelectorAll('#plat button').forEach(x => x.classList.toggle('sel', x === b));
+document.querySelectorAll('#platGrid .plat-btn[data-plat]').forEach(btn => {
+  btn.onclick = () => {
+    selectedPlatform = btn.dataset.plat;
+    document.querySelectorAll('#platGrid .plat-btn').forEach(b => b.classList.toggle('sel', b === btn));
+  };
 });
 
-$('#regBtn').onclick = async () => {
-  const email = $('#email').value.trim().toLowerCase();
-  const pass = $('#pass').value.trim();
-  const nick = $('#nick').value.trim();
-  const err = $('#regErr');
-  const ok = $('#regOk');
+$('#toggleAuthBtn').onclick = () => {
+  isLoginMode = !isLoginMode;
+  $('#registerFields').style.display = isLoginMode ? 'none' : 'block';
+  $('#authModeLabel').textContent = isLoginMode
+    ? 'โหมด Log in เข้าบัญชีเดิม (ใช้ข้อมูลติดต่อและรหัสผ่านเดิมที่เคยตั้งไว้)'
+    : 'หากเคยลงทะเบียนไว้แล้ว กดปุ่มด้านขวาเพื่อ Log in เข้าบัญชีเดิม';
+  $('#toggleAuthBtn').textContent = isLoginMode ? 'กลับไปหน้าลงทะเบียนใหม่' : 'Log in บัญชีเดิม';
+  $('#contactLabel').textContent = isLoginMode
+    ? 'ลิงก์โปรไฟล์หรือข้อมูลติดต่อเดิมที่ใช้สมัคร *'
+    : '3. ลิงก์โปรไฟล์หรือข้อมูลติดต่อ (Facebook / Gmail / Discord) *';
+  $('#authSubmitBtn').textContent = isLoginMode ? 'Log in เข้าสู่ระบบ' : 'ยืนยันข้อมูลและเข้าสู่คู่มือ';
+  $('#authErr').textContent = '';
+  $('#authOk').textContent = '';
+};
+
+$('#authSubmitBtn').onclick = async () => {
+  const contact = $('#contactInput').value.trim();
+  const pass = $('#passInput').value.trim();
+  const nick = $('#nickInput').value.trim();
+  const err = $('#authErr');
+  const ok = $('#authOk');
   err.textContent = '';
   ok.textContent = '';
 
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return err.textContent = 'กรุณากรอกอีเมลให้ถูกต้อง เช่น name@gmail.com';
-  }
-  if (!pass || pass.length < 4) {
-    return err.textContent = 'กรุณาตั้งหรือกรอกรหัสผ่านอย่างน้อย 4 ตัวอักษรเพื่อล็อกบัญชี';
-  }
-  if (!isLoginMode && !nick) {
-    return err.textContent = 'กรุณากรอกชื่อเล่นที่เรียกได้ด้วยครับ';
-  }
+  if (!isLoginMode && !nick) return err.textContent = 'กรุณากรอกชื่อเล่นที่สามารถเรียกได้ครับ';
+  if (!contact) return err.textContent = 'กรุณากรอกลิงก์โปรไฟล์หรือข้อมูลติดต่อครับ';
+  if (!pass || pass.length < 4) return err.textContent = 'กรุณากรอกรหัสผ่านอย่างน้อย 4 ตัวอักษรครับ';
 
-  const btn = $('#regBtn');
+  const btn = $('#authSubmitBtn');
   btn.disabled = true;
-  btn.textContent = 'กำลังตรวจสอบบัญชี…';
+  btn.textContent = 'กำลังตรวจสอบข้อมูล…';
 
   try {
     if (isLoginMode) {
-      const r = await fetch(`${SCRIPT_URL}?action=login&email=${encodeURIComponent(email)}&pass=${encodeURIComponent(pass)}&t=${Date.now()}`);
-      const d = await r.json();
-      if (!d || !d.ok || !d.user) {
-        err.textContent = (d && d.error) || 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+      const res = await fetch(`${SCRIPT_URL}?action=login&contact=${encodeURIComponent(contact)}&pass=${encodeURIComponent(pass)}&t=${Date.now()}`);
+      const data = await res.json();
+      if (!data.ok) {
+        err.textContent = data.error || 'เข้าสู่ระบบไม่สำเร็จ';
         btn.disabled = false;
-        updateLoginUI();
+        btn.textContent = 'Log in เข้าสู่ระบบ';
         return;
       }
-      user = d.user;
+      currentUser = data.user;
     } else {
-      const regUrl = `${SCRIPT_URL}?action=register_check&email=${encodeURIComponent(email)}&pass=${encodeURIComponent(pass)}&platform=${encodeURIComponent(platform)}&nick=${encodeURIComponent(nick)}&t=${Date.now()}`;
-      const r = await fetch(regUrl);
-      const d = await r.json();
-      if (!d || !d.ok) {
-        err.textContent = (d && d.error) || 'อีเมลนี้ถูกสมัครไปแล้ว กรุณาใช้โหมด Log in และรหัสผ่านเดิม';
+      await apiPost({ type: 'register', platform: selectedPlatform, contact, nick, pass });
+      const res = await fetch(`${SCRIPT_URL}?action=login&contact=${encodeURIComponent(contact)}&pass=${encodeURIComponent(pass)}&t=${Date.now()}`);
+      const data = await res.json();
+      if (!data.ok) {
+        err.textContent = data.error || 'ข้อมูลติดต่อนี้อาจถูกใช้งานแล้ว ลองกด Log in บัญชีเดิมครับ';
         btn.disabled = false;
-        updateLoginUI();
+        btn.textContent = 'ยืนยันข้อมูลและเข้าสู่คู่มือ';
         return;
       }
-      user = {
-        sid: d.sid,
-        email: d.email || email,
-        nick: d.nick || nick,
-        platform: d.platform || platform
-      };
+      currentUser = data.user;
     }
 
-    store.set('naithong_locked_acc', JSON.stringify(user));
-    loadRooms();
-    await syncHistoryFromSheet();
-    ok.textContent = 'ล็อกบัญชีสำเร็จ กำลังเข้าสู่หน้าหลัก…';
+    store.set('nt_v2_user', JSON.stringify(currentUser));
+    loadLocalRooms();
+    await syncMessagesFromSheet();
+    ok.textContent = 'เข้าสู่ระบบสำเร็จ!';
     setTimeout(() => {
       btn.disabled = false;
-      updateLoginUI();
-      updateUserPill();
-      startGuide();
-    }, 300);
+      btn.textContent = isLoginMode ? 'Log in เข้าสู่ระบบ' : 'ยืนยันข้อมูลและเข้าสู่คู่มือ';
+      enterGuide();
+    }, 350);
   } catch (e) {
-    err.textContent = 'เชื่อมต่อระบบไม่ได้ ตรวจสอบการ Deploy ของ Apps Script ครับ';
+    err.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบการ Deploy ของ Google Apps Script';
     btn.disabled = false;
-    updateLoginUI();
+    btn.textContent = isLoginMode ? 'Log in เข้าสู่ระบบ' : 'ยืนยันข้อมูลและเข้าสู่คู่มือ';
   }
 };
 
-function updateUserPill(){
-  if (!user) return;
-  $('#userPill').textContent = `บัญชีล็อกแล้ว: ${user.nick} (${user.email})`;
-}
-
-$('#switchAccBtn').onclick = () => {
-  clearInterval(pollTimer);
-  pollTimer = null;
-  store.del('naithong_locked_acc');
-  user = null;
-  rooms = {};
-  show('s-reg');
+$('#logoutBtn').onclick = () => {
+  store.del('nt_v2_user');
+  currentUser = null;
+  roomsData = {};
+  showScreen('s-auth');
 };
 
-function startGuide(){
-  updateUserPill();
-  show('s-guide');
-  const el = $('#typed'), apps = $('#apps');
-  el.textContent = '';
-  apps.classList.remove('show');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { el.textContent = GUIDE_TEXT; apps.classList.add('show'); return; }
-  let i = 0;
-  const t = setInterval(() => {
-    el.textContent = GUIDE_TEXT.slice(0, ++i);
-    if (i >= GUIDE_TEXT.length) { clearInterval(t); apps.classList.add('show'); }
-  }, 18);
-}
-document.querySelectorAll('.app').forEach(b => b.onclick = () => openApp(b.dataset.app));
+function enterGuide() {
+  $('#userBadge').textContent = `ผู้เล่น: ${currentUser.nick} · ${currentUser.platform} (${currentUser.accId})`;
+  showScreen('s-guide');
 
-async function loadCharacters(app){
-  if (SCRIPT_URL.startsWith('http')) {
-    try {
-      const r = await fetch(`${SCRIPT_URL}?action=characters&app=${encodeURIComponent(app)}&t=${Date.now()}`);
-      const d = await r.json();
-      if (Array.isArray(d.characters) && d.characters.length) return d.characters;
-    } catch(e){}
-  }
-  return CHARACTERS[app] || [];
+  const textEl = $('#typedGuide');
+  const cursor = $('#guideCursor');
+  const grid = $('#appGrid');
+  textEl.textContent = '';
+  cursor.style.display = 'inline-block';
+  grid.classList.remove('ready');
+
+  let idx = 0;
+  const timer = setInterval(() => {
+    textEl.textContent = GUIDE_MESSAGE.slice(0, ++idx);
+    if (idx >= GUIDE_MESSAGE.length) {
+      clearInterval(timer);
+      cursor.style.display = 'none';
+      grid.classList.add('ready');
+    }
+  }, 20);
 }
 
-async function openApp(app){
-  currentApp = app;
-  $('#appName').textContent = app;
-  const grid = $('#grid');
-  grid.innerHTML = '<p class="note">กำลังโหลดตัวละคร…</p>';
-  show('s-chars');
-  const list = await loadCharacters(app);
+document.querySelectorAll('.app-card').forEach(card => {
+  card.onclick = () => openAppCharacters(card.dataset.app);
+});
+
+async function openAppCharacters(appName) {
+  activeApp = appName;
+  $('#charHeader').textContent = `ตัวละครฝั่ง ${appName}`;
+  const grid = $('#charGrid');
+  grid.innerHTML = '<p class="lead">กำลังโหลดรายชื่อตัวละคร…</p>';
+  showScreen('s-chars');
+
+  let list = [];
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=characters&app=${encodeURIComponent(appName)}&t=${Date.now()}`);
+    const data = await res.json();
+    if (data.ok && Array.isArray(data.characters) && data.characters.length) {
+      list = data.characters;
+    }
+  } catch (e) {}
+
+  if (!list.length) list = FALLBACK_CHARS[appName] || [];
   grid.innerHTML = '';
-  if (!list.length) grid.innerHTML = '<p class="note">ยังไม่มีตัวละครในแอปนี้</p>';
 
   list.forEach(c => {
     const card = document.createElement('div');
-    card.className = 'char';
+    card.className = 'char-card';
 
-    const ad = document.createElement('div');
-    ad.className = 'added';
-    ad.textContent = c.added ? ('โพสต์เมื่อ ' + fmtTime(c.added)) : 'โพสต์ในระบบ';
-    card.append(ad);
-
-    const pic = document.createElement('button');
-    pic.type = 'button';
-    pic.className = 'pic';
-    pic.setAttribute('aria-label', 'เปิดแชท ' + c.name);
+    const poster = document.createElement('div');
+    poster.className = 'char-poster';
     if (c.img && /^https?:\/\//i.test(c.img)) {
-      pic.style.backgroundImage = `url("${c.img.replace(/"/g,'%22')}")`;
+      poster.style.backgroundImage = `url("${c.img.replace(/"/g, '%22')}")`;
     }
-    pic.onclick = () => openRoom(app, c.name, c.genre || '');
+    const genre = document.createElement('span');
+    genre.className = 'char-genre';
+    genre.textContent = c.genre || appName;
+    poster.append(genre);
 
-    let nm;
-    if (c.link && /^https?:\/\//i.test(c.link)) {
-      nm = document.createElement('a');
-      nm.href = c.link;
-      nm.target = '_blank';
-      nm.rel = 'noopener noreferrer';
-    } else {
-      nm = document.createElement('span');
-      nm.style.textDecoration = 'none';
+    const hasLink = c.link && /^https?:\/\//i.test(c.link) && c.link !== 'https://';
+    const titleEl = hasLink ? document.createElement('a') : document.createElement('div');
+    titleEl.className = 'char-title';
+    titleEl.textContent = c.name + (hasLink ? ' ↗' : '');
+    if (hasLink) {
+      titleEl.href = c.link;
+      titleEl.target = '_blank';
+      titleEl.rel = 'noopener noreferrer';
     }
-    nm.className = 'nm';
-    nm.textContent = c.name;
 
-    const gn = document.createElement('div');
-    gn.className = 'genre';
-    gn.textContent = c.genre || 'ทั่วไป';
+    const actions = document.createElement('div');
+    actions.className = 'char-actions';
 
-    card.append(pic, nm, gn);
+    if (hasLink) {
+      const shareBtn = document.createElement('a');
+      shareBtn.className = 'btn-share';
+      shareBtn.href = c.link;
+      shareBtn.target = '_blank';
+      shareBtn.rel = 'noopener noreferrer';
+      shareBtn.textContent = `เข้าเล่นตัวละครใน ${appName} ↗`;
+      actions.append(shareBtn);
+    }
+
+    const askBtn = document.createElement('button');
+    askBtn.type = 'button';
+    askBtn.className = 'btn-ask';
+    askBtn.textContent = 'ส่งข้อความหาครีเอตเตอร์นายโถง';
+    askBtn.onclick = () => openChatRoom(appName, c.name);
+    actions.append(askBtn);
+
+    card.append(poster, titleEl, actions);
     grid.append(card);
   });
 }
 
-$('#toChat').onclick = () => openRoom(currentApp, 'แจ้งปัญหาทั่วไป', '');
-$('#openHistoryBtn').onclick = () => {
-  const keys = Object.keys(rooms);
+$('#generalIssueBtn').onclick = () => openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป');
+$('#openInboxBtn').onclick = () => {
+  const keys = Object.keys(roomsData);
   if (keys.length) {
-    const first = rooms[keys[0]];
-    openRoom(first.app, first.char, first.genre);
+    const first = roomsData[keys[0]];
+    openChatRoom(first.app, first.char);
   } else {
-    openRoom(currentApp, 'แจ้งปัญหาทั่วไป', '');
+    openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป');
   }
 };
 
-function roomKeyFor(app, charName){
-  return (app || 'ทั่วไป') + '::' + (charName || 'แจ้งปัญหาทั่วไป');
+function roomKey(app, char) {
+  return `${app}::${char}`;
 }
-function roomsStorageKey(){
-  return 'naithong_locked_rooms_' + (user ? user.sid : 'guest');
+function storageKey() {
+  return `nt_v2_rooms_${currentUser ? currentUser.accId : 'guest'}`;
 }
-function loadRooms(){
-  try { rooms = JSON.parse(store.get(roomsStorageKey()) || '{}') || {}; } catch(e){ rooms = {}; }
+function loadLocalRooms() {
+  try { roomsData = JSON.parse(store.get(storageKey()) || '{}') || {}; } catch (e) { roomsData = {}; }
 }
-function saveRooms(){
-  store.set(roomsStorageKey(), JSON.stringify(rooms));
+function saveLocalRooms() {
+  store.set(storageKey(), JSON.stringify(roomsData));
 }
-function ensureRoom(app, charName, genre){
-  const key = roomKeyFor(app, charName);
-  if (!rooms[key]) {
-    rooms[key] = { app: app || 'ทั่วไป', char: charName || 'แจ้งปัญหาทั่วไป', genre: genre || '', msgs: [] };
-  } else if (genre && !rooms[key].genre) {
-    rooms[key].genre = genre;
+
+async function openChatRoom(app, charName) {
+  activeApp = app || 'ทั่วไป';
+  activeChar = charName || 'แจ้งปัญหาทั่วไป';
+  const key = roomKey(activeApp, activeChar);
+  if (!roomsData[key]) {
+    roomsData[key] = { app: activeApp, char: activeChar, items: [] };
+    saveLocalRooms();
   }
-  return key;
+
+  $('#chatHeaderTitle').textContent = `นายโถง · ${activeApp} (${activeChar})`;
+  showScreen('s-chat');
+  renderRoomTabs();
+  renderChatStream();
+
+  await syncMessagesFromSheet();
+  if (pollInterval) clearInterval(pollInterval);
+  pollInterval = setInterval(syncMessagesFromSheet, 5000);
 }
 
-async function openRoom(app, charName, genre){
-  currentApp = app || 'ทั่วไป';
-  currentChar = charName || 'แจ้งปัญหาทั่วไป';
-  currentGenre = genre || '';
-  ensureRoom(currentApp, currentChar, currentGenre);
-  saveRooms();
-
-  $('#chatTitle').textContent = `${CREATOR} · ${currentApp} · ${currentChar}`;
-  show('s-chat');
-  renderHistoryRail();
-  renderCurrentRoom();
-  await syncHistoryFromSheet();
-  clearInterval(pollTimer);
-  pollTimer = setInterval(syncHistoryFromSheet, POLL_MS);
+function renderRoomTabs() {
+  const box = $('#roomTabs');
+  box.innerHTML = '';
+  const currentKey = roomKey(activeApp, activeChar);
+  Object.keys(roomsData).forEach(k => {
+    const rm = roomsData[k];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'room-tab' + (k === currentKey ? ' active' : '');
+    btn.innerHTML = `${rm.char}<small>${rm.app} · ${rm.items.length} ข้อความ</small>`;
+    btn.onclick = () => openChatRoom(rm.app, rm.char);
+    box.append(btn);
+  });
 }
 
-function renderHistoryRail(){
-  const listEl = $('#historyList');
-  listEl.innerHTML = '';
-  const activeKey = roomKeyFor(currentApp, currentChar);
-  const keys = Object.keys(rooms);
+function renderChatStream() {
+  const stream = $('#chatStream');
+  stream.innerHTML = '';
+  const key = roomKey(activeApp, activeChar);
+  const rm = roomsData[key] || { items: [] };
 
-  if (!keys.length) {
-    listEl.innerHTML = '<div class="note">ยังไม่มีห้องแชท</div>';
+  const b1 = document.createElement('div');
+  b1.className = 'bubble creator';
+  b1.textContent = AUTO_MSG_1;
+  stream.append(b1);
+
+  const b2 = document.createElement('div');
+  b2.className = 'bubble creator';
+  b2.textContent = AUTO_MSG_2;
+  stream.append(b2);
+
+  rm.items.forEach(m => {
+    const qEl = document.createElement('div');
+    qEl.className = 'bubble player';
+    qEl.textContent = m.q;
+    const qMeta = document.createElement('small');
+    qMeta.textContent = `${formatThai(m.qAt)} · ${m.status || 'ส่งแล้ว'}`;
+    qEl.append(qMeta);
+    stream.append(qEl);
+
+    if (m.a) {
+      const aEl = document.createElement('div');
+      aEl.className = 'bubble creator reply';
+      aEl.textContent = m.a;
+      const aMeta = document.createElement('small');
+      aMeta.textContent = `นายโถง ตอบกลับเมื่อ ${formatThai(m.aAt) || 'ล่าสุด'}`;
+      aEl.append(aMeta);
+      stream.append(aEl);
+    }
+  });
+
+  stream.scrollTop = stream.scrollHeight;
+}
+
+$('#sendMsgBtn').onclick = sendPlayerMessage;
+$('#msgInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendPlayerMessage();
+  }
+});
+
+async function sendPlayerMessage() {
+  const input = $('#msgInput');
+  const err = $('#chatErr');
+  const text = input.value.trim();
+  err.textContent = '';
+
+  if (!text || !currentUser) return;
+  if (Date.now() - lastSentAt < 4000) {
+    err.textContent = 'กรุณารอสักครู่ก่อนส่งข้อความถัดไปเพื่อป้องกันการสแปมนะครับ';
     return;
   }
 
-  keys.forEach(k => {
-    const rm = rooms[k];
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'hist-item' + (k === activeKey ? ' active' : '');
-    btn.innerHTML = `${rm.char}<small>${rm.app} · ${rm.msgs.length} ข้อความ</small>`;
-    btn.onclick = () => openRoom(rm.app, rm.char, rm.genre);
-    listEl.append(btn);
-  });
-}
-
-function renderCurrentRoom(){
-  const chat = $('#chat');
-  chat.innerHTML = '';
-  const key = roomKeyFor(currentApp, currentChar);
-  const rm = rooms[key] || { msgs: [] };
-
-  const banner = document.createElement('div');
-  banner.className = 'b them';
-  banner.textContent = `ห้องแชทเฉพาะ: ${rm.app} · ${rm.char}${rm.genre ? ' (' + rm.genre + ')' : ''}\nผูกกับบัญชีอีเมล: ${user ? user.email : '-'}`;
-  chat.append(banner);
-
-  if (!rm.msgs.length) {
-    const empty = document.createElement('div');
-    empty.className = 'note';
-    empty.style.textAlign = 'center';
-    empty.textContent = 'ยังไม่มีข้อความในห้องนี้ พิมพ์ส่งด้านล่างได้เลยครับ';
-    chat.append(empty);
-  } else {
-    rm.msgs.forEach(m => {
-      const qDiv = document.createElement('div');
-      qDiv.className = 'b me';
-      qDiv.textContent = m.q;
-      const qSm = document.createElement('small');
-      qSm.textContent = `ส่งเมื่อ ${fmtTime(m.qAt)} · ${m.status || 'ส่งแล้ว'}`;
-      qDiv.append(qSm);
-      chat.append(qDiv);
-
-      if (m.a) {
-        const aDiv = document.createElement('div');
-        aDiv.className = 'b them';
-        aDiv.textContent = m.a;
-        const aSm = document.createElement('small');
-        aSm.textContent = `${CREATOR} ตอบเมื่อ ${fmtTime(m.aAt) || 'ล่าสุด'}`;
-        aDiv.append(aSm);
-        chat.append(aDiv);
-      }
-    });
-  }
-  chat.scrollTop = chat.scrollHeight;
-}
-
-$('#sendBtn').onclick = sendMsg;
-$('#txt').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
-});
-
-async function sendMsg(){
-  const box = $('#txt');
-  const text = box.value.trim();
-  const err = $('#chatErr');
-  err.textContent = '';
-  if (!text || !user) return;
-  if (Date.now() - lastSend < COOLDOWN_MS) {
-    return err.textContent = 'รอสักครู่ก่อนส่งข้อความถัดไปนะครับ';
-  }
-  lastSend = Date.now();
-  box.value = '';
-
-  const nowTs = Date.now();
-  const msgId = 'm_' + nowTs + '_' + Math.random().toString(36).slice(2, 6);
-  const key = ensureRoom(currentApp, currentChar, currentGenre);
-  const entry = { id: msgId, q: text, qAt: nowTs, a: '', aAt: 0, status: 'กำลังส่ง…' };
-  rooms[key].msgs.push(entry);
-  saveRooms();
-  renderHistoryRail();
-  renderCurrentRoom();
+  lastSentAt = Date.now();
+  input.value = '';
+  const msgId = 'M-' + lastSentAt + '-' + Math.random().toString(36).slice(2, 6);
+  const key = roomKey(activeApp, activeChar);
+  const item = { msgId, q: text, qAt: lastSentAt, a: '', aAt: 0, status: 'กำลังส่ง…' };
+  roomsData[key].items.push(item);
+  saveLocalRooms();
+  renderRoomTabs();
+  renderChatStream();
 
   try {
-    await postJson({
-      type:'message',
+    await apiPost({
+      type: 'message',
       msgId,
-      sid:user.sid,
-      nick:user.nick,
-      app:currentApp,
-      character:currentChar,
+      accId: currentUser.accId,
+      nick: currentUser.nick,
+      app: activeApp,
+      character: activeChar,
       text
     });
-    entry.status = 'ส่งแล้ว';
-    saveRooms();
-    renderCurrentRoom();
-  } catch(e){
-    entry.status = 'ส่งไม่สำเร็จ';
-    saveRooms();
-    renderCurrentRoom();
+    item.status = 'ส่งถึงนายโถงแล้ว';
+    saveLocalRooms();
+    renderChatStream();
+  } catch (e) {
+    item.status = 'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง';
+    saveLocalRooms();
+    renderChatStream();
   }
 }
 
-async function syncHistoryFromSheet(){
-  if (!user || !SCRIPT_URL.startsWith('http')) return;
+async function syncMessagesFromSheet() {
+  if (!currentUser) return;
   try {
-    const r = await fetch(`${SCRIPT_URL}?sid=${encodeURIComponent(user.sid)}&t=${Date.now()}`);
-    const data = await r.json();
-    const list = Array.isArray(data.replies) ? data.replies : [];
-    let changed = false;
+    const res = await fetch(`${SCRIPT_URL}?accId=${encodeURIComponent(currentUser.accId)}&t=${Date.now()}`);
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.messages)) return;
 
-    list.forEach(item => {
-      const appName = item.app || 'ทั่วไป';
-      const charName = item.char || 'แจ้งปัญหาทั่วไป';
-      const key = roomKeyFor(appName, charName);
-      if (!rooms[key]) {
-        rooms[key] = { app: appName, char: charName, genre: '', msgs: [] };
-        changed = true;
+    let updated = false;
+    data.messages.forEach(srv => {
+      const k = roomKey(srv.app || 'ทั่วไป', srv.char || 'แจ้งปัญหาทั่วไป');
+      if (!roomsData[k]) {
+        roomsData[k] = { app: srv.app || 'ทั่วไป', char: srv.char || 'แจ้งปัญหาทั่วไป', items: [] };
+        updated = true;
       }
-
-      let target = item.msgId ? rooms[key].msgs.find(x => x.id === item.msgId) : null;
-      if (!target && item.q) {
-        target = rooms[key].msgs.find(x => x.q === item.q && x.a !== item.a);
+      let local = roomsData[k].items.find(x => x.msgId === srv.msgId);
+      if (!local) {
+        local = roomsData[k].items.find(x => x.q === srv.q && (!x.a || x.a === srv.a));
       }
-
-      if (!target && item.q) {
-        rooms[key].msgs.push({
-          id: item.msgId || item.id || ('h_' + Math.random()),
-          q: item.q,
-          qAt: item.qAt || Date.now(),
-          a: item.a || '',
-          aAt: item.at || 0,
-          status: item.a ? 'ตอบกลับแล้ว' : 'ส่งแล้ว'
+      if (!local) {
+        roomsData[k].items.push({
+          msgId: srv.msgId,
+          q: srv.q,
+          qAt: srv.qAt || Date.now(),
+          a: srv.a || '',
+          aAt: srv.aAt || 0,
+          status: srv.a ? 'นายโถงตอบกลับแล้ว' : 'ส่งถึงนายโถงแล้ว'
         });
-        changed = true;
-      } else if (target) {
-        if (item.a && target.a !== item.a) {
-          target.a = item.a;
-          target.aAt = item.at || Date.now();
-          target.status = 'ตอบกลับแล้ว';
-          changed = true;
-        } else if (!item.a && target.status === 'กำลังส่ง…') {
-          target.status = 'ส่งแล้ว';
-          changed = true;
-        }
+        updated = true;
+      } else if (srv.a && local.a !== srv.a) {
+        local.a = srv.a;
+        local.aAt = srv.aAt || Date.now();
+        local.status = 'นายโถงตอบกลับแล้ว';
+        updated = true;
       }
     });
 
-    if (changed) {
-      saveRooms();
+    if (updated) {
+      saveLocalRooms();
       if ($('#s-chat').classList.contains('on')) {
-        renderHistoryRail();
-        renderCurrentRoom();
+        renderRoomTabs();
+        renderChatStream();
       }
     }
-  } catch(e){}
+  } catch (e) {}
 }
 
-const adminPass = new URLSearchParams(location.search).get('admin');
-let activeThread = null;
-let selectedAdminMsg = null;
+const adminKey = new URLSearchParams(location.search).get('admin');
+let currentThread = null;
+let pickedMsg = null;
 
-async function loadAdmin(){
-  show('s-admin');
-  const box = $('#adminList');
-  box.innerHTML = 'กำลังโหลดข้อความ…';
+async function loadAdminThreads() {
+  showScreen('s-admin');
+  const box = $('#adminThreads');
+  box.innerHTML = 'กำลังโหลดข้อความของผู้เล่น…';
   try {
-    const r = await fetch(`${SCRIPT_URL}?action=admin_list&key=${encodeURIComponent(adminPass)}&t=${Date.now()}`);
-    const d = await r.json();
-    if (d.error) { box.innerHTML = '<p class="err">รหัสผ่านแอดมินไม่ถูกต้อง</p>'; return; }
-    if (!d.threads || !d.threads.length) { box.innerHTML = '<p class="note">ยังไม่มีข้อความจากผู้เล่น</p>'; return; }
+    const res = await fetch(`${SCRIPT_URL}?action=admin_list&key=${encodeURIComponent(adminKey)}&t=${Date.now()}`);
+    const data = await res.json();
+    if (!data.ok) {
+      box.innerHTML = `<p class="alert-err">${data.error || 'ไม่มีสิทธิ์เข้าถึง'}</p>`;
+      return;
+    }
+    if (!data.threads.length) {
+      box.innerHTML = '<p class="lead">ยังไม่มีข้อความแจ้งเข้ามาในระบบครับ</p>';
+      return;
+    }
     box.innerHTML = '';
-    d.threads.forEach(th => {
+    data.threads.forEach(th => {
       const last = th.msgs[th.msgs.length - 1];
-      const div = document.createElement('div');
-      div.className = 'thread';
-      div.innerHTML = `
+      const card = document.createElement('div');
+      card.className = 'admin-card';
+      card.innerHTML = `
         <div>
-          <strong>${th.nick}</strong> <small style="opacity:.7">(${th.contact})</small>
-          <div style="font-size:.86rem;opacity:.88;margin-top:4px">[${last.app} · ${last.char || 'ทั่วไป'}] ${last.q}</div>
-          <small style="opacity:.62">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${fmtTime(last.sentAt)}</small>
+          <strong>${th.nick}</strong> <span style="opacity:.7;font-size:.85rem">(${th.platform}: ${th.contact})</span>
+          <div style="font-size:.9rem;margin-top:5px">[${last.app} · ${last.char}] ${last.q}</div>
+          <small style="opacity:.65">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${formatThai(last.sentAt)}</small>
         </div>
-        ${th.unread ? '<span class="badge">รอตอบ ' + th.unread + '</span>' : '<span style="opacity:.55;font-size:.8rem">ตอบครบแล้ว</span>'}
+        ${th.unread ? `<span class="badge-wait">รอตอบ ${th.unread}</span>` : '<span style="opacity:.5;font-size:.82rem">ตอบครบแล้ว</span>'}
       `;
-      div.onclick = () => openAdminChat(th);
-      box.append(div);
+      card.onclick = () => openAdminThread(th);
+      box.append(card);
     });
-  } catch(e){
-    box.innerHTML = '<p class="err">โหลดไม่สำเร็จ เช็กการ Deploy ของ Apps Script</p>';
+  } catch (e) {
+    box.innerHTML = '<p class="alert-err">โหลดข้อมูลไม่สำเร็จ ตรวจสอบการ Deploy ของ Apps Script</p>';
   }
 }
 
-function openAdminChat(th){
-  activeThread = th;
-  selectedAdminMsg = th.msgs.find(m => !m.a) || th.msgs[th.msgs.length - 1] || null;
-  $('#adminChatTitle').textContent = `${th.nick} (${th.contact})`;
-  renderAdminMessages();
-  show('s-admin-chat');
+function openAdminThread(th) {
+  currentThread = th;
+  pickedMsg = th.msgs.find(m => !m.a) || th.msgs[th.msgs.length - 1];
+  $('#adminPlayerTitle').textContent = `${th.nick} (${th.platform}: ${th.contact})`;
+  renderAdminThread();
+  showScreen('s-admin-room');
 }
 
-function renderAdminMessages(){
-  const box = $('#adminChat');
-  box.innerHTML = '';
-  if (!activeThread) return;
-
-  activeThread.msgs.forEach((m, idx) => {
+function renderAdminThread() {
+  const list = $('#adminMsgList');
+  list.innerHTML = '';
+  currentThread.msgs.forEach((m, idx) => {
     const wrap = document.createElement('div');
-    wrap.className = 'q-pick' + (selectedAdminMsg && selectedAdminMsg.row === m.row ? ' selected' : '');
+    wrap.className = 'q-item' + (pickedMsg && pickedMsg.row === m.row ? ' picked' : '');
     wrap.onclick = () => {
-      selectedAdminMsg = m;
-      $('#adminTargetHint').textContent = `กำลังเลือกตอบข้อที่ ${idx + 1}: [${m.app} · ${m.char || 'ทั่วไป'}]`;
-      renderAdminMessages();
+      pickedMsg = m;
+      renderAdminThread();
     };
 
-    const qDiv = document.createElement('div');
-    qDiv.className = 'b them';
-    qDiv.textContent = `#${idx + 1} ${m.q}`;
+    const q = document.createElement('div');
+    q.className = 'bubble creator';
+    q.textContent = `#${idx + 1} [${m.app} · ${m.char}]\n${m.q}`;
     const qSm = document.createElement('small');
-    qSm.textContent = `${m.app} · ${m.char || 'ทั่วไป'} · ${fmtTime(m.sentAt)} (แตะเพื่อเลือกตอบข้อนี้)`;
-    qDiv.append(qSm);
-    wrap.append(qDiv);
+    qSm.textContent = `ส่งเมื่อ ${formatThai(m.sentAt)} (แตะเพื่อเลือกตอบข้อนี้)`;
+    q.append(qSm);
+    wrap.append(q);
 
     if (m.a) {
-      const aDiv = document.createElement('div');
-      aDiv.className = 'b me';
-      aDiv.textContent = m.a;
+      const a = document.createElement('div');
+      a.className = 'bubble player';
+      a.textContent = m.a;
       const aSm = document.createElement('small');
-      aSm.textContent = 'ตอบแล้ว · ' + fmtTime(m.replyAt);
-      aDiv.append(aSm);
-      wrap.append(aDiv);
+      aSm.textContent = `นายโถง ตอบแล้ว · ${formatThai(m.replyAt)}`;
+      a.append(aSm);
+      wrap.append(a);
     }
-
-    box.append(wrap);
+    list.append(wrap);
   });
 
-  if (selectedAdminMsg) {
-    const idx = activeThread.msgs.indexOf(selectedAdminMsg);
-    $('#adminTargetHint').textContent = `กำลังเลือกตอบข้อที่ ${idx + 1}: [${selectedAdminMsg.app} · ${selectedAdminMsg.char || 'ทั่วไป'}]`;
+  if (pickedMsg) {
+    const num = currentThread.msgs.indexOf(pickedMsg) + 1;
+    $('#adminTargetNote').textContent = `กำลังเลือกตอบข้อที่ #${num} (${pickedMsg.app} · ${pickedMsg.char})`;
   }
-  box.scrollTop = box.scrollHeight;
+  list.scrollTop = list.scrollHeight;
 }
 
-$('#adminSendBtn').onclick = async () => {
-  const txt = $('#adminTxt').value.trim();
-  if (!txt || !activeThread || !selectedAdminMsg) return;
+$('#adminReplyBtn').onclick = async () => {
+  const input = $('#adminReplyInput');
+  const reply = input.value.trim();
+  if (!reply || !pickedMsg) return;
 
-  const target = selectedAdminMsg;
-  $('#adminTxt').value = '';
-  const replyTs = Date.now();
-  target.a = txt;
-  target.replyAt = replyTs;
+  input.value = '';
+  pickedMsg.a = reply;
+  pickedMsg.replyAt = Date.now();
+  const targetRow = pickedMsg.row;
 
-  const nextUnanswered = activeThread.msgs.find(m => !m.a);
-  if (nextUnanswered) selectedAdminMsg = nextUnanswered;
+  const next = currentThread.msgs.find(m => !m.a);
+  if (next) pickedMsg = next;
+  renderAdminThread();
 
-  renderAdminMessages();
-  await postJson({ type:'admin_reply', key:adminPass, row:target.row, reply:txt });
+  await apiPost({ type: 'admin_reply', key: adminKey, row: targetRow, reply });
 };
 
-$('#adminRefresh').onclick = loadAdmin;
-$('#adminBack').onclick = loadAdmin;
+$('#refreshAdminBtn').onclick = loadAdminThreads;
+$('#backAdminBtn').onclick = loadAdminThreads;
 
-if (adminPass) {
-  loadAdmin();
+if (adminKey) {
+  loadAdminThreads();
 } else {
   try {
-    const saved = JSON.parse(store.get('naithong_locked_acc') || 'null');
-    if (saved && saved.sid && saved.email) {
-      user = saved;
-      loadRooms();
-      syncHistoryFromSheet();
-      startGuide();
+    const saved = JSON.parse(store.get('nt_v2_user') || 'null');
+    if (saved && saved.accId) {
+      currentUser = saved;
+      loadLocalRooms();
+      syncMessagesFromSheet();
+      enterGuide();
     }
-  } catch(e){}
+  } catch (e) {}
 }
 </script>
 </body>
