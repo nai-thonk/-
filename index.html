@@ -50,7 +50,6 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
   padding:8px 14px;border-radius:10px;border:1px solid #fff;
   background:#fff;color:var(--deep);font:inherit;font-weight:500;cursor:pointer
 }
-.login-btn.ghost{background:transparent;color:#fff;border-color:var(--line)}
 
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{
@@ -70,8 +69,8 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
 .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,255,255,.22)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .err{color:#ffd1d1;min-height:1.3em;margin-top:10px;font-size:.92rem}
+.ok-note{color:#b9ffcf;font-size:.85rem;margin-top:8px}
 
-/* หน้า 2: คู่มือ + แอป */
 .msg-box{
   position:relative;border:1px solid var(--line);
   background:linear-gradient(145deg, rgba(255,255,255,.11), rgba(0,0,0,.28));
@@ -138,7 +137,6 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
 .char .genre{font-size:.78rem;opacity:.75;margin-top:3px}
 .note{font-size:.85rem;opacity:.75;margin-top:16px;line-height:1.6}
 
-/* โครงห้องแชทแบบมีแถบประวัติตัวละครด้านข้าง / ด้านบน */
 .chat-layout{
   display:grid;grid-template-columns:230px 1fr;gap:14px;
   height:calc(100vh - 210px);min-height:380px
@@ -174,7 +172,6 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
 .send textarea{resize:none;height:50px}
 .send .btn{width:auto;margin:0;padding:0 20px}
 
-/* หน้าแอดมินตอบหลายคำถาม */
 .thread{
   border:1px solid var(--line);background:var(--card);border-radius:14px;
   padding:14px;margin-bottom:10px;cursor:pointer;
@@ -231,6 +228,7 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
   <input id="nick" maxlength="30" placeholder="เช่น น้องมิ้นท์">
 
   <div class="err" id="regErr" role="alert"></div>
+  <div class="ok-note" id="regOk"></div>
   <button class="btn" id="regBtn">สมัครและเข้าใช้งาน</button>
 </section>
 
@@ -268,7 +266,7 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
   <button class="btn" id="toChat">แจ้งปัญหาทั่วไป / ไม่ระบุตัวละคร</button>
 </section>
 
-<!-- 4: แชทแยกตามตัวละคร (มีแถบประวัติคล้ายด้านข้าง) -->
+<!-- 4: แชทแยกตามตัวละคร -->
 <section class="screen" id="s-chat">
   <div class="top">
     <button class="back" data-go="s-chars">← เลือกตัวละครอื่น</button>
@@ -318,7 +316,6 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
 </div>
 
 <script>
-/* ================= ตั้งค่าตรงนี้ ================= */
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7Qzhu8QlTBCdtXP7iYw7yn1NAKG9SP1_gfgQB9lYDcohkeu1ZyiB8F9tnHIdekG4cww/exec';
 const CREATOR = 'นายโถง';
 
@@ -334,7 +331,6 @@ const CHARACTERS = {
 const GUIDE_TEXT = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
 const POLL_MS = 8000;
 const COOLDOWN_MS = 3000;
-/* ================================================= */
 
 const $ = s => document.querySelector(s);
 const store = {
@@ -350,8 +346,6 @@ let currentChar = '';
 let currentGenre = '';
 let lastSend = 0;
 let pollTimer = null;
-
-// เก็บแยกห้องแชทของแต่ละตัวละคร: { [roomKey]: { app, char, genre, msgs: [{ id, q, qAt, a, aAt, status }] } }
 let rooms = {};
 
 function makeSid(plat, contact, nick){
@@ -380,15 +374,15 @@ function show(id){
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
 
 async function postJson(payload){
-  await fetch(SCRIPT_URL, {
+  const res = await fetch(SCRIPT_URL, {
     method:'POST',
     mode:'no-cors',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
     body: JSON.stringify(payload)
   });
+  return res;
 }
 
-/* ---------- 1: สมัคร / Log in เข้าบัญชีเดิม ---------- */
 let platform = '';
 const hints = {
   Facebook: ['ลิงก์ Facebook', 'https://facebook.com/ชื่อคุณ'],
@@ -403,6 +397,7 @@ function updateLoginUI(){
   $('#toggleLoginBtn').textContent = isLoginMode ? 'กลับไปหน้าสมัครใหม่' : 'Log in เข้าบัญชีเดิม';
   $('#regBtn').textContent = isLoginMode ? 'Log in เข้าบัญชีเดิม' : 'สมัครและเข้าใช้งาน';
   $('#regErr').textContent = '';
+  $('#regOk').textContent = '';
 }
 $('#toggleLoginBtn').onclick = () => { isLoginMode = !isLoginMode; updateLoginUI(); };
 
@@ -425,7 +420,9 @@ $('#regBtn').onclick = async () => {
   let contact = $('#contact').value.trim();
   const nick = $('#nick').value.trim();
   const err = $('#regErr');
+  const ok = $('#regOk');
   err.textContent = '';
+  ok.textContent = '';
 
   if (!platform) return err.textContent = 'เลือกช่องทางติดต่อ 1 อย่างก่อนนะครับ';
   if (!contact) return err.textContent = 'ใส่ข้อมูลติดต่อด้วยครับ';
@@ -448,14 +445,22 @@ $('#regBtn').onclick = async () => {
   store.set('naithong_acc_v3', JSON.stringify(user));
   loadRooms();
 
-  if (!isLoginMode) {
-    try { await postJson({ type:'register', sid, platform, contact, nick }); } catch(e){}
+  try {
+    await postJson({ type: isLoginMode ? 'login' : 'register', sid, platform, contact, nick });
+    ok.textContent = 'ส่งข้อมูลเรียบร้อย กำลังเข้าสู่หน้าหลัก…';
+  } catch(e){
+    err.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบ SCRIPT_URL และการ Deploy ครับ';
+    btn.disabled = false;
+    updateLoginUI();
+    return;
   }
 
-  btn.disabled = false;
-  updateLoginUI();
-  updateUserPill();
-  startGuide();
+  setTimeout(() => {
+    btn.disabled = false;
+    updateLoginUI();
+    updateUserPill();
+    startGuide();
+  }, 350);
 };
 
 function updateUserPill(){
@@ -472,7 +477,6 @@ $('#switchAccBtn').onclick = () => {
   show('s-reg');
 };
 
-/* ---------- 2: คู่มือ + แอป ---------- */
 function startGuide(){
   updateUserPill();
   show('s-guide');
@@ -489,7 +493,6 @@ function startGuide(){
 }
 document.querySelectorAll('.app').forEach(b => b.onclick = () => openApp(b.dataset.app));
 
-/* ---------- 3: ตัวละคร ---------- */
 async function loadCharacters(app){
   if (SCRIPT_URL.startsWith('http')) {
     try {
@@ -562,7 +565,6 @@ $('#openHistoryBtn').onclick = () => {
   }
 };
 
-/* ---------- 4: แชทแยกตามตัวละคร (กดตัวละครเดิมซ้ำ = เปิดค้างห้องนั้น) ---------- */
 function roomKeyFor(app, charName){
   return (app || 'ทั่วไป') + '::' + (charName || 'แจ้งปัญหาทั่วไป');
 }
@@ -579,7 +581,6 @@ function loadRooms(){
 
 function saveRooms(){
   store.set(roomsStorageKey(), JSON.stringify(rooms));
-  store.set('naithong_last_room_' + (user ? user.sid : 'guest'), roomKeyFor(currentApp, currentChar));
 }
 
 function ensureRoom(app, charName, genre){
@@ -724,7 +725,8 @@ async function sendMsg(){
     saveRooms();
     renderCurrentRoom();
   } catch(e){
-    entry.status = 'ส่งไม่สำเร็จ';
+    entry.status = 'ส่งไม่สำเร็จ (เช็ก SCRIPT_URL)';
+    err.textContent = 'ส่งไม่สำเร็จ ตรวจสอบการ Deploy ของ Google Apps Script';
     saveRooms();
     renderCurrentRoom();
   }
@@ -782,7 +784,6 @@ async function pollReplies(){
   } catch(e){}
 }
 
-/* ---------- 5: หน้าแอดมิน ---------- */
 const adminPass = new URLSearchParams(location.search).get('admin');
 let activeThread = null;
 let selectedAdminMsg = null;
@@ -813,7 +814,7 @@ async function loadAdmin(){
       box.append(div);
     });
   } catch(e){
-    box.innerHTML = '<p class="err">โหลดไม่สำเร็จ เช็กการ Deploy ของ Apps Script</p>';
+    box.innerHTML = '<p class="err">โหลดไม่สำเร็จ เช็กการ Deploy ของ Apps Script (Who has access = Anyone)</p>';
   }
 }
 
@@ -877,7 +878,6 @@ $('#adminSendBtn').onclick = async () => {
   target.a = txt;
   target.replyAt = replyTs;
 
-  // เลื่อนเป้าไปข้อถัดไปที่ยังไม่ตอบให้อัตโนมัติ จะได้ตอบรัวๆ 10 คำถามได้ลื่นๆ
   const nextUnanswered = activeThread.msgs.find(m => !m.a);
   if (nextUnanswered) selectedAdminMsg = nextUnanswered;
 
@@ -888,7 +888,6 @@ $('#adminSendBtn').onclick = async () => {
 $('#adminRefresh').onclick = loadAdmin;
 $('#adminBack').onclick = loadAdmin;
 
-/* เริ่มต้น */
 if (adminPass) {
   loadAdmin();
 } else {
