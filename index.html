@@ -6,71 +6,216 @@
 <title>แจ้งปัญหาบอท – นายโถง</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--red:#c62626;--deep:#7a1a1a;--dark:#1a0505;--glow:0 0 12px rgba(255,255,255,.7);--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.22)}
+:root{
+  --red:#c62626;
+  --deep:#6e1414;
+  --dark:#160404;
+  --glow:0 0 14px rgba(255,255,255,.65);
+  --card:rgba(255,255,255,.07);
+  --card-hover:rgba(255,255,255,.13);
+  --line:rgba(255,255,255,.22)
+}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:'Prompt',sans-serif;color:#fff;background:radial-gradient(ellipse 70% 55% at 50% 85%,var(--red),var(--deep) 55%,var(--dark));background-attachment:fixed;font-weight:300}
-.wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px;min-height:100vh}
-.screen{display:none}.screen.on{display:block}
-h1,h2{font-family:'Oswald','Prompt',sans-serif;font-weight:500;text-shadow:var(--glow);margin:0 0 6px;letter-spacing:.02em}
+body{
+  font-family:'Prompt',sans-serif;
+  color:#fff;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,95,95,.16), transparent 45%),
+    radial-gradient(ellipse 75% 60% at 50% 90%, var(--red), var(--deep) 55%, var(--dark));
+  background-attachment:fixed;
+  font-weight:300
+}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px;min-height:100vh}
+.screen{display:none}.screen.on{display:block;animation:fadeIn .25s ease}
+h1,h2,h3{font-family:'Oswald','Prompt',sans-serif;font-weight:500;text-shadow:var(--glow);margin:0 0 6px;letter-spacing:.02em}
 h2{font-size:1.5rem}
-.sub{margin:0 0 22px;opacity:.85}
-label{display:block;margin:16px 0 6px;font-weight:400}
-input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font:inherit}
-input:focus,textarea:focus,button:focus-visible,.char:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sub{margin:0 0 18px;opacity:.85;line-height:1.6}
+label{display:block;margin:14px 0 6px;font-weight:400}
+input,textarea{
+  width:100%;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(0,0,0,.35);
+  color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s
+}
+input:focus,textarea:focus,button:focus-visible,.char:focus-visible{
+  outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)
+}
+
+.login-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;margin-bottom:18px;font-size:.92rem
+}
+.login-btn{
+  padding:8px 14px;border-radius:10px;border:1px solid #fff;
+  background:#fff;color:var(--deep);font:inherit;font-weight:500;cursor:pointer
+}
+.login-btn.ghost{background:transparent;color:#fff;border-color:var(--line)}
+
 .seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{flex:1;min-width:90px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font:inherit;cursor:pointer}
-.seg button.sel{background:#fff;color:var(--deep);font-weight:500}
+.seg button{
+  flex:1;min-width:95px;padding:10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:#fff;
+  font:inherit;cursor:pointer;transition:.2s
+}
+.seg button:hover:not(:disabled){background:var(--card-hover)}
+.seg button.sel{background:#fff;color:var(--deep);font-weight:500;border-color:#fff}
 .seg button:disabled{opacity:.4;cursor:not-allowed}
-.btn{margin-top:22px;width:100%;padding:13px;border:0;border-radius:14px;background:#fff;color:var(--deep);font:inherit;font-weight:500;cursor:pointer}
-.btn:disabled{opacity:.5}
+
+.btn{
+  margin-top:20px;width:100%;padding:13px 16px;border:0;border-radius:14px;
+  background:#fff;color:var(--deep);font:inherit;font-weight:500;
+  cursor:pointer;transition:transform .15s,box-shadow .2s
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,255,255,.22)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .err{color:#ffd1d1;min-height:1.3em;margin-top:10px;font-size:.92rem}
-.msg-box{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px;line-height:1.8;margin-bottom:32px;min-height:130px}
 
-/* แก้ขนาดไอคอนหน้า 2 ให้ใหญ่เต็มสวย */
-.apps{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;opacity:0;transition:opacity .8s}
-.apps.show{opacity:1}
-.app{background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:center;padding:8px;transition:transform .2s}
-.app:hover{transform:scale(1.05)}
-.app img{width:156px;height:156px;object-fit:cover;border-radius:34px;display:block;margin:0 auto 14px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 24px rgba(255,255,255,.25)}
-.app span{font-family:'Oswald',sans-serif;font-size:1.35rem;letter-spacing:.04em;text-shadow:var(--glow)}
+/* หน้า 2: คู่มือ + แอป */
+.msg-box{
+  position:relative;border:1px solid var(--line);
+  background:linear-gradient(145deg, rgba(255,255,255,.11), rgba(0,0,0,.28));
+  backdrop-filter:blur(8px);border-radius:18px;padding:22px;
+  line-height:1.85;margin-bottom:28px;min-height:120px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35)
+}
+.apps{
+  display:grid;grid-template-columns:repeat(2,minmax(140px,230px));
+  justify-content:center;gap:28px;opacity:0;transform:translateY(12px);
+  transition:opacity .65s ease, transform .65s ease
+}
+.apps.show{opacity:1;transform:none}
+.app{
+  background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(0,0,0,.32));
+  border:1px solid var(--line);border-radius:28px;padding:22px 16px 18px;
+  color:#fff;font:inherit;cursor:pointer;text-align:center;
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  box-shadow:0 10px 26px rgba(0,0,0,.38)
+}
+.app:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 16px 34px rgba(0,0,0,.5), 0 0 24px rgba(255,90,90,.28)
+}
+.app img{
+  width:160px;height:160px;object-fit:cover;border-radius:26px;
+  display:block;margin:0 auto 14px;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 8px 20px rgba(0,0,0,.45)
+}
+.app strong{display:block;font-family:'Oswald',sans-serif;font-size:1.32rem;letter-spacing:.04em;text-shadow:var(--glow)}
+.app small{display:block;opacity:.72;font-size:.78rem;margin-top:4px}
 
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
-.back{background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.85}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:18px;margin-top:20px}
-.char{cursor:pointer;text-align:center;text-decoration:none;color:#fff;display:block}
-.char .pic{aspect-ratio:3/4;border-radius:26px;border:1px solid #000;background:linear-gradient(#c5eaff,#eefaff 60%,#8aa300 60%);background-size:cover;background-position:center;box-shadow:0 6px 18px rgba(0,0,0,.4);overflow:hidden;width:100%;display:block;padding:0;cursor:pointer;transition:transform .15s}
-.char .pic:hover{transform:scale(1.03)}
-.char .nm{display:block;margin-top:8px;font-size:.95rem;color:#fff;text-shadow:var(--glow);text-decoration:underline;text-underline-offset:3px}
-.char .added{font-size:.72rem;opacity:.75;margin-bottom:6px;background:rgba(0,0,0,.28);padding:2px 8px;border-radius:99px;display:inline-block}
-.char .genre{font-size:.78rem;opacity:.75;margin-top:2px}
-.b.sys{align-self:center;background:rgba(0,0,0,.3);border:1px dashed var(--line);font-size:.82rem;text-align:center}
-.note{font-size:.85rem;opacity:.75;margin-top:18px}
-.chat{height:calc(100vh - 210px);min-height:320px;overflow-y:auto;border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.b{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:pop .25s}
-.b.them{background:rgba(255,255,255,.14);border-bottom-left-radius:4px;align-self:flex-start}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.back{
+  background:rgba(255,255,255,.08);border:1px solid var(--line);
+  padding:7px 14px;border-radius:999px;color:#fff;font:inherit;
+  font-size:.88rem;cursor:pointer;transition:.2s
+}
+.back:hover{background:rgba(255,255,255,.18)}
+.user-pill{font-size:.82rem;opacity:.88;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px;margin-top:18px}
+.char{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:10px;text-align:center;color:#fff;transition:transform .2s,background .2s
+}
+.char:hover{transform:translateY(-4px);background:var(--card-hover)}
+.char .pic{
+  aspect-ratio:3/4;border-radius:18px;border:1px solid rgba(0,0,0,.45);
+  background:linear-gradient(#c5eaff,#eefaff 60%,#8aa300 60%);
+  background-size:cover;background-position:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.38);width:100%;display:block;padding:0;cursor:pointer
+}
+.char .nm{
+  display:inline-block;margin-top:9px;font-size:.96rem;color:#fff;
+  text-shadow:var(--glow);text-decoration:underline;text-underline-offset:3px
+}
+.char .added{
+  font-size:.7rem;opacity:.85;margin-bottom:7px;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);
+  padding:3px 8px;border-radius:99px;display:inline-block
+}
+.char .genre{font-size:.78rem;opacity:.75;margin-top:3px}
+.note{font-size:.85rem;opacity:.75;margin-top:16px;line-height:1.6}
+
+/* โครงห้องแชทแบบมีแถบประวัติตัวละครด้านข้าง / ด้านบน */
+.chat-layout{
+  display:grid;grid-template-columns:230px 1fr;gap:14px;
+  height:calc(100vh - 210px);min-height:380px
+}
+.history-rail{
+  border:1px solid var(--line);background:rgba(0,0,0,.32);
+  border-radius:18px;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px
+}
+.history-title{font-size:.82rem;opacity:.75;font-weight:500;padding:2px 4px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.hist-item{
+  text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:9px 10px;color:#fff;font:inherit;font-size:.84rem;
+  cursor:pointer;transition:.18s
+}
+.hist-item:hover{background:rgba(255,255,255,.14)}
+.hist-item.active{background:#fff;color:var(--deep);font-weight:500;border-color:#fff}
+.hist-item small{display:block;font-size:.72rem;opacity:.72;margin-top:2px}
+
+.chat-main{display:flex;flex-direction:column;height:100%;min-width:0}
+.chat{
+  flex:1;overflow-y:auto;border:1px solid var(--line);
+  background:rgba(0,0,0,.28);border-radius:18px;padding:14px;
+  display:flex;flex-direction:column;gap:10px
+}
+.b{
+  max-width:84%;padding:10px 14px;border-radius:16px;
+  line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:pop .2s
+}
+.b.them{background:rgba(255,255,255,.15);border-bottom-left-radius:4px;align-self:flex-start}
 .b.me{background:#fff;color:var(--deep);border-bottom-right-radius:4px;align-self:flex-end}
-.b small{display:block;opacity:.65;font-size:.72rem;margin-top:4px}
-.typing{opacity:.6;font-size:.85rem;align-self:flex-start}
-.send{display:flex;gap:8px;margin-top:12px}
-.send textarea{resize:none;height:48px}
+.b small{display:block;opacity:.68;font-size:.72rem;margin-top:4px}
+.send{display:flex;gap:8px;margin-top:10px}
+.send textarea{resize:none;height:50px}
 .send .btn{width:auto;margin:0;padding:0 20px}
 
-/* หน้าแอดมิน */
-.thread{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.thread:hover{background:rgba(255,255,255,.15)}
-.badge{background:#fff;color:var(--deep);font-size:.75rem;font-weight:500;padding:2px 9px;border-radius:99px}
+/* หน้าแอดมินตอบหลายคำถาม */
+.thread{
+  border:1px solid var(--line);background:var(--card);border-radius:14px;
+  padding:14px;margin-bottom:10px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:10px
+}
+.thread:hover{background:var(--card-hover)}
+.badge{background:#fff;color:var(--deep);font-size:.75rem;font-weight:500;padding:3px 10px;border-radius:99px}
+.q-pick{
+  border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:12px;
+  padding:10px 12px;font-size:.84rem;cursor:pointer
+}
+.q-pick.selected{border-color:#fff;background:rgba(255,255,255,.16)}
+
 @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (max-width:680px){
+  .chat-layout{grid-template-columns:1fr;height:auto}
+  .history-rail{max-height:140px;flex-direction:row;overflow-x:auto;overflow-y:hidden}
+  .hist-item{min-width:140px;flex-shrink:0}
+  .chat{height:380px}
+}
+@media (max-width:480px){
+  .apps{grid-template-columns:1fr 1fr;gap:14px}
+  .app img{width:112px;height:112px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- 1: ลงทะเบียน -->
+<!-- 1: สมัคร / เข้าบัญชีเดิม -->
 <section class="screen on" id="s-reg">
   <h1>แจ้งปัญหาบอท</h1>
-  <p class="sub">ก่อนเริ่ม ขอช่องทางติดต่อไว้ 1 อย่าง เผื่อครีเอตเตอร์ติดต่อกลับ</p>
+  <p class="sub">ก่อนเริ่ม กรอกช่องทางติดต่อและชื่อเล่น (ยกเว้น Gmail ไม่ต้องส่งลิงก์ก็ได้)</p>
+
+  <div class="login-bar">
+    <span id="loginPrompt">คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้</span>
+    <button type="button" class="login-btn" id="toggleLoginBtn">Log in เข้าบัญชีเดิม</button>
+  </div>
+
   <label>เลือกช่องทางติดต่อ</label>
   <div class="seg" id="plat">
     <button type="button" data-p="Facebook">Facebook</button>
@@ -78,56 +223,82 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{outline:2px 
     <button type="button" data-p="Discord">Discord</button>
     <button type="button" disabled>Instagram (ยังไม่รับ)</button>
   </div>
-  <label for="contact" id="clabel">ลิงก์ / ที่อยู่ติดต่อ</label>
+
+  <label for="contact" id="clabel">ช่องทาง / ลิงก์ติดต่อ</label>
   <input id="contact" autocomplete="off" placeholder="เลือกช่องทางก่อน">
+
   <label for="nick">ชื่อเล่นที่เรียกได้</label>
   <input id="nick" maxlength="30" placeholder="เช่น น้องมิ้นท์">
+
   <div class="err" id="regErr" role="alert"></div>
-  <button class="btn" id="regBtn">ต่อไป</button>
+  <button class="btn" id="regBtn">สมัครและเข้าใช้งาน</button>
 </section>
 
 <!-- 2: คู่มือ + แอป -->
 <section class="screen" id="s-guide">
+  <div class="top">
+    <span class="user-pill" id="userPill"></span>
+    <button class="back" id="switchAccBtn">สลับบัญชี / Log in ใหม่</button>
+  </div>
   <div class="msg-box"><span id="typed"></span></div>
   <div class="apps" id="apps">
-    <button class="app" data-app="Rubii AI"><img src="https://i.postimg.cc/FFSfzK5C/mi-m-ch-x-34-20261128173835.png" alt="Rubii AI"><span>RUBII AI</span></button>
-    <button class="app" data-app="Puean AI"><img src="https://i.postimg.cc/zGz3xSLg/mi-m-ch-x-34-20261128174039.png" alt="Puean AI"><span>PUEAN AI</span></button>
+    <button class="app" data-app="Rubii AI">
+      <img src="https://i.postimg.cc/FFSfzK5C/mi-m-ch-x-34-20261128173835.png" alt="Rubii AI">
+      <strong>RUBII AI</strong>
+      <small>กดเพื่อเข้าดูตัวละครและแจ้งปัญหา</small>
+    </button>
+    <button class="app" data-app="Puean AI">
+      <img src="https://i.postimg.cc/zGz3xSLg/mi-m-ch-x-34-20261128174039.png" alt="Puean AI">
+      <strong>PUEAN AI</strong>
+      <small>กดเพื่อเข้าดูตัวละครและแจ้งปัญหา</small>
+    </button>
   </div>
 </section>
 
 <!-- 3: ตัวละคร -->
 <section class="screen" id="s-chars">
   <div class="top">
-    <button class="back" data-go="s-guide">← กลับ</button>
+    <button class="back" data-go="s-guide">← กลับหน้าแอป</button>
+    <button class="back" id="openHistoryBtn">ดูประวัติแชทแยกตัวละคร</button>
   </div>
   <h2>CHARACTER FOR NAITHONG</h2>
   <p class="sub" id="appName"></p>
   <div class="grid" id="grid"></div>
-  <p class="note">กดที่รูป = เลือกบอทตัวที่เล่นแล้วเจอปัญหา · กดที่ชื่อ = เปิดลิงก์แชร์บอทตัวนั้น</p>
-  <button class="btn" id="toChat">กดส่งข้อความหาครีเอตเตอร์ว่าพบปัญหาอะไร</button>
+  <p class="note">กดที่รูป = เปิดแชทตัวละครนั้น (กดซ้ำครั้งที่ 2 จะเปิดค้างหน้าเดิม) · กดที่ชื่อ = เปิดลิงก์แชร์บอท</p>
+  <button class="btn" id="toChat">แจ้งปัญหาทั่วไป / ไม่ระบุตัวละคร</button>
 </section>
 
-<!-- 4: แชทผู้เล่น -->
+<!-- 4: แชทแยกตามตัวละคร (มีแถบประวัติคล้ายด้านข้าง) -->
 <section class="screen" id="s-chat">
   <div class="top">
-    <button class="back" data-go="s-chars">← กลับ</button>
+    <button class="back" data-go="s-chars">← เลือกตัวละครอื่น</button>
     <strong id="chatTitle">นายโถง</strong>
   </div>
-  <div class="chat" id="chat" aria-live="polite"></div>
-  <div class="send">
-    <textarea id="txt" maxlength="800" placeholder="พิมพ์ข้อความ…"></textarea>
-    <button class="btn" id="sendBtn">ส่ง</button>
+
+  <div class="chat-layout">
+    <aside class="history-rail" id="historyRail">
+      <div class="history-title">ประวัติแชทตามตัวละคร</div>
+      <div id="historyList"></div>
+    </aside>
+
+    <div class="chat-main">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="send">
+        <textarea id="txt" maxlength="800" placeholder="พิมพ์ข้อความถามเกี่ยวกับตัวละครนี้…"></textarea>
+        <button class="btn" id="sendBtn">ส่ง</button>
+      </div>
+      <div class="err" id="chatErr" role="alert"></div>
+    </div>
   </div>
-  <div class="err" id="chatErr" role="alert"></div>
 </section>
 
-<!-- 5: หน้าแอดมิน (เข้าด้วย ?admin=รหัสผ่าน) -->
+<!-- 5: หน้าแอดมิน -->
 <section class="screen" id="s-admin">
   <div class="top">
     <h2>กล่องข้อความแอดมิน (นายโถง)</h2>
     <button class="back" id="adminRefresh">↻ รีเฟรช</button>
   </div>
-  <p class="sub">กดที่ชื่อผู้เล่นเพื่ออ่านและพิมพ์ตอบกลับได้เลย</p>
+  <p class="sub">กดที่ชื่อผู้เล่นเพื่ออ่านคำถามทั้งหมดและตอบทีละข้อได้ง่ายขึ้น</p>
   <div id="adminList">กำลังโหลดข้อความ…</div>
 </section>
 
@@ -137,9 +308,10 @@ input:focus,textarea:focus,button:focus-visible,.char:focus-visible{outline:2px 
     <strong id="adminChatTitle"></strong>
   </div>
   <div class="chat" id="adminChat"></div>
+  <div class="note" id="adminTargetHint" style="margin-top:8px">กำลังตอบ: ข้อความล่าสุดที่ยังไม่ตอบ</div>
   <div class="send">
-    <textarea id="adminTxt" maxlength="1000" placeholder="พิมพ์คำตอบถึงผู้เล่น (ตอบข้อความล่าสุดของคนนี้)…"></textarea>
-    <button class="btn" id="adminSendBtn">ตอบกลับ</button>
+    <textarea id="adminTxt" maxlength="1000" placeholder="พิมพ์คำตอบให้ผู้เล่นคนนี้…"></textarea>
+    <button class="btn" id="adminSendBtn">ส่งคำตอบ</button>
   </div>
 </section>
 
@@ -152,29 +324,52 @@ const CREATOR = 'นายโถง';
 
 const CHARACTERS = {
   'Rubii AI': [
-    { name: 'ตัวละคร 1', genre: 'แนวโรแมนติก', img: '', link: '' }
+    { name: 'ตัวละคร A', genre: 'โรแมนติก', img: '', link: '', added: Date.now() }
   ],
   'Puean AI': [
-    { name: 'ตัวละคร 1', genre: 'แนวโรแมนติก', img: '', link: '' }
+    { name: 'ตัวละคร B', genre: 'แฟนตาซี', img: '', link: '', added: Date.now() }
   ]
 };
 
 const GUIDE_TEXT = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
-const GREET = [
-  'สวัสดีครับ ผมนายโถง คุณมีตรงไหนสงสัยบอทตัวนี้ตรงไหนหรือตัวนี้มีปัญหาอะไร สามารถพิมพ์มาได้เลยนะครับ',
-  'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ'
-];
 const POLL_MS = 8000;
-const COOLDOWN_MS = 4000;
+const COOLDOWN_MS = 3000;
 /* ================================================= */
 
 const $ = s => document.querySelector(s);
-const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
-let user = null, currentApp = '', currentChar = '', seenReplies = new Set(), lastSend = 0, pollTimer = null, greeted = false;
+const store = {
+  get(k){ try{return localStorage.getItem(k)}catch(e){return null} },
+  set(k,v){ try{localStorage.setItem(k,v)}catch(e){} },
+  del(k){ try{localStorage.removeItem(k)}catch(e){} }
+};
+
+let isLoginMode = false;
+let user = null;
+let currentApp = 'Rubii AI';
+let currentChar = '';
+let currentGenre = '';
+let lastSend = 0;
+let pollTimer = null;
+
+// เก็บแยกห้องแชทของแต่ละตัวละคร: { [roomKey]: { app, char, genre, msgs: [{ id, q, qAt, a, aAt, status }] } }
+let rooms = {};
+
+function makeSid(plat, contact, nick){
+  const raw = `${plat.toLowerCase()}|${contact.trim().toLowerCase()}|${nick.trim().toLowerCase()}`;
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'u_' + (h >>> 0).toString(36);
+}
 
 function fmtTime(ts){
   if (!ts) return '';
-  return new Date(ts).toLocaleString('th-TH', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Bangkok' }) + ' น.';
+  return new Date(Number(ts)).toLocaleString('th-TH', {
+    day:'numeric', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit', timeZone:'Asia/Bangkok'
+  }) + ' น.';
 }
 
 function show(id){
@@ -184,17 +379,33 @@ function show(id){
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
 
-function post(payload){
-  return fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+async function postJson(payload){
+  await fetch(SCRIPT_URL, {
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  });
 }
 
-/* ---------- 1: ลงทะเบียน ---------- */
+/* ---------- 1: สมัคร / Log in เข้าบัญชีเดิม ---------- */
 let platform = '';
 const hints = {
   Facebook: ['ลิงก์ Facebook', 'https://facebook.com/ชื่อคุณ'],
-  Gmail: ['ชื่อ Gmail (พิมพ์แค่ชื่อก็ได้)', 'เช่น somchai123 หรือ somchai123@gmail.com'],
+  Gmail: ['ชื่อ Gmail (ไม่ต้องใส่ลิงก์ก็ได้)', 'เช่น somchai123 หรือ somchai123@gmail.com'],
   Discord: ['ชื่อผู้ใช้ หรือลิงก์ Discord', 'username หรือ https://discord.com/users/…']
 };
+
+function updateLoginUI(){
+  $('#loginPrompt').textContent = isLoginMode
+    ? 'กำลังเข้าสู่บัญชีเดิม กรอกช่องทางและชื่อเล่นที่เคยใช้ไว้'
+    : 'คุณมีแอคเคาท์เดิมในนี้แล้วหรือไม่ หากมีกด Log in ตรงนี้';
+  $('#toggleLoginBtn').textContent = isLoginMode ? 'กลับไปหน้าสมัครใหม่' : 'Log in เข้าบัญชีเดิม';
+  $('#regBtn').textContent = isLoginMode ? 'Log in เข้าบัญชีเดิม' : 'สมัครและเข้าใช้งาน';
+  $('#regErr').textContent = '';
+}
+$('#toggleLoginBtn').onclick = () => { isLoginMode = !isLoginMode; updateLoginUI(); };
+
 document.querySelectorAll('#plat button[data-p]').forEach(b => b.onclick = () => {
   platform = b.dataset.p;
   document.querySelectorAll('#plat button').forEach(x => x.classList.toggle('sel', x === b));
@@ -205,41 +416,76 @@ document.querySelectorAll('#plat button[data-p]').forEach(b => b.onclick = () =>
 
 function validContact(p, v){
   if (p === 'Facebook') return /^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.com|fb\.me)\/\S+/i.test(v);
-  if (p === 'Gmail') return /^[a-z0-9.]{3,40}(@(gmail|googlemail)\.com)?$/i.test(v);
+  if (p === 'Gmail') return /^[a-z0-9._-]{3,50}(@(gmail|googlemail)\.com)?$/i.test(v);
   if (p === 'Discord') return v.length >= 2 && !/instagram\.com/i.test(v);
   return false;
 }
 
 $('#regBtn').onclick = async () => {
-  let contact = $('#contact').value.trim(); const nick = $('#nick').value.trim(), err = $('#regErr');
+  let contact = $('#contact').value.trim();
+  const nick = $('#nick').value.trim();
+  const err = $('#regErr');
   err.textContent = '';
+
   if (!platform) return err.textContent = 'เลือกช่องทางติดต่อ 1 อย่างก่อนนะครับ';
-  if (!contact) return err.textContent = 'ใส่ลิงก์หรือที่อยู่ติดต่อด้วยครับ';
-  if (!validContact(platform, contact)) return err.textContent = platform === 'Gmail' ? 'ใส่ชื่อ Gmail เป็นตัวอักษรอังกฤษ/ตัวเลข (ไม่ต้องใส่ @gmail.com ก็ได้)' : platform === 'Facebook' ? 'ลิงก์ Facebook ต้องขึ้นต้นด้วย facebook.com/…' : 'ตรวจสอบข้อมูล Discord อีกครั้งครับ';
-  if (!nick) return err.textContent = 'ใส่ชื่อเล่นที่เราเรียกได้ด้วยครับ';
+  if (!contact) return err.textContent = 'ใส่ข้อมูลติดต่อด้วยครับ';
+  if (!validContact(platform, contact)) {
+    return err.textContent = platform === 'Gmail'
+      ? 'ใส่ชื่อ Gmail เป็นตัวอักษรอังกฤษ/ตัวเลข (ไม่ต้องใส่ลิงก์หรือ @gmail.com ก็ได้)'
+      : platform === 'Facebook'
+      ? 'ลิงก์ Facebook ต้องขึ้นต้นด้วย facebook.com/…'
+      : 'ตรวจสอบข้อมูล Discord อีกครั้งครับ';
+  }
+  if (!nick) return err.textContent = 'ใส่ชื่อเล่นที่เรียกได้ด้วยครับ';
   if (platform === 'Gmail' && !contact.includes('@')) contact += '@gmail.com';
-  const btn = $('#regBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
-  const sid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-  try { await post({ type:'register', sid, platform, contact, nick }); }
-  catch(e){ err.textContent = 'ส่งข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งครับ'; btn.disabled = false; btn.textContent = 'ต่อไป'; return; }
+
+  const btn = $('#regBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังดำเนินการ…';
+
+  const sid = makeSid(platform, contact, nick);
   user = { sid, platform, contact, nick };
-  store.set('naithong_user', JSON.stringify(user));
-  btn.disabled = false; btn.textContent = 'ต่อไป';
+  store.set('naithong_acc_v3', JSON.stringify(user));
+  loadRooms();
+
+  if (!isLoginMode) {
+    try { await postJson({ type:'register', sid, platform, contact, nick }); } catch(e){}
+  }
+
+  btn.disabled = false;
+  updateLoginUI();
+  updateUserPill();
   startGuide();
 };
 
-/* ---------- 2: คู่มือ ---------- */
+function updateUserPill(){
+  if (!user) return;
+  $('#userPill').textContent = `บัญชี: ${user.nick} (${user.platform})`;
+}
+
+$('#switchAccBtn').onclick = () => {
+  clearInterval(pollTimer);
+  pollTimer = null;
+  store.del('naithong_acc_v3');
+  user = null;
+  rooms = {};
+  show('s-reg');
+};
+
+/* ---------- 2: คู่มือ + แอป ---------- */
 function startGuide(){
+  updateUserPill();
   show('s-guide');
   const el = $('#typed'), apps = $('#apps');
-  el.textContent = ''; apps.classList.remove('show');
+  el.textContent = '';
+  apps.classList.remove('show');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { el.textContent = GUIDE_TEXT; apps.classList.add('show'); return; }
   let i = 0;
   const t = setInterval(() => {
     el.textContent = GUIDE_TEXT.slice(0, ++i);
     if (i >= GUIDE_TEXT.length) { clearInterval(t); apps.classList.add('show'); }
-  }, 24);
+  }, 18);
 }
 document.querySelectorAll('.app').forEach(b => b.onclick = () => openApp(b.dataset.app));
 
@@ -249,11 +495,12 @@ async function loadCharacters(app){
     try {
       const r = await fetch(SCRIPT_URL + '?action=characters&app=' + encodeURIComponent(app));
       const d = await r.json();
-      if (Array.isArray(d.characters)) return d.characters;
+      if (Array.isArray(d.characters) && d.characters.length) return d.characters;
     } catch(e){}
   }
   return CHARACTERS[app] || [];
 }
+
 async function openApp(app){
   currentApp = app;
   $('#appName').textContent = app;
@@ -263,71 +510,224 @@ async function openApp(app){
   const list = await loadCharacters(app);
   grid.innerHTML = '';
   if (!list.length) grid.innerHTML = '<p class="note">ยังไม่มีตัวละครในแอปนี้</p>';
+
   list.forEach(c => {
-    const card = document.createElement('div'); card.className = 'char';
-    if (c.added) {
-      const ad = document.createElement('div'); ad.className = 'added';
-      ad.textContent = 'ลงเมื่อ ' + fmtTime(c.added);
-      card.append(ad);
+    const card = document.createElement('div');
+    card.className = 'char';
+
+    const ad = document.createElement('div');
+    ad.className = 'added';
+    ad.textContent = c.added ? ('โพสต์เมื่อ ' + fmtTime(c.added)) : 'โพสต์ในระบบ';
+    card.append(ad);
+
+    const pic = document.createElement('button');
+    pic.type = 'button';
+    pic.className = 'pic';
+    pic.setAttribute('aria-label', 'เปิดแชท ' + c.name);
+    if (c.img && /^https?:\/\//i.test(c.img)) {
+      pic.style.backgroundImage = `url("${c.img.replace(/"/g,'%22')}")`;
     }
-    const pic = document.createElement('button'); pic.type = 'button'; pic.className = 'pic';
-    pic.setAttribute('aria-label', 'แจ้งปัญหาเกี่ยวกับ ' + c.name);
-    if (c.img && /^https?:\/\//i.test(c.img)) pic.style.backgroundImage = `url("${c.img.replace(/"/g,'%22')}")`;
-    pic.onclick = () => openChat(c);
+    pic.onclick = () => openRoom(app, c.name, c.genre || '');
+
     let nm;
-    if (c.link && /^https?:\/\//i.test(c.link)) { nm = document.createElement('a'); nm.href = c.link; nm.target = '_blank'; nm.rel = 'noopener noreferrer'; }
-    else { nm = document.createElement('span'); nm.style.textDecoration = 'none'; }
-    nm.className = 'nm'; nm.textContent = c.name;
-    const gn = document.createElement('div'); gn.className = 'genre'; gn.textContent = c.genre || '';
-    card.append(pic, nm, gn); grid.append(card);
+    if (c.link && /^https?:\/\//i.test(c.link)) {
+      nm = document.createElement('a');
+      nm.href = c.link;
+      nm.target = '_blank';
+      nm.rel = 'noopener noreferrer';
+    } else {
+      nm = document.createElement('span');
+      nm.style.textDecoration = 'none';
+    }
+    nm.className = 'nm';
+    nm.textContent = c.name;
+
+    const gn = document.createElement('div');
+    gn.className = 'genre';
+    gn.textContent = c.genre || 'ทั่วไป';
+
+    card.append(pic, nm, gn);
+    grid.append(card);
   });
 }
-$('#toChat').onclick = () => openChat(null);
 
-/* ---------- 4: แชทกับครีเอตเตอร์ ---------- */
-const chat = $('#chat');
-function bubble(text, who, extra){
-  const d = document.createElement('div'); d.className = 'b ' + who; d.textContent = text;
-  if (extra) { const s = document.createElement('small'); s.textContent = extra; d.append(s); }
-  chat.append(d); chat.scrollTop = chat.scrollHeight; return d;
-}
-function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
-
-async function openChat(c){
-  currentChar = c ? c.name : '';
-  $('#chatTitle').textContent = CREATOR + ' · ' + currentApp + (currentChar ? ' · ' + currentChar : '');
-  show('s-chat');
-  if (!greeted) {
-    greeted = true; chat.innerHTML = '';
-    for (const g of GREET) {
-      const t = document.createElement('div'); t.className = 'typing'; t.textContent = CREATOR + ' กำลังพิมพ์…';
-      chat.append(t); chat.scrollTop = chat.scrollHeight;
-      await wait(900); t.remove(); bubble(g, 'them');
-    }
+$('#toChat').onclick = () => openRoom(currentApp, 'แจ้งปัญหาทั่วไป', '');
+$('#openHistoryBtn').onclick = () => {
+  const keys = Object.keys(rooms);
+  if (keys.length) {
+    const first = rooms[keys[0]];
+    openRoom(first.app, first.char, first.genre);
+  } else {
+    openRoom(currentApp, 'แจ้งปัญหาทั่วไป', '');
   }
-  const topic = currentApp + (currentChar ? ' · บอท: ' + currentChar + (c && c.genre ? ' (' + c.genre + ')' : '') : ' (แจ้งปัญหาทั่วไป)');
-  bubble('หมวดหมู่: ' + topic, 'sys');
+};
+
+/* ---------- 4: แชทแยกตามตัวละคร (กดตัวละครเดิมซ้ำ = เปิดค้างห้องนั้น) ---------- */
+function roomKeyFor(app, charName){
+  return (app || 'ทั่วไป') + '::' + (charName || 'แจ้งปัญหาทั่วไป');
+}
+
+function roomsStorageKey(){
+  return 'naithong_rooms_' + (user ? user.sid : 'guest');
+}
+
+function loadRooms(){
+  try {
+    rooms = JSON.parse(store.get(roomsStorageKey()) || '{}') || {};
+  } catch(e){ rooms = {}; }
+}
+
+function saveRooms(){
+  store.set(roomsStorageKey(), JSON.stringify(rooms));
+  store.set('naithong_last_room_' + (user ? user.sid : 'guest'), roomKeyFor(currentApp, currentChar));
+}
+
+function ensureRoom(app, charName, genre){
+  const key = roomKeyFor(app, charName);
+  if (!rooms[key]) {
+    rooms[key] = {
+      app: app || 'ทั่วไป',
+      char: charName || 'แจ้งปัญหาทั่วไป',
+      genre: genre || '',
+      msgs: []
+    };
+  } else if (genre && !rooms[key].genre) {
+    rooms[key].genre = genre;
+  }
+  return key;
+}
+
+async function openRoom(app, charName, genre){
+  currentApp = app || 'ทั่วไป';
+  currentChar = charName || 'แจ้งปัญหาทั่วไป';
+  currentGenre = genre || '';
+  ensureRoom(currentApp, currentChar, currentGenre);
+  saveRooms();
+
+  $('#chatTitle').textContent = `${CREATOR} · ${currentApp} · ${currentChar}`;
+  show('s-chat');
+  renderHistoryRail();
+  renderCurrentRoom();
+  await pollReplies();
   clearInterval(pollTimer);
-  pollReplies(); pollTimer = setInterval(pollReplies, POLL_MS);
+  pollTimer = setInterval(pollReplies, POLL_MS);
+}
+
+function renderHistoryRail(){
+  const listEl = $('#historyList');
+  listEl.innerHTML = '';
+  const activeKey = roomKeyFor(currentApp, currentChar);
+  const keys = Object.keys(rooms);
+
+  if (!keys.length) {
+    listEl.innerHTML = '<div class="note">ยังไม่มีห้องแชท</div>';
+    return;
+  }
+
+  keys.forEach(k => {
+    const rm = rooms[k];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hist-item' + (k === activeKey ? ' active' : '');
+    btn.innerHTML = `${rm.char}<small>${rm.app} · ${rm.msgs.length} ข้อความ</small>`;
+    btn.onclick = () => openRoom(rm.app, rm.char, rm.genre);
+    listEl.append(btn);
+  });
+}
+
+function renderCurrentRoom(){
+  const chat = $('#chat');
+  chat.innerHTML = '';
+  const key = roomKeyFor(currentApp, currentChar);
+  const rm = rooms[key] || { msgs: [] };
+
+  const banner = document.createElement('div');
+  banner.className = 'b them';
+  banner.textContent = `ห้องแชทเฉพาะ: ${rm.app} · ${rm.char}${rm.genre ? ' (' + rm.genre + ')' : ''}\nคำถามและคำตอบของตัวละครนี้จะอยู่ในห้องนี้แยกจากตัวละครอื่นครับ`;
+  chat.append(banner);
+
+  if (!rm.msgs.length) {
+    const empty = document.createElement('div');
+    empty.className = 'note';
+    empty.style.textAlign = 'center';
+    empty.textContent = 'ยังไม่มีข้อความในห้องนี้ พิมพ์ส่งด้านล่างได้เลยครับ';
+    chat.append(empty);
+  } else {
+    rm.msgs.forEach(m => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'b me';
+      qDiv.textContent = m.q;
+      const qSm = document.createElement('small');
+      qSm.textContent = `ส่งเมื่อ ${fmtTime(m.qAt)} · ${m.status || 'ส่งแล้ว'}`;
+      qDiv.append(qSm);
+      chat.append(qDiv);
+
+      if (m.a) {
+        const aDiv = document.createElement('div');
+        aDiv.className = 'b them';
+        aDiv.textContent = m.a;
+        const aSm = document.createElement('small');
+        aSm.textContent = `${CREATOR} ตอบเมื่อ ${fmtTime(m.aAt) || 'ล่าสุด'}`;
+        aDiv.append(aSm);
+        chat.append(aDiv);
+      }
+    });
+  }
+
+  chat.scrollTop = chat.scrollHeight;
 }
 
 $('#sendBtn').onclick = sendMsg;
-$('#txt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+$('#txt').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+});
 
 async function sendMsg(){
-  const box = $('#txt'), text = box.value.trim(), err = $('#chatErr');
+  const box = $('#txt');
+  const text = box.value.trim();
+  const err = $('#chatErr');
   err.textContent = '';
   if (!text) return;
-  if (Date.now() - lastSend < COOLDOWN_MS) return err.textContent = 'รอสักครู่ก่อนส่งข้อความถัดไปนะครับ (กันสแปม)';
+  if (Date.now() - lastSend < COOLDOWN_MS) {
+    return err.textContent = 'รอสักครู่ก่อนส่งข้อความถัดไปนะครับ';
+  }
   lastSend = Date.now();
   box.value = '';
-  const when = fmtTime(Date.now());
-  const tag = currentApp + (currentChar ? ' · ' + currentChar : '') + ' · ' + when;
-  const b = bubble(text, 'me', tag + ' · กำลังส่ง…');
+
+  const nowTs = Date.now();
+  const msgId = 'm_' + nowTs + '_' + Math.random().toString(36).slice(2, 6);
+  const key = ensureRoom(currentApp, currentChar, currentGenre);
+  const entry = {
+    id: msgId,
+    q: text,
+    qAt: nowTs,
+    a: '',
+    aAt: 0,
+    status: 'กำลังส่ง…'
+  };
+  rooms[key].msgs.push(entry);
+  saveRooms();
+  renderHistoryRail();
+  renderCurrentRoom();
+
   try {
-    await post({ type:'message', sid:user.sid, nick:user.nick, app:currentApp, character:currentChar, text });
-    b.querySelector('small').textContent = tag + ' · ส่งแล้ว';
-  } catch(e){ b.querySelector('small').textContent = tag + ' · ส่งไม่สำเร็จ'; }
+    await postJson({
+      type:'message',
+      msgId,
+      sid:user.sid,
+      nick:user.nick,
+      app:currentApp,
+      character:currentChar,
+      text
+    });
+    entry.status = 'ส่งแล้ว';
+    saveRooms();
+    renderCurrentRoom();
+  } catch(e){
+    entry.status = 'ส่งไม่สำเร็จ';
+    saveRooms();
+    renderCurrentRoom();
+  }
 }
 
 async function pollReplies(){
@@ -335,18 +735,57 @@ async function pollReplies(){
   try {
     const r = await fetch(SCRIPT_URL + '?sid=' + encodeURIComponent(user.sid));
     const data = await r.json();
-    (data.replies || []).sort((a,b) => a.at - b.at).forEach(x => {
-      if (seenReplies.has(x.id)) return;
-      seenReplies.add(x.id);
-      const info = CREATOR + (x.app ? ' · ' + x.app : '') + (x.char ? ' (' + x.char + ')' : '') + (x.at ? ' · ตอบเมื่อ ' + fmtTime(x.at) : '');
-      bubble(x.a, 'them', info);
+    const list = data.replies || [];
+    let changed = false;
+
+    list.forEach(rep => {
+      if (!rep.a) return;
+      const appName = rep.app || 'ทั่วไป';
+      const charName = rep.char || 'แจ้งปัญหาทั่วไป';
+      const key = roomKeyFor(appName, charName);
+      if (!rooms[key]) {
+        rooms[key] = { app: appName, char: charName, genre: '', msgs: [] };
+      }
+
+      let target = null;
+      if (rep.msgId) target = rooms[key].msgs.find(x => x.id === rep.msgId);
+      if (!target) target = rooms[key].msgs.find(x => x.q === rep.q && !x.a);
+
+      if (!target) {
+        const dup = rooms[key].msgs.some(x => x.q === rep.q && x.a === rep.a);
+        if (!dup) {
+          rooms[key].msgs.push({
+            id: rep.id || ('r_' + Math.random()),
+            q: rep.q || '(ข้อความเดิม)',
+            qAt: rep.qAt || Date.now(),
+            a: rep.a,
+            aAt: rep.at || Date.now(),
+            status: 'ส่งแล้ว'
+          });
+          changed = true;
+        }
+      } else if (target.a !== rep.a) {
+        target.a = rep.a;
+        target.aAt = rep.at || Date.now();
+        target.status = 'ตอบกลับแล้ว';
+        changed = true;
+      }
     });
+
+    if (changed) {
+      saveRooms();
+      if ($('#s-chat').classList.contains('on')) {
+        renderHistoryRail();
+        renderCurrentRoom();
+      }
+    }
   } catch(e){}
 }
 
-/* ---------- 5: โหมดแอดมิน (?admin=รหัสผ่าน) ---------- */
+/* ---------- 5: หน้าแอดมิน ---------- */
 const adminPass = new URLSearchParams(location.search).get('admin');
 let activeThread = null;
+let selectedAdminMsg = null;
 
 async function loadAdmin(){
   show('s-admin');
@@ -360,57 +799,106 @@ async function loadAdmin(){
     box.innerHTML = '';
     d.threads.forEach(th => {
       const last = th.msgs[th.msgs.length - 1];
-      const div = document.createElement('div'); div.className = 'thread';
-      div.innerHTML = `<div><strong>${th.nick}</strong> <small style="opacity:.7">(${th.platform}: ${th.contact})</small><div style="font-size:.85rem;opacity:.85;margin-top:4px">[${last.app}${last.char ? ' · ' + last.char : ''}] ${last.q}</div><small style="opacity:.6">${fmtTime(last.sentAt)}</small></div>${th.unread ? '<span class="badge">รอตอบ ' + th.unread + '</span>' : '<span style="opacity:.5;font-size:.8rem">ตอบแล้ว</span>'}`;
+      const div = document.createElement('div');
+      div.className = 'thread';
+      div.innerHTML = `
+        <div>
+          <strong>${th.nick}</strong> <small style="opacity:.7">(${th.platform}: ${th.contact})</small>
+          <div style="font-size:.86rem;opacity:.88;margin-top:4px">[${last.app} · ${last.char || 'ทั่วไป'}] ${last.q}</div>
+          <small style="opacity:.62">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${fmtTime(last.sentAt)}</small>
+        </div>
+        ${th.unread ? '<span class="badge">รอตอบ ' + th.unread + '</span>' : '<span style="opacity:.55;font-size:.8rem">ตอบครบแล้ว</span>'}
+      `;
       div.onclick = () => openAdminChat(th);
       box.append(div);
     });
-  } catch(e){ box.innerHTML = '<p class="err">โหลดไม่สำเร็จ เช็กการ Deploy ของ Apps Script</p>'; }
+  } catch(e){
+    box.innerHTML = '<p class="err">โหลดไม่สำเร็จ เช็กการ Deploy ของ Apps Script</p>';
+  }
 }
 
 function openAdminChat(th){
   activeThread = th;
-  $('#adminChatTitle').textContent = th.nick + ' (' + th.platform + ')';
-  const box = $('#adminChat'); box.innerHTML = '';
-  th.msgs.forEach(m => {
-    const d1 = document.createElement('div'); d1.className = 'b them';
-    d1.textContent = m.q;
-    const s1 = document.createElement('small');
-    s1.textContent = `${m.app}${m.char ? ' · ' + m.char : ''} · ส่งเมื่อ ${fmtTime(m.sentAt)}`;
-    d1.append(s1); box.append(d1);
-    if (m.a) {
-      const d2 = document.createElement('div'); d2.className = 'b me';
-      d2.textContent = m.a;
-      const s2 = document.createElement('small');
-      s2.textContent = 'ตอบกลับเมื่อ ' + fmtTime(m.replyAt);
-      d2.append(s2); box.append(d2);
-    }
-  });
+  selectedAdminMsg = th.msgs.find(m => !m.a) || th.msgs[th.msgs.length - 1] || null;
+  $('#adminChatTitle').textContent = `${th.nick} (${th.platform})`;
+  renderAdminMessages();
   show('s-admin-chat');
+}
+
+function renderAdminMessages(){
+  const box = $('#adminChat');
+  box.innerHTML = '';
+  if (!activeThread) return;
+
+  activeThread.msgs.forEach((m, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'q-pick' + (selectedAdminMsg && selectedAdminMsg.row === m.row ? ' selected' : '');
+    wrap.onclick = () => {
+      selectedAdminMsg = m;
+      $('#adminTargetHint').textContent = `กำลังเลือกตอบข้อที่ ${idx + 1}: [${m.app} · ${m.char || 'ทั่วไป'}]`;
+      renderAdminMessages();
+    };
+
+    const qDiv = document.createElement('div');
+    qDiv.className = 'b them';
+    qDiv.textContent = `#${idx + 1} ${m.q}`;
+    const qSm = document.createElement('small');
+    qSm.textContent = `${m.app} · ${m.char || 'ทั่วไป'} · ${fmtTime(m.sentAt)} (แตะเพื่อเลือกตอบข้อนี้)`;
+    qDiv.append(qSm);
+    wrap.append(qDiv);
+
+    if (m.a) {
+      const aDiv = document.createElement('div');
+      aDiv.className = 'b me';
+      aDiv.textContent = m.a;
+      const aSm = document.createElement('small');
+      aSm.textContent = 'ตอบแล้ว · ' + fmtTime(m.replyAt);
+      aDiv.append(aSm);
+      wrap.append(aDiv);
+    }
+
+    box.append(wrap);
+  });
+
+  if (selectedAdminMsg) {
+    const idx = activeThread.msgs.indexOf(selectedAdminMsg);
+    $('#adminTargetHint').textContent = `กำลังเลือกตอบข้อที่ ${idx + 1}: [${selectedAdminMsg.app} · ${selectedAdminMsg.char || 'ทั่วไป'}]`;
+  }
   box.scrollTop = box.scrollHeight;
 }
 
 $('#adminSendBtn').onclick = async () => {
   const txt = $('#adminTxt').value.trim();
-  if (!txt || !activeThread) return;
-  const lastMsg = activeThread.msgs[activeThread.msgs.length - 1];
+  if (!txt || !activeThread || !selectedAdminMsg) return;
+
+  const target = selectedAdminMsg;
   $('#adminTxt').value = '';
-  const box = $('#adminChat');
-  const d2 = document.createElement('div'); d2.className = 'b me'; d2.textContent = txt;
-  const s2 = document.createElement('small'); s2.textContent = 'กำลังส่งคำตอบ…';
-  d2.append(s2); box.append(d2); box.scrollTop = box.scrollHeight;
-  await post({ type:'admin_reply', key:adminPass, row:lastMsg.row, reply:txt });
-  s2.textContent = 'ตอบกลับแล้ว · ' + fmtTime(Date.now());
+  const replyTs = Date.now();
+  target.a = txt;
+  target.replyAt = replyTs;
+
+  // เลื่อนเป้าไปข้อถัดไปที่ยังไม่ตอบให้อัตโนมัติ จะได้ตอบรัวๆ 10 คำถามได้ลื่นๆ
+  const nextUnanswered = activeThread.msgs.find(m => !m.a);
+  if (nextUnanswered) selectedAdminMsg = nextUnanswered;
+
+  renderAdminMessages();
+  await postJson({ type:'admin_reply', key:adminPass, row:target.row, reply:txt });
 };
+
 $('#adminRefresh').onclick = loadAdmin;
 $('#adminBack').onclick = loadAdmin;
 
+/* เริ่มต้น */
 if (adminPass) {
   loadAdmin();
 } else {
   try {
-    const saved = JSON.parse(store.get('naithong_user') || 'null');
-    if (saved && saved.sid) { user = saved; startGuide(); }
+    const saved = JSON.parse(store.get('naithong_acc_v3') || 'null');
+    if (saved && saved.sid) {
+      user = saved;
+      loadRooms();
+      startGuide();
+    }
   } catch(e){}
 }
 </script>
