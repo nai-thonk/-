@@ -184,6 +184,16 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
   display:inline-flex;align-items:center;gap:6px;
 }
 .char-title:hover{text-decoration:underline;color:#ffb8bc}
+.char-intro{
+  font-size:.82rem;
+  line-height:1.55;
+  color:var(--muted);
+  background:rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:8px 10px;
+  white-space:pre-wrap;
+}
 .char-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
 .btn-share{
   padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);
@@ -419,8 +429,8 @@ const AUTO_MSG_1 = 'สวัสดีครับ ผมนายโถง ค�
 const AUTO_MSG_2 = 'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ';
 
 const FALLBACK_CHARS = {
-  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', link: '' }],
-  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', link: '' }]
+  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Rubii AI' }],
+  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Puean AI' }]
 };
 
 const $ = s => document.querySelector(s);
@@ -623,6 +633,15 @@ async function openAppCharacters(appName) {
       titleEl.rel = 'noopener noreferrer';
     }
 
+    card.append(poster, titleEl);
+
+    if (c.intro) {
+      const introEl = document.createElement('div');
+      introEl.className = 'char-intro';
+      introEl.textContent = c.intro;
+      card.append(introEl);
+    }
+
     const actions = document.createElement('div');
     actions.className = 'char-actions';
 
@@ -643,7 +662,7 @@ async function openAppCharacters(appName) {
     askBtn.onclick = () => openChatRoom(appName, c.name);
     actions.append(askBtn);
 
-    card.append(poster, titleEl, actions);
+    card.append(actions);
     grid.append(card);
   });
 }
