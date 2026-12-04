@@ -81,12 +81,12 @@ label{display:block;margin:16px 0 7px;font-weight:400;font-size:.92rem}
 .plat-btn.sel{background:#fff;color:var(--bg-2);font-weight:600;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.35)}
 .plat-btn:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
 
-input,textarea{
+input,textarea,select{
   width:100%;padding:13px 16px;border-radius:14px;
   border:1px solid var(--border);background:rgba(0,0,0,.42);
   color:#fff;font:inherit;font-size:.95rem;transition:.2s;
 }
-input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,59,71,.28)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,59,71,.28)}
 
 .btn-primary{
   margin-top:22px;width:100%;padding:15px 20px;border:0;border-radius:16px;
@@ -102,6 +102,7 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
 .alert-ok{color:#9effbe;font-size:.9rem;margin-top:8px}
 
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.topbar-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pill{
   display:inline-flex;align-items:center;gap:8px;
   padding:7px 14px;border-radius:999px;font-size:.82rem;
@@ -167,18 +168,36 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
   box-shadow:0 12px 30px rgba(0,0,0,.42);
 }
 .char-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.5);box-shadow:0 18px 38px rgba(0,0,0,.6)}
+
+/* กรอบตัวละครรองรับลิงก์ GIF พื้นหลังเคลื่อนไหว */
 .char-poster{
   width:100%;aspect-ratio:3/4;border-radius:18px;
   background:linear-gradient(145deg, #3b0d11, #190406);
-  background-size:cover;background-position:center;
   border:1px solid rgba(255,255,255,.15);
   position:relative;overflow:hidden;
 }
+.char-poster-bg-gif{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:0;opacity:.85;
+  pointer-events:none;
+}
+.char-poster-overlay{
+  position:relative;z-index:1;width:100%;height:100%;
+  background:linear-gradient(180deg, rgba(13,2,3,.12) 0%, rgba(13,2,3,.72) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px;
+}
 .char-genre{
-  position:absolute;bottom:10px;left:10px;
+  align-self:flex-start;
   padding:4px 10px;border-radius:999px;font-size:.74rem;
   background:rgba(0,0,0,.68);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);
 }
+.char-poster-caption{
+  padding:7px 10px;border-radius:12px;
+  background:rgba(15,3,5,.78);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.2);
+  font-size:.78rem;line-height:1.4;color:#fff;
+}
+
 .char-title{
   font-size:1.05rem;font-weight:500;color:#fff;text-decoration:none;
   display:inline-flex;align-items:center;gap:6px;
@@ -264,6 +283,289 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
 }
 .composer button:disabled{opacity:.45;cursor:not-allowed}
 
+/* ===== REVIEW BOARD, @ MENTION, IMAGES, GIF BG, EDIT/DELETE POST, HEART, COMMENT NOTICE & REPORT ===== */
+.no-dm-note{
+  padding:10px 14px;border-radius:14px;
+  background:rgba(255,59,71,.1);border:1px solid rgba(255,100,110,.3);
+  color:#ffc8cc;font-size:.82rem;margin-bottom:14px;line-height:1.5;
+}
+.comment-think-note{
+  padding:9px 12px;border-radius:12px;
+  background:rgba(255,190,80,.1);border:1px solid rgba(255,195,90,.35);
+  color:#ffe6b3;font-size:.78rem;line-height:1.5;
+}
+.mention-wrap{position:relative}
+.mention-box{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;
+  background:rgba(18,4,6,.96);backdrop-filter:blur(16px);
+  border:1px solid var(--border-glow);border-radius:16px;
+  max-height:240px;overflow-y:auto;padding:6px;
+  box-shadow:0 18px 40px rgba(0,0,0,.75);
+  display:none;
+}
+.mention-box.open{display:block;animation:pop .14s ease}
+.mention-item{
+  width:100%;text-align:left;padding:10px 12px;border-radius:12px;
+  border:0;background:transparent;color:#fff;font:inherit;font-size:.88rem;
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.mention-item:hover,.mention-item.active{background:rgba(255,59,71,.24)}
+.mention-app{
+  font-size:.72rem;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.12);color:#ffb8bc;white-space:nowrap;
+}
+.selected-bot-chip{
+  display:inline-flex;align-items:center;gap:8px;margin-top:10px;
+  padding:6px 12px;border-radius:999px;font-size:.82rem;
+  background:rgba(255,59,71,.22);border:1px solid var(--border-glow);color:#fff;
+}
+.selected-bot-chip button{
+  border:0;background:none;color:#ffb8bc;font:inherit;font-weight:600;cursor:pointer;padding:0 2px;
+}
+
+.vibe-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.vibe-btn{
+  padding:7px 13px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(255,255,255,.05);color:var(--muted);font:inherit;font-size:.8rem;
+  cursor:pointer;transition:.18s;
+}
+.vibe-btn:hover{border-color:rgba(255,255,255,.45);color:#fff}
+.vibe-btn.active{background:#fff;color:var(--bg-2);border-color:#fff;font-weight:600}
+
+.img-upload-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;
+}
+.btn-upload-img{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:12px;
+  border:1px dashed rgba(255,255,255,.38);
+  background:rgba(255,255,255,.06);color:#fff;
+  font:inherit;font-size:.84rem;cursor:pointer;transition:.2s;
+}
+.btn-upload-img:hover{
+  background:rgba(255,59,71,.18);border-color:#fff;
+}
+.img-hint{font-size:.76rem;color:var(--muted)}
+.img-preview-grid{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.img-thumb{
+  position:relative;width:88px;height:88px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.28);background:#120304;
+}
+.img-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.img-thumb button{
+  position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.78);color:#fff;font-size:.75rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.img-thumb button:hover{background:#ff3b47}
+
+.review-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(140px, 220px));
+  gap:10px;margin:12px 0;
+}
+.review-gallery img{
+  width:100%;max-height:240px;object-fit:cover;border-radius:14px;
+  border:1px solid rgba(255,255,255,.2);cursor:zoom-in;
+  transition:transform .2s, border-color .2s;
+}
+.review-gallery img:hover{transform:scale(1.02);border-color:#fff}
+
+.edit-post-box{
+  margin-top:12px;padding:14px;border-radius:16px;
+  background:rgba(0,0,0,.42);border:1px solid var(--border-glow);
+  display:flex;flex-direction:column;gap:10px;
+}
+.edit-post-box textarea{
+  background:rgba(0,0,0,.55);font-size:.9rem;padding:11px 13px;
+}
+.edit-actions-row{
+  display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;
+}
+.btn-save-edit{
+  padding:8px 16px;border-radius:11px;border:0;
+  background:#fff;color:var(--bg-2);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;
+}
+.btn-cancel-edit{
+  padding:8px 14px;border-radius:11px;border:1px solid var(--border);
+  background:transparent;color:#fff;font:inherit;font-size:.84rem;cursor:pointer;
+}
+.btn-edit-post{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.06);color:#ffd5d8;
+  font:inherit;font-size:.78rem;cursor:pointer;transition:.18s;
+}
+.btn-edit-post:hover{border-color:#fff;background:rgba(255,255,255,.16);color:#fff}
+.btn-delete-post{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(255,75,85,.42);
+  background:rgba(255,40,55,.14);color:#ff9ea3;
+  font:inherit;font-size:.78rem;cursor:pointer;transition:.18s;
+}
+.btn-delete-post:hover{border-color:#ff3b47;background:rgba(255,59,71,.32);color:#fff}
+
+.lightbox-modal{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.lightbox-modal.open{display:flex;animation:pop .18s ease}
+.lightbox-modal img{
+  max-width:94vw;max-height:88vh;border-radius:16px;
+  border:1px solid rgba(255,255,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.8);
+}
+.lightbox-close{
+  position:fixed;top:18px;right:20px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(20,5,7,.85);
+  color:#fff;font-size:1.1rem;cursor:pointer;
+}
+
+.review-feed{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.review-card{
+  background:var(--glass);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:22px;padding:18px;
+  box-shadow:0 14px 32px rgba(0,0,0,.45);
+}
+.review-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.bot-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:500;
+  background:rgba(255,59,71,.22);border:1px solid var(--border-glow);color:#ffc2c6;
+}
+.vibe-badge{
+  padding:4px 10px;border-radius:999px;font-size:.75rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+}
+.review-body{
+  margin:12px 0;font-size:.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;
+}
+.review-meta{font-size:.76rem;color:var(--muted)}
+.review-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+.btn-heart{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.06);color:#fff;
+  font:inherit;font-size:.8rem;cursor:pointer;transition:.18s;
+}
+.btn-heart:hover{border-color:#ff6b74;background:rgba(255,59,71,.16)}
+.btn-heart.liked{
+  border-color:#ff3b47;background:rgba(255,59,71,.28);color:#ff9ea3;font-weight:500;
+}
+.btn-heart.sm{padding:3px 9px;font-size:.73rem;gap:4px}
+
+.comments-box{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-direction:column;gap:8px;
+}
+.btn-expand-comments{
+  align-self:flex-start;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,120,130,.38);
+  background:rgba(255,59,71,.12);
+  color:#ffc2c6;
+  font:inherit;
+  font-size:.78rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:.18s;
+}
+.btn-expand-comments:hover{
+  background:rgba(255,59,71,.25);
+  border-color:#fff;
+  color:#fff;
+}
+.comment-thread{display:flex;flex-direction:column;gap:6px}
+.comment-item{
+  padding:9px 13px;border-radius:14px;
+  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.09);
+  font-size:.86rem;line-height:1.55;
+}
+.comment-item strong{color:#ffb8bc;font-weight:500;margin-right:6px}
+.comment-meta-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:5px;font-size:.72rem;color:var(--muted);
+}
+.btn-mini-action{
+  border:0;background:none;color:#ffb8bc;font:inherit;font-size:.74rem;
+  cursor:pointer;padding:0;text-decoration:underline;opacity:.85;
+}
+.btn-mini-action:hover{opacity:1;color:#fff}
+.btn-report-action{
+  border:0;background:none;color:#ff9ea3;font:inherit;font-size:.73rem;
+  cursor:pointer;padding:0;opacity:.82;
+}
+.btn-report-action:hover{opacity:1;color:#ff3b47;text-decoration:underline}
+
+.report-inline-form{
+  margin-top:8px;padding:10px 12px;border-radius:12px;
+  background:rgba(255,40,55,.12);border:1px solid rgba(255,95,105,.42);
+  display:flex;flex-direction:column;gap:8px;
+}
+.report-inline-form select,
+.report-inline-form input{
+  padding:8px 11px;font-size:.82rem;border-radius:10px;
+}
+
+.reply-list{
+  margin-left:16px;padding-left:12px;
+  border-left:2px solid rgba(255,80,90,.35);
+  display:flex;flex-direction:column;gap:6px;
+}
+.reply-item{
+  padding:8px 12px;border-radius:12px;
+  background:rgba(255,59,71,.08);border:1px solid rgba(255,255,255,.08);
+  font-size:.83rem;line-height:1.5;
+}
+.reply-item strong{color:#ffc8cc;font-weight:500;margin-right:5px}
+
+.replying-banner{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:10px;
+  background:rgba(255,59,71,.18);border:1px solid var(--border-glow);
+  font-size:.78rem;color:#ffd0d4;
+}
+.replying-banner button{
+  border:0;background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;
+}
+
+.comment-form{display:flex;gap:8px;margin-top:4px}
+.comment-form input{padding:10px 14px;font-size:.86rem;border-radius:12px}
+.comment-form button{
+  padding:0 16px;border-radius:12px;border:0;
+  background:rgba(255,255,255,.9);color:var(--bg-2);
+  font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.comment-form button:hover{background:#fff}
+.comment-status{font-size:.75rem;color:var(--muted);min-height:1.1em}
+.comment-status.ok{color:#9effbe}
+.comment-status.err{color:#ff9ea3}
+
+.admin-section-title{
+  margin:22px 0 12px;font-size:1.15rem;color:#ffc2c6;
+  display:flex;align-items:center;gap:8px;
+}
+.report-alert-card{
+  background:linear-gradient(145deg, rgba(255,40,55,.16), rgba(20,5,7,.85));
+  border:1px solid rgba(255,95,105,.5);border-radius:18px;
+  padding:15px 18px;margin-bottom:12px;
+  box-shadow:0 12px 28px rgba(0,0,0,.45);
+}
+.report-badge{
+  display:inline-block;padding:3px 10px;border-radius:999px;
+  background:rgba(255,59,71,.28);border:1px solid rgba(255,110,120,.5);
+  color:#ffb8bc;font-size:.75rem;font-weight:500;
+}
+
 .admin-card{
   background:var(--glass);border:1px solid var(--border);border-radius:18px;
   padding:16px;margin-bottom:12px;cursor:pointer;
@@ -336,7 +638,10 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
   <section class="screen" id="s-guide">
     <div class="topbar">
       <span class="pill" id="userBadge"></span>
-      <button type="button" class="btn-ghost" id="logoutBtn">ออกจากระบบ / สลับบัญชี</button>
+      <div class="topbar-right">
+        <button type="button" class="btn-ghost" id="openReviewsFromGuideBtn">♥ กระดานรีวิวบอท</button>
+        <button type="button" class="btn-ghost" id="logoutBtn">ออกจากระบบ / สลับบัญชี</button>
+      </div>
     </div>
 
     <div class="guide-card">
@@ -361,7 +666,10 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
   <section class="screen" id="s-chars">
     <div class="topbar">
       <button type="button" class="btn-ghost" data-nav="s-guide">← กลับหน้าเลือกแอป</button>
-      <button type="button" class="btn-ghost" id="openInboxBtn">กล่องแชททั้งหมดของฉัน</button>
+      <div class="topbar-right">
+        <button type="button" class="btn-ghost" id="openReviewsFromCharsBtn">♥ กระดานรีวิวบอท</button>
+        <button type="button" class="btn-ghost" id="openInboxBtn">กล่องแชททั้งหมดของฉัน</button>
+      </div>
     </div>
 
     <h2 id="charHeader">ตัวละครในระบบ</h2>
@@ -370,6 +678,60 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
     <div class="char-scroller" id="charGrid"></div>
 
     <button type="button" class="btn-primary" id="generalIssueBtn">แจ้งปัญหาทั่วไป / สอบถามเรื่องอื่นๆ กับนายโถง</button>
+  </section>
+
+  <section class="screen" id="s-reviews">
+    <div class="topbar">
+      <button type="button" class="btn-ghost" data-nav="s-guide">← กลับหน้าคู่มือ</button>
+      <div class="topbar-right">
+        <button type="button" class="btn-ghost" id="refreshReviewsBtn">↻ รีเฟรชรีวิว</button>
+        <button type="button" class="btn-ghost" id="openInboxFromReviewBtn">กล่องแชทของฉัน</button>
+      </div>
+    </div>
+
+    <h2>กระดานรีวิวบอทของนายโถง</h2>
+    <p class="lead">พิมพ์ <strong>@</strong> เพื่อเรียกดูบอททั้งหมดของนายโถง แล้วพิมพ์ชื่อต่อเพื่อกรอง กดเลือกบอทที่เล่นมา แล้วหวดรีวิวตรงๆ โหดๆ ได้เลย แนบภาพ PNG / ภาพในแกลเลอรี่ แก้ไขหรือลบโพสต์ของตัวเองได้!</p>
+
+    <div class="no-dm-note">
+      กฎกระดาน: <strong>ทักส่วนตัว (DM) กันไม่ได้เด็ดขาด</strong> และ <strong>ห้ามแจก/แปะช่องทางติดต่อ</strong> (ลิงก์โซเชียล อีเมล เบอร์โทร ไอดีติดต่อ) ในรีวิวหรือคอมเมนต์ครับ
+    </div>
+
+    <div class="panel">
+      <label for="botMentionInput">1. พิมพ์ @ เพื่อเลือกบอทของนายโถง *</label>
+      <div class="mention-wrap">
+        <input id="botMentionInput" autocomplete="off" placeholder="พิมพ์ @ แล้วตามด้วยชื่อบอท เช่น @มาเฟีย หรือกด @ เพื่อดูทั้งหมด">
+        <div class="mention-box" id="mentionBox"></div>
+      </div>
+      <div id="selectedBotChipWrap"></div>
+
+      <label>2. ฟีลหลังเล่นจบ (เลือกได้)</label>
+      <div class="vibe-row" id="vibeRow">
+        <button type="button" class="vibe-btn active" data-vibe="โหดจัด เต็มสิบไม่หัก">🔥 โหดจัด เต็มสิบไม่หัก</button>
+        <button type="button" class="vibe-btn" data-vibe="ตึงเครียด ใจสั่น">⚡ ตึงเครียด ใจสั่น</button>
+        <button type="button" class="vibe-btn" data-vibe="น้ำตาซึม / จุกอก">💔 น้ำตาซึม / จุกอก</button>
+        <button type="button" class="vibe-btn" data-vibe="ปั่น / แสบทรวง">😈 ปั่น / แสบทรวง</button>
+        <button type="button" class="vibe-btn" data-vibe="ต้องปรับปรุง / บทหลุด">🛠️ ต้องปรับปรุง / บทหลุด</button>
+      </div>
+
+      <label for="reviewTextInput">3. เล่ามาว่าเล่นแล้วเป็นยังไงบ้าง *</label>
+      <textarea id="reviewTextInput" rows="3" maxlength="1800" placeholder="เช่น เล่นแล้วบทโคตรดึง คาแรคเตอร์ไม่หลุดเลย แต่ตอนจบแอบตับพังยับๆ..."></textarea>
+
+      <label>4. แนบรูปภาพ PNG / ภาพในแกลเลอรี่ (ไม่บังคับ · สูงสุด 3 รูป)</label>
+      <div class="img-upload-bar">
+        <input type="file" id="reviewImgInput" accept="image/png,image/jpeg,image/webp,image/*" multiple hidden>
+        <button type="button" class="btn-upload-img" id="pickReviewImgBtn">🖼️ เลือกรูปภาพ / PNG จากแกลเลอรี่</button>
+        <span class="img-hint" id="reviewImgCount">เลือกได้สูงสุด 3 รูป (ย่อขนาดอัตโนมัติ)</span>
+      </div>
+      <div class="img-preview-grid" id="newReviewImgPreview"></div>
+
+      <div class="alert-err" id="reviewErr"></div>
+      <div class="alert-ok" id="reviewOk"></div>
+      <button type="button" class="btn-primary" id="submitReviewBtn">โพสต์รีวิวขึ้นกระดาน</button>
+    </div>
+
+    <div class="review-feed" id="reviewFeed">
+      <p class="lead">กำลังโหลดรีวิว…</p>
+    </div>
   </section>
 
   <section class="screen" id="s-chat">
@@ -400,7 +762,12 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
       <h2>แดชบอร์ดแอดมิน · นายโถง</h2>
       <button type="button" class="btn-ghost" id="refreshAdminBtn">↻ รีเฟรชรายการ</button>
     </div>
-    <p class="lead">เลือกผู้เล่นด้านล่างเพื่ออ่านคำถามทั้งหมดและพิมพ์คำตอบยาวๆ ส่งกลับเข้าห้องแชทของผู้เล่นคนนั้น</p>
+    <p class="lead">ดูการแจ้งเตือนความไม่สบายใจจากคอมเมนต์ และเลือกผู้เล่นด้านล่างเพื่ออ่านคำถามทั้งหมดและพิมพ์คำตอบกลับ</p>
+
+    <div class="admin-section-title">🚨 แจ้งเตือนความไม่สบายใจจากคอมเมนต์</div>
+    <div id="adminDiscomfortList">กำลังโหลดรายงานความไม่สบายใจ…</div>
+
+    <div class="admin-section-title">💬 กล่องแชทผู้เล่น</div>
     <div id="adminThreads">กำลังโหลดข้อมูล…</div>
   </section>
 
@@ -421,6 +788,12 @@ input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px r
 
 </div>
 
+<!-- Lightbox ดูรูปขยายเต็มจอ -->
+<div class="lightbox-modal" id="imgLightbox">
+  <button type="button" class="lightbox-close" id="closeLightboxBtn" title="ปิด">✕</button>
+  <img id="lightboxImg" src="" alt="รูปภาพรีวิว">
+</div>
+
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKE8RgxYgIsusSlx1XHw_Hf8SdHuRCta53LVcX6nVOIU_c-3TuAEr2F4lTj4C6CYkpBQ/exec';
 
@@ -429,9 +802,24 @@ const AUTO_MSG_1 = 'สวัสดีครับ ผมนายโถง ค�
 const AUTO_MSG_2 = 'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ';
 
 const FALLBACK_CHARS = {
-  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Rubii AI', loreUrl: '' }],
-  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Puean AI', loreUrl: '' }]
+  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Rubii AI', loreUrl: '' }],
+  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Puean AI', loreUrl: '' }]
 };
+
+const VIBE_OPTIONS = [
+  { label: '🔥 โหดจัด เต็มสิบไม่หัก', val: 'โหดจัด เต็มสิบไม่หัก' },
+  { label: '⚡ ตึงเครียด ใจสั่น', val: 'ตึงเครียด ใจสั่น' },
+  { label: '💔 น้ำตาซึม / จุกอก', val: 'น้ำตาซึม / จุกอก' },
+  { label: '😈 ปั่น / แสบทรวง', val: 'ปั่น / แสบทรวง' },
+  { label: '🛠️ ต้องปรับปรุง / บทหลุด', val: 'ต้องปรับปรุง / บทหลุด' }
+];
+
+const DISCOMFORT_REASONS = [
+  'พฤติกรรมก้าวร้าว / ไม่ให้เกียรติ / พูดจาทำร้ายจิตใจ',
+  'ปั่นประสาท / ยั่วยุ / ทำให้บรรยากาศตึงเครียดไม่สบายใจ',
+  'สแปมคอมเมนต์ / แปะลิงก์หรือชักชวนออกนอกระบบ',
+  'สปอยล์เนื้อหาหรือใช้ถ้อยคำไม่เหมาะสม'
+];
 
 const $ = s => document.querySelector(s);
 const store = {
@@ -448,6 +836,20 @@ let activeChar = 'แจ้งปัญหาทั่วไป';
 let roomsData = {};
 let pollInterval = null;
 let lastSentAt = 0;
+
+// ===== BOT CATALOG, REVIEWS, IMAGES, GIF BG, EDIT/DELETE, HEART, REPORT & REPLY STATE =====
+let allBotsCache = [];
+let selectedReviewBot = null;
+let selectedVibe = 'โหดจัด เต็มสิบไม่หัก';
+let pendingReviewImages = [];
+let reviewsList = [];
+let discomfortReportsList = [];
+let mentionMatches = [];
+let mentionActiveIdx = 0;
+let editingReviewId = null;
+let activeReportKey = null; // `${reviewId}::${commentId}`
+const expandedReviews = new Set();
+const replyTargets = {};
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(el => el.classList.toggle('on', el.id === id));
@@ -476,6 +878,106 @@ async function apiPost(payload) {
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   });
+}
+
+function isSafeMediaUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const t = url.trim();
+  return /^https?:\/\//i.test(t) || t.startsWith('data:image/');
+}
+
+function getCharGifUrl(c) {
+  const raw = c.gif || c.bgGif || c.bg_gif || c.gifUrl || c.gif_url || '';
+  return isSafeMediaUrl(raw) ? raw.trim() : '';
+}
+
+function compressImageFile(file, maxDim = 640, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const isPng = file.type === 'image/png';
+        let dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+        if (dataUrl.length > 42000) {
+          dataUrl = canvas.toDataURL('image/webp', 0.72);
+        }
+        if (dataUrl.length > 42000) {
+          dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+        }
+        resolve(dataUrl);
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function processSelectedFiles(fileList, currentArr, maxCount = 3) {
+  const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+  const result = [...currentArr];
+  for (const file of files) {
+    if (result.length >= maxCount) break;
+    try {
+      const compressed = await compressImageFile(file);
+      result.push(compressed);
+    } catch (e) {}
+  }
+  return result;
+}
+
+function openLightbox(src) {
+  if (!src) return;
+  $('#lightboxImg').src = src;
+  $('#imgLightbox').classList.add('open');
+}
+$('#closeLightboxBtn').onclick = () => $('#imgLightbox').classList.remove('open');
+$('#imgLightbox').onclick = e => {
+  if (e.target.id === 'imgLightbox') $('#imgLightbox').classList.remove('open');
+};
+
+function containsContactInfo(text) {
+  const s = String(text || '');
+  if (/https?:\/\/|www\.|t\.me\/|discord\.gg\/|facebook\.com|fb\.com|instagram\.com|ig\.me|line\.me|tiktok\.com|x\.com|twitter\.com|youtube\.com|youtu\.be/i.test(s)) {
+    return true;
+  }
+  if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(s)) {
+    return true;
+  }
+  if (/(?:^|\s)(?:0[689]\d{8}|(?:\+66|66)\d{8,9})(?:\s|$)/.test(s)) {
+    return true;
+  }
+  if (/(?:ทัก|แอด|ไลน์|line|ไอดี|id|เฟส|fb|ไอจี|ig|ดิส|discord|เมล|gmail|เบอร์)\s*[:=]?\s*[@a-zA-Z0-9._-]{3,}/i.test(s)) {
+    return true;
+  }
+  return false;
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 document.querySelectorAll('#platGrid .plat-btn[data-plat]').forEach(btn => {
@@ -567,6 +1069,7 @@ $('#logoutBtn').onclick = () => {
 function enterGuide() {
   $('#userBadge').textContent = `ผู้เล่น: ${currentUser.nick} · ${currentUser.platform} (${currentUser.accId})`;
   showScreen('s-guide');
+  loadAllBotsCatalog();
 
   const textEl = $('#typedGuide');
   const cursor = $('#guideCursor');
@@ -590,13 +1093,7 @@ document.querySelectorAll('.app-card').forEach(card => {
   card.onclick = () => openAppCharacters(card.dataset.app);
 });
 
-async function openAppCharacters(appName) {
-  activeApp = appName;
-  $('#charHeader').textContent = `ตัวละครฝั่ง ${appName}`;
-  const grid = $('#charGrid');
-  grid.innerHTML = '<p class="lead">กำลังโหลดรายชื่อตัวละคร…</p>';
-  showScreen('s-chars');
-
+async function fetchCharactersForApp(appName) {
   let list = [];
   try {
     const res = await fetch(`${SCRIPT_URL}?action=characters&app=${encodeURIComponent(appName)}&t=${Date.now()}`);
@@ -605,23 +1102,79 @@ async function openAppCharacters(appName) {
       list = data.characters;
     }
   } catch (e) {}
-
   if (!list.length) list = FALLBACK_CHARS[appName] || [];
+  return list.map(c => ({
+    ...c,
+    app: c.app || appName,
+    gif: getCharGifUrl(c)
+  }));
+}
+
+async function loadAllBotsCatalog() {
+  try {
+    const [rubii, puean] = await Promise.all([
+      fetchCharactersForApp('Rubii AI'),
+      fetchCharactersForApp('Puean AI')
+    ]);
+    const map = new Map();
+    [...rubii, ...puean].forEach(bot => {
+      const key = `${bot.app}::${bot.name}`;
+      if (!map.has(key)) map.set(key, bot);
+    });
+    allBotsCache = Array.from(map.values());
+  } catch (e) {
+    allBotsCache = [...FALLBACK_CHARS['Rubii AI'], ...FALLBACK_CHARS['Puean AI']];
+  }
+}
+
+async function openAppCharacters(appName) {
+  activeApp = appName;
+  $('#charHeader').textContent = `ตัวละครฝั่ง ${appName}`;
+  const grid = $('#charGrid');
+  grid.innerHTML = '<p class="lead">กำลังโหลดรายชื่อตัวละคร…</p>';
+  showScreen('s-chars');
+
+  const list = await fetchCharactersForApp(appName);
   grid.innerHTML = '';
 
   list.forEach(c => {
     const card = document.createElement('div');
     card.className = 'char-card';
 
+    const gifUrl = getCharGifUrl(c);
     const poster = document.createElement('div');
     poster.className = 'char-poster';
-    if (c.img && /^https?:\/\//i.test(c.img)) {
+
+    if (gifUrl) {
+      const bgGif = document.createElement('img');
+      bgGif.className = 'char-poster-bg-gif';
+      bgGif.src = gifUrl;
+      bgGif.alt = `พื้นหลังเคลื่อนไหว ${c.name || ''}`;
+      bgGif.loading = 'lazy';
+      poster.append(bgGif);
+    } else if (c.img && isSafeMediaUrl(c.img)) {
       poster.style.backgroundImage = `url("${c.img.replace(/"/g, '%22')}")`;
+      poster.style.backgroundSize = 'cover';
+      poster.style.backgroundPosition = 'center';
     }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'char-poster-overlay';
+
     const genre = document.createElement('span');
     genre.className = 'char-genre';
     genre.textContent = c.genre || appName;
-    poster.append(genre);
+    overlay.append(genre);
+
+    const captionText = c.badge || c.caption || c.tagline || (gifUrl ? c.name : '');
+    if (captionText) {
+      const cap = document.createElement('div');
+      cap.className = 'char-poster-caption';
+      cap.textContent = captionText;
+      overlay.append(cap);
+    }
+
+    poster.append(overlay);
 
     const hasLink = c.link && /^https?:\/\//i.test(c.link) && c.link !== 'https://';
     const titleEl = hasLink ? document.createElement('a') : document.createElement('div');
@@ -669,7 +1222,7 @@ async function openAppCharacters(appName) {
     askBtn.type = 'button';
     askBtn.className = 'btn-ask';
     askBtn.textContent = 'ส่งข้อความหาครีเอตเตอร์นายโถง';
-    askBtn.onclick = () => openChatRoom(appName, c.name);
+    askBtn.onclick = () => openChatRoom(appName, c.name, gifUrl);
     actions.append(askBtn);
 
     card.append(actions);
@@ -677,14 +1230,1040 @@ async function openAppCharacters(appName) {
   });
 }
 
-$('#generalIssueBtn').onclick = () => openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป');
+// ===== REVIEWS, @ MENTION, IMAGES, GIF BG, EDIT/DELETE, HEART, REPORT & REPLY LOGIC =====
+$('#openReviewsFromGuideBtn').onclick = openReviewsScreen;
+$('#openReviewsFromCharsBtn').onclick = openReviewsScreen;
+$('#refreshReviewsBtn').onclick = () => loadReviewsFromSheet(true);
+$('#openInboxFromReviewBtn').onclick = () => {
+  const keys = Object.keys(roomsData);
+  if (keys.length) {
+    const first = roomsData[keys[0]];
+    openChatRoom(first.app, first.char, first.gif || '');
+  } else {
+    openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป', '');
+  }
+};
+
+async function openReviewsScreen() {
+  showScreen('s-reviews');
+  if (!allBotsCache.length) await loadAllBotsCatalog();
+  loadLocalReviews();
+  renderReviewsFeed();
+  await loadReviewsFromSheet(false);
+}
+
+function reviewStorageKey() {
+  return 'nt_v2_reviews_cache';
+}
+function likedStorageKey() {
+  return `nt_v2_liked_${currentUser ? currentUser.accId : 'guest'}`;
+}
+function getLikedSet() {
+  try {
+    return new Set(JSON.parse(store.get(likedStorageKey()) || '[]') || []);
+  } catch (e) {
+    return new Set();
+  }
+}
+function saveLikedSet(set) {
+  store.set(likedStorageKey(), JSON.stringify(Array.from(set)));
+}
+
+function normalizeComment(c) {
+  return {
+    ...c,
+    createdAt: Number(c.createdAt) || Date.now(),
+    hearts: Number(c.hearts) || 0,
+    parentId: c.parentId ? String(c.parentId) : '',
+    replyToAuthor: c.replyToAuthor ? String(c.replyToAuthor) : ''
+  };
+}
+
+function parseImagesField(raw) {
+  if (Array.isArray(raw)) return raw.filter(x => typeof x === 'string' && isSafeMediaUrl(x));
+  if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.filter(x => typeof x === 'string' && isSafeMediaUrl(x));
+    } catch (e) {
+      if (isSafeMediaUrl(raw.trim())) return [raw.trim()];
+    }
+  }
+  return [];
+}
+
+function normalizeReview(r) {
+  return {
+    ...r,
+    createdAt: Number(r.createdAt) || Date.now(),
+    updatedAt: Number(r.updatedAt) || 0,
+    hearts: Number(r.hearts) || 0,
+    gif: getCharGifUrl(r),
+    images: parseImagesField(r.images),
+    comments: Array.isArray(r.comments) ? r.comments.map(normalizeComment) : []
+  };
+}
+
+function loadLocalReviews() {
+  try {
+    const raw = JSON.parse(store.get(reviewStorageKey()) || '[]');
+    if (Array.isArray(raw)) {
+      reviewsList = raw.map(normalizeReview);
+    }
+  } catch (e) {}
+}
+function saveLocalReviews() {
+  try {
+    store.set(reviewStorageKey(), JSON.stringify(reviewsList));
+  } catch (e) {
+    try {
+      store.set(reviewStorageKey(), JSON.stringify(reviewsList.slice(0, 20)));
+    } catch (err) {}
+  }
+}
+
+function renderNewReviewImgPreview() {
+  const box = $('#newReviewImgPreview');
+  const hint = $('#reviewImgCount');
+  box.innerHTML = '';
+  hint.textContent = `เลือกแล้ว ${pendingReviewImages.length}/3 รูป (ย่อขนาดอัตโนมัติ)`;
+
+  pendingReviewImages.forEach((src, idx) => {
+    const thumb = document.createElement('div');
+    thumb.className = 'img-thumb';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'ตัวอย่างรูปภาพ';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.textContent = '✕';
+    delBtn.title = 'ลบรูปนี้';
+    delBtn.onclick = () => {
+      pendingReviewImages.splice(idx, 1);
+      renderNewReviewImgPreview();
+    };
+    thumb.append(img, delBtn);
+    box.append(thumb);
+  });
+}
+
+$('#pickReviewImgBtn').onclick = () => $('#reviewImgInput').click();
+$('#reviewImgInput').addEventListener('change', async e => {
+  const err = $('#reviewErr');
+  err.textContent = '';
+  if (pendingReviewImages.length >= 3) {
+    err.textContent = 'แนบรูปได้สูงสุด 3 รูปต่อโพสต์ครับ';
+    e.target.value = '';
+    return;
+  }
+  $('#pickReviewImgBtn').textContent = '⏳ กำลังประมวลผลรูป…';
+  pendingReviewImages = await processSelectedFiles(e.target.files, pendingReviewImages, 3);
+  $('#pickReviewImgBtn').textContent = '🖼️ เลือกรูปภาพ / PNG จากแกลเลอรี่';
+  e.target.value = '';
+  renderNewReviewImgPreview();
+});
+
+function getMentionQuery(val) {
+  const m = val.match(/(?:^|\s)@([^\s@]*)$/);
+  return m ? m[1].trim().toLowerCase() : null;
+}
+
+function renderMentionDropdown(query) {
+  const box = $('#mentionBox');
+  const q = (query || '').toLowerCase();
+  mentionMatches = allBotsCache.filter(b =>
+    !q ||
+    (b.name || '').toLowerCase().includes(q) ||
+    (b.app || '').toLowerCase().includes(q) ||
+    (b.genre || '').toLowerCase().includes(q)
+  );
+  mentionActiveIdx = 0;
+
+  if (!mentionMatches.length) {
+    box.innerHTML = '<div style="padding:10px 12px;font-size:.84rem;color:var(--muted)">ไม่พบบอทชื่อนี้ ลองพิมพ์ @ เฉยๆ เพื่อดูทั้งหมด</div>';
+    box.classList.add('open');
+    return;
+  }
+
+  box.innerHTML = '';
+  mentionMatches.forEach((bot, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mention-item' + (i === mentionActiveIdx ? ' active' : '');
+    btn.innerHTML = `<span><strong>@${escapeHtml(bot.name)}</strong> <small style="opacity:.65">(${escapeHtml(bot.genre || 'ทั่วไป')})</small></span><span class="mention-app">${escapeHtml(bot.app)}</span>`;
+    btn.onclick = () => selectBotForReview(bot);
+    box.append(btn);
+  });
+  box.classList.add('open');
+}
+
+function selectBotForReview(bot) {
+  selectedReviewBot = bot;
+  $('#botMentionInput').value = `@${bot.name}`;
+  $('#mentionBox').classList.remove('open');
+  renderSelectedBotChip();
+}
+
+function renderSelectedBotChip() {
+  const wrap = $('#selectedBotChipWrap');
+  if (!selectedReviewBot) {
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.innerHTML = `
+    <span class="selected-bot-chip">
+      เลือกแล้ว: <strong>@${escapeHtml(selectedReviewBot.name)}</strong> (${escapeHtml(selectedReviewBot.app)})
+      <button type="button" id="clearBotChipBtn" title="เปลี่ยนบอท">✕</button>
+    </span>
+  `;
+  $('#clearBotChipBtn').onclick = () => {
+    selectedReviewBot = null;
+    $('#botMentionInput').value = '';
+    renderSelectedBotChip();
+    $('#botMentionInput').focus();
+  };
+}
+
+$('#botMentionInput').addEventListener('input', e => {
+  const val = e.target.value;
+  if (selectedReviewBot && val !== `@${selectedReviewBot.name}`) {
+    selectedReviewBot = null;
+    renderSelectedBotChip();
+  }
+  const q = getMentionQuery(val);
+  if (q !== null) {
+    renderMentionDropdown(q);
+  } else {
+    $('#mentionBox').classList.remove('open');
+  }
+});
+
+$('#botMentionInput').addEventListener('keydown', e => {
+  const box = $('#mentionBox');
+  if (!box.classList.contains('open') || !mentionMatches.length) return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    mentionActiveIdx = (mentionActiveIdx + 1) % mentionMatches.length;
+    renderMentionDropdown(getMentionQuery($('#botMentionInput').value) || '');
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    mentionActiveIdx = (mentionActiveIdx - 1 + mentionMatches.length) % mentionMatches.length;
+    renderMentionDropdown(getMentionQuery($('#botMentionInput').value) || '');
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    selectBotForReview(mentionMatches[mentionActiveIdx]);
+  } else if (e.key === 'Escape') {
+    box.classList.remove('open');
+  }
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.mention-wrap')) {
+    $('#mentionBox').classList.remove('open');
+  }
+});
+
+document.querySelectorAll('#vibeRow .vibe-btn').forEach(btn => {
+  btn.onclick = () => {
+    selectedVibe = btn.dataset.vibe;
+    document.querySelectorAll('#vibeRow .vibe-btn').forEach(b => b.classList.toggle('active', b === btn));
+  };
+});
+
+$('#submitReviewBtn').onclick = async () => {
+  const err = $('#reviewErr');
+  const ok = $('#reviewOk');
+  err.textContent = '';
+  ok.textContent = '';
+
+  if (!currentUser) {
+    err.textContent = 'กรุณาเข้าสู่ระบบก่อนโพสต์รีวิวครับ';
+    return;
+  }
+
+  let bot = selectedReviewBot;
+  const rawInput = $('#botMentionInput').value.trim();
+  if (!bot && rawInput) {
+    const cleanName = rawInput.replace(/^@+/, '').trim().toLowerCase();
+    bot = allBotsCache.find(b => (b.name || '').toLowerCase() === cleanName) ||
+          allBotsCache.find(b => (b.name || '').toLowerCase().includes(cleanName));
+  }
+
+  const text = $('#reviewTextInput').value.trim();
+  if (!bot) {
+    return err.textContent = 'พิมพ์ @ แล้วเลือกบอทของนายโถงจากรายการก่อนนะครับ';
+  }
+  if (!text && !pendingReviewImages.length) {
+    return err.textContent = 'เขียนเล่าหรือแนบรูปภาพอย่างน้อย 1 อย่างก่อนโพสต์นะครับ';
+  }
+  if (containsContactInfo(text)) {
+    return err.textContent = 'ห้ามแปะลิงก์โซเชียล อีเมล เบอร์โทร หรือช่องทางติดต่อในรีวิวนะครับ';
+  }
+
+  const btn = $('#submitReviewBtn');
+  btn.disabled = true;
+  btn.textContent = 'กำลังโพสต์รีวิว…';
+
+  const reviewId = 'REV-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+  const imagesToSave = [...pendingReviewImages];
+  const gifUrl = getCharGifUrl(bot);
+  const newRev = normalizeReview({
+    reviewId,
+    accId: currentUser.accId,
+    author: currentUser.nick,
+    botName: bot.name,
+    botApp: bot.app,
+    gif: gifUrl,
+    vibe: selectedVibe,
+    text,
+    images: imagesToSave,
+    createdAt: Date.now(),
+    updatedAt: 0,
+    hearts: 0,
+    comments: []
+  });
+
+  reviewsList.unshift(newRev);
+  saveLocalReviews();
+  renderReviewsFeed();
+
+  $('#reviewTextInput').value = '';
+  $('#botMentionInput').value = '';
+  selectedReviewBot = null;
+  pendingReviewImages = [];
+  renderSelectedBotChip();
+  renderNewReviewImgPreview();
+
+  try {
+    await apiPost({
+      type: 'review',
+      reviewId: newRev.reviewId,
+      accId: newRev.accId,
+      author: newRev.author,
+      botName: newRev.botName,
+      botApp: newRev.botApp,
+      gif: newRev.gif,
+      vibe: newRev.vibe,
+      text: newRev.text,
+      images: JSON.stringify(imagesToSave),
+      createdAt: newRev.createdAt
+    });
+    ok.textContent = 'โพสต์รีวิวขึ้นกระดานเรียบร้อย!';
+    setTimeout(() => loadReviewsFromSheet(false), 1000);
+  } catch (e) {
+    err.textContent = 'บันทึกในเครื่องแล้ว แต่ส่งไป Google Sheet ไม่สำเร็จ ลองเช็ก Apps Script ครับ';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'โพสต์รีวิวขึ้นกระดาน';
+  }
+};
+
+async function deleteReviewPost(rev) {
+  if (!currentUser || String(rev.accId) !== String(currentUser.accId)) return;
+  const confirmed = confirm('ยืนยันการลบโพสต์รีวิวนี้ใช่ไหมครับ? (ลบแล้วไม่สามารถกู้คืนได้)');
+  if (!confirmed) return;
+
+  reviewsList = reviewsList.filter(item => item.reviewId !== rev.reviewId);
+  if (editingReviewId === rev.reviewId) editingReviewId = null;
+  saveLocalReviews();
+  renderReviewsFeed();
+
+  try {
+    await apiPost({
+      type: 'delete_review',
+      reviewId: rev.reviewId,
+      accId: currentUser.accId
+    });
+  } catch (e) {}
+}
+
+async function loadReviewsFromSheet(showLoading) {
+  if (showLoading && !reviewsList.length) {
+    $('#reviewFeed').innerHTML = '<p class="lead">กำลังอัปเดตรีวิวล่าสุด…</p>';
+  }
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=reviews&t=${Date.now()}`);
+    const data = await res.json();
+    if (data.ok && Array.isArray(data.reviews)) {
+      const byId = new Map();
+
+      data.reviews.forEach(rawR => {
+        const r = normalizeReview(rawR);
+        byId.set(r.reviewId, r);
+      });
+
+      reviewsList.forEach(localR => {
+        if (!byId.has(localR.reviewId)) {
+          if (Date.now() - (localR.createdAt || 0) < 120000) {
+            byId.set(localR.reviewId, localR);
+          }
+          return;
+        }
+        const srvR = byId.get(localR.reviewId);
+        srvR.hearts = Math.max(Number(srvR.hearts) || 0, Number(localR.hearts) || 0);
+        if (!srvR.gif && localR.gif) srvR.gif = localR.gif;
+
+        if ((localR.updatedAt || 0) > (srvR.updatedAt || 0) && Date.now() - localR.updatedAt < 120000) {
+          srvR.text = localR.text;
+          srvR.vibe = localR.vibe;
+          srvR.images = localR.images;
+          srvR.updatedAt = localR.updatedAt;
+        } else if ((!srvR.images || !srvR.images.length) && localR.images && localR.images.length) {
+          srvR.images = localR.images;
+        }
+
+        const cMap = new Map();
+        (srvR.comments || []).forEach(c => {
+          cMap.set(c.commentId || `${c.author}-${c.text}-${c.createdAt}`, c);
+        });
+        (localR.comments || []).forEach(c => {
+          const k = c.commentId || `${c.author}-${c.text}-${c.createdAt}`;
+          if (!cMap.has(k)) {
+            cMap.set(k, c);
+          } else {
+            const existing = cMap.get(k);
+            existing.hearts = Math.max(Number(existing.hearts) || 0, Number(c.hearts) || 0);
+            existing.syncState = 'synced';
+          }
+        });
+        srvR.comments = Array.from(cMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      });
+
+      reviewsList = Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      saveLocalReviews();
+      renderReviewsFeed();
+    }
+  } catch (e) {
+    renderReviewsFeed();
+  }
+}
+
+async function toggleHeart(targetType, targetId, itemObj) {
+  if (!currentUser) {
+    alert('กรุณาเข้าสู่ระบบก่อนกดใจครับ');
+    return;
+  }
+  const likedSet = getLikedSet();
+  const key = `${targetType}:${targetId}`;
+  const alreadyLiked = likedSet.has(key);
+  const delta = alreadyLiked ? -1 : 1;
+
+  if (alreadyLiked) {
+    likedSet.delete(key);
+  } else {
+    likedSet.add(key);
+  }
+  saveLikedSet(likedSet);
+
+  itemObj.hearts = Math.max(0, (Number(itemObj.hearts) || 0) + delta);
+  saveLocalReviews();
+  renderReviewsFeed();
+
+  try {
+    await apiPost({
+      type: 'heart',
+      targetType,
+      targetId,
+      accId: currentUser.accId,
+      delta
+    });
+  } catch (e) {}
+}
+
+async function submitDiscomfortReport(rev, commentObj, reason, detail, statusEl) {
+  if (!currentUser) {
+    alert('กรุณาเข้าสู่ระบบก่อนแจ้งรายงานครับ');
+    return;
+  }
+  const cleanDetail = (detail || '').trim();
+  if (!cleanDetail) {
+    if (statusEl) {
+      statusEl.className = 'comment-status err';
+      statusEl.textContent = 'กรุณาพิมพ์รายละเอียดว่าพฤติกรรมนี้ทำให้ไม่สบายใจอย่างไรครับ';
+    }
+    return;
+  }
+
+  const reportPayload = {
+    type: 'report_comment',
+    reportId: 'RPT-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+    reviewId: rev.reviewId,
+    botName: rev.botName || '',
+    botApp: rev.botApp || '',
+    commentId: commentObj.commentId || '',
+    targetAuthor: commentObj.author || 'ผู้เล่น',
+    targetAccId: commentObj.accId || '',
+    commentText: commentObj.text || '',
+    reporterNick: currentUser.nick || 'ผู้เล่น',
+    reporterAccId: currentUser.accId || '',
+    reason,
+    detail: cleanDetail,
+    createdAt: Date.now()
+  };
+
+  activeReportKey = null;
+  renderReviewsFeed();
+
+  try {
+    await apiPost(reportPayload);
+    alert('ส่งแจ้งเตือนความไม่สบายใจไปยังหน้าแอดมินเรียบร้อยแล้วครับ');
+  } catch (e) {
+    alert('ส่งรายงานไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ');
+  }
+}
+
+function createCommentReportForm(rev, commentObj) {
+  const rKey = `${rev.reviewId}::${commentObj.commentId}`;
+  if (activeReportKey !== rKey) return null;
+
+  const box = document.createElement('div');
+  box.className = 'report-inline-form';
+
+  const title = document.createElement('div');
+  title.style.fontSize = '.8rem';
+  title.style.color = '#ffc2c6';
+  title.innerHTML = `⚑ แจ้งความไม่สบายใจต่อคอมเมนต์ของ <strong>${escapeHtml(commentObj.author || 'ผู้เล่น')}</strong> (ส่งขึ้นหน้าแอดมิน)`;
+
+  const sel = document.createElement('select');
+  DISCOMFORT_REASONS.forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r;
+    opt.textContent = r;
+    sel.append(opt);
+  });
+
+  const inp = document.createElement('input');
+  inp.placeholder = 'เล่าพฤติกรรมและสิ่งที่ทำให้รู้สึกไม่สบายใจ…';
+  inp.maxLength = 500;
+
+  const errLine = document.createElement('div');
+  errLine.className = 'comment-status err';
+
+  const row = document.createElement('div');
+  row.className = 'edit-actions-row';
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'btn-cancel-edit';
+  cancelBtn.textContent = 'ยกเลิก';
+  cancelBtn.onclick = () => {
+    activeReportKey = null;
+    renderReviewsFeed();
+  };
+
+  const sendBtn = document.createElement('button');
+  sendBtn.type = 'button';
+  sendBtn.className = 'btn-save-edit';
+  sendBtn.textContent = 'ส่งแจ้งแอดมิน';
+  sendBtn.onclick = () => submitDiscomfortReport(rev, commentObj, sel.value, inp.value, errLine);
+
+  row.append(cancelBtn, sendBtn);
+  box.append(title, sel, inp, errLine, row);
+  return box;
+}
+
+async function postCommentToSheet(rev, commentObj, statusEl) {
+  if (statusEl) {
+    statusEl.className = 'comment-status';
+    statusEl.textContent = 'กำลังส่งคอมเมนต์ไปที่ Google Sheet…';
+  }
+  try {
+    await apiPost({
+      type: 'comment',
+      commentId: commentObj.commentId,
+      reviewId: rev.reviewId,
+      parentId: commentObj.parentId || '',
+      replyToAuthor: commentObj.replyToAuthor || '',
+      accId: commentObj.accId,
+      author: commentObj.author,
+      text: commentObj.text,
+      createdAt: commentObj.createdAt
+    });
+    commentObj.syncState = 'synced';
+    saveLocalReviews();
+    if (statusEl) {
+      statusEl.className = 'comment-status ok';
+      statusEl.textContent = 'บันทึกเรียบร้อยแล้ว';
+    }
+    setTimeout(() => loadReviewsFromSheet(false), 900);
+  } catch (e) {
+    commentObj.syncState = 'failed';
+    saveLocalReviews();
+    if (statusEl) {
+      statusEl.className = 'comment-status err';
+      statusEl.textContent = 'ส่งไม่สำเร็จ ลองกดส่งใหม่อีกครั้ง';
+    }
+  }
+}
+
+function renderReviewsFeed() {
+  const feed = $('#reviewFeed');
+  if (!reviewsList.length) {
+    feed.innerHTML = '<div class="panel"><p class="lead" style="margin:0">ยังไม่มีใครเปิดรีวิวบอทเลย มาประเดิมคนแรกแบบโหดๆ กัน!</p></div>';
+    return;
+  }
+
+  const likedSet = getLikedSet();
+  feed.innerHTML = '';
+
+  reviewsList.forEach(rev => {
+    const card = document.createElement('div');
+    card.className = 'review-card';
+
+    const revLiked = likedSet.has(`review:${rev.reviewId}`);
+    const revHearts = Number(rev.hearts) || 0;
+    const isOwner = currentUser && String(rev.accId) === String(currentUser.accId);
+    const isEditing = editingReviewId === rev.reviewId;
+    const editedTag = rev.updatedAt ? ` · แก้ไขเมื่อ ${formatThai(rev.updatedAt)}` : '';
+
+    const head = document.createElement('div');
+    head.className = 'review-head';
+    head.innerHTML = `
+      <div>
+        <span class="bot-tag">@${escapeHtml(rev.botName)}</span>
+        <span style="font-size:.78rem;color:var(--muted);margin-left:6px">${escapeHtml(rev.botApp || '')}</span>
+        <div class="review-meta" style="margin-top:6px">รีวิวโดย <strong>${escapeHtml(rev.author || 'ผู้เล่น')}</strong> · ${formatThai(rev.createdAt)}${editedTag}</div>
+      </div>
+      <span class="vibe-badge">${escapeHtml(rev.vibe || 'รีวิวผู้เล่น')}</span>
+    `;
+    card.append(head);
+
+    if (isEditing) {
+      const editBox = document.createElement('div');
+      editBox.className = 'edit-post-box';
+
+      let editVibe = rev.vibe || 'โหดจัด เต็มสิบไม่หัก';
+      let editImages = Array.isArray(rev.images) ? [...rev.images] : [];
+
+      const vibeWrap = document.createElement('div');
+      vibeWrap.className = 'vibe-row';
+      VIBE_OPTIONS.forEach(opt => {
+        const vb = document.createElement('button');
+        vb.type = 'button';
+        vb.className = 'vibe-btn' + (opt.val === editVibe ? ' active' : '');
+        vb.textContent = opt.label;
+        vb.onclick = () => {
+          editVibe = opt.val;
+          vibeWrap.querySelectorAll('.vibe-btn').forEach(x => x.classList.toggle('active', x === vb));
+        };
+        vibeWrap.append(vb);
+      });
+
+      const editTextarea = document.createElement('textarea');
+      editTextarea.rows = 3;
+      editTextarea.maxLength = 1800;
+      editTextarea.value = rev.text || '';
+
+      const imgBar = document.createElement('div');
+      imgBar.className = 'img-upload-bar';
+      const fileInp = document.createElement('input');
+      fileInp.type = 'file';
+      fileInp.accept = 'image/png,image/jpeg,image/webp,image/*';
+      fileInp.multiple = true;
+      fileInp.hidden = true;
+
+      const addImgBtn = document.createElement('button');
+      addImgBtn.type = 'button';
+      addImgBtn.className = 'btn-upload-img';
+      addImgBtn.textContent = '🖼️ เพิ่ม/เปลี่ยนรูปภาพ (สูงสุด 3 รูป)';
+      addImgBtn.onclick = () => fileInp.click();
+
+      const previewGrid = document.createElement('div');
+      previewGrid.className = 'img-preview-grid';
+
+      const renderEditThumbs = () => {
+        previewGrid.innerHTML = '';
+        editImages.forEach((src, i) => {
+          const th = document.createElement('div');
+          th.className = 'img-thumb';
+          const im = document.createElement('img');
+          im.src = src;
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.textContent = '✕';
+          rm.onclick = () => {
+            editImages.splice(i, 1);
+            renderEditThumbs();
+          };
+          th.append(im, rm);
+          previewGrid.append(th);
+        });
+      };
+      renderEditThumbs();
+
+      fileInp.addEventListener('change', async e => {
+        addImgBtn.textContent = '⏳ กำลังประมวลผลรูป…';
+        editImages = await processSelectedFiles(e.target.files, editImages, 3);
+        addImgBtn.textContent = '🖼️ เพิ่ม/เปลี่ยนรูปภาพ (สูงสุด 3 รูป)';
+        e.target.value = '';
+        renderEditThumbs();
+      });
+
+      imgBar.append(fileInp, addImgBtn);
+
+      const editErr = document.createElement('div');
+      editErr.className = 'alert-err';
+      editErr.style.marginTop = '4px';
+
+      const btnRow = document.createElement('div');
+      btnRow.className = 'edit-actions-row';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'btn-cancel-edit';
+      cancelBtn.textContent = 'ยกเลิก';
+      cancelBtn.onclick = () => {
+        editingReviewId = null;
+        renderReviewsFeed();
+      };
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'btn-save-edit';
+      saveBtn.textContent = 'บันทึกการแก้ไข';
+      saveBtn.onclick = async () => {
+        const newText = editTextarea.value.trim();
+        editErr.textContent = '';
+        if (!newText && !editImages.length) {
+          editErr.textContent = 'กรุณาใส่ข้อความหรือรูปภาพอย่างน้อย 1 อย่างครับ';
+          return;
+        }
+        if (containsContactInfo(newText)) {
+          editErr.textContent = 'ห้ามแปะลิงก์โซเชียล อีเมล เบอร์โทร หรือช่องทางติดต่อนะครับ';
+          return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'กำลังบันทึก…';
+
+        rev.text = newText;
+        rev.vibe = editVibe;
+        rev.images = [...editImages];
+        rev.updatedAt = Date.now();
+        editingReviewId = null;
+        saveLocalReviews();
+        renderReviewsFeed();
+
+        try {
+          await apiPost({
+            type: 'edit_review',
+            reviewId: rev.reviewId,
+            accId: currentUser.accId,
+            vibe: rev.vibe,
+            text: rev.text,
+            images: JSON.stringify(rev.images),
+            updatedAt: rev.updatedAt
+          });
+        } catch (e) {}
+      };
+
+      btnRow.append(cancelBtn, saveBtn);
+      editBox.append(vibeWrap, editTextarea, imgBar, previewGrid, editErr, btnRow);
+      card.append(editBox);
+    } else {
+      if (rev.text) {
+        const body = document.createElement('div');
+        body.className = 'review-body';
+        body.textContent = rev.text;
+        card.append(body);
+      }
+
+      if (Array.isArray(rev.images) && rev.images.length) {
+        const gal = document.createElement('div');
+        gal.className = 'review-gallery';
+        rev.images.forEach(src => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `รูปภาพรีวิว ${rev.botName || ''}`;
+          img.loading = 'lazy';
+          img.onclick = () => openLightbox(src);
+          gal.append(img);
+        });
+        card.append(gal);
+      }
+    }
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'review-toolbar';
+    const revHeartBtn = document.createElement('button');
+    revHeartBtn.type = 'button';
+    revHeartBtn.className = 'btn-heart' + (revLiked ? ' liked' : '');
+    revHeartBtn.innerHTML = `<span>${revLiked ? '♥' : '♡'}</span> <span>ถูกใจ</span> <strong>${revHearts}</strong>`;
+    revHeartBtn.onclick = () => toggleHeart('review', rev.reviewId, rev);
+    toolbar.append(revHeartBtn);
+
+    if (isOwner && !isEditing) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn-edit-post';
+      editBtn.textContent = '✎ แก้ไขโพสต์';
+      editBtn.onclick = () => {
+        editingReviewId = rev.reviewId;
+        renderReviewsFeed();
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-delete-post';
+      delBtn.textContent = '🗑 ลบโพสต์';
+      delBtn.onclick = () => deleteReviewPost(rev);
+
+      toolbar.append(editBtn, delBtn);
+    }
+
+    const cBox = document.createElement('div');
+    cBox.className = 'comments-box';
+
+    const thinkNote = document.createElement('div');
+    thinkNote.className = 'comment-think-note';
+    thinkNote.textContent = '⚠️ ข้อควรระวัง: คอมเมนต์แล้วไม่สามารถลบได้ กรุณาไตร่ตรองและคิดให้ถี่ถ้วนก่อนคอมเมนต์นะครับ';
+    cBox.append(thinkNote);
+
+    const allComments = Array.isArray(rev.comments) ? rev.comments : [];
+    const topComments = allComments.filter(c => !c.parentId);
+    const repliesByParent = {};
+    allComments.filter(c => c.parentId).forEach(r => {
+      if (!repliesByParent[r.parentId]) repliesByParent[r.parentId] = [];
+      repliesByParent[r.parentId].push(r);
+    });
+
+    const isExpanded = expandedReviews.has(rev.reviewId);
+    const hiddenCount = topComments.length > 2 ? topComments.length - 2 : 0;
+    const visibleTop = (!isExpanded && topComments.length > 2)
+      ? topComments.slice(-2)
+      : topComments;
+
+    if (topComments.length > 2) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'btn-expand-comments';
+      toggleBtn.textContent = isExpanded
+        ? 'ย่อคอมเมนต์ให้เหลือ 2 เม้นต์ล่าสุด'
+        : `อ่านคอมเมนต์เพิ่มเติม (อีก ${hiddenCount} เม้นต์ · ทั้งหมด ${topComments.length})`;
+      toggleBtn.onclick = () => {
+        if (expandedReviews.has(rev.reviewId)) {
+          expandedReviews.delete(rev.reviewId);
+        } else {
+          expandedReviews.add(rev.reviewId);
+        }
+        renderReviewsFeed();
+      };
+      cBox.append(toggleBtn);
+    }
+
+    const cInput = document.createElement('input');
+    cInput.placeholder = 'คอมเมนต์เสริม / เถียง / แชร์ฟีลแบบธรรมชาติ (คอมเมนต์แล้วลบไม่ได้)…';
+    cInput.maxLength = 600;
+
+    const statusEl = document.createElement('div');
+    statusEl.className = 'comment-status';
+
+    const activeReply = replyTargets[rev.reviewId] || null;
+    if (activeReply) {
+      const banner = document.createElement('div');
+      banner.className = 'replying-banner';
+      banner.innerHTML = `<span>กำลังตอบกลับ <strong>${escapeHtml(activeReply.author)}</strong></span><button type="button">✕ ยกเลิก</button>`;
+      banner.querySelector('button').onclick = () => {
+        delete replyTargets[rev.reviewId];
+        renderReviewsFeed();
+      };
+      cBox.append(banner);
+      cInput.placeholder = `พิมพ์ตอบกลับ ${activeReply.author}…`;
+    }
+
+    visibleTop.forEach(cm => {
+      const threadWrap = document.createElement('div');
+      threadWrap.className = 'comment-thread';
+
+      const cmLiked = likedSet.has(`comment:${cm.commentId}`);
+      const cmHearts = Number(cm.hearts) || 0;
+      const stateBadge = cm.syncState === 'failed' ? ' · ส่งไม่สำเร็จ' : '';
+
+      const item = document.createElement('div');
+      item.className = 'comment-item';
+      item.innerHTML = `<strong>${escapeHtml(cm.author || 'ผู้เล่น')}:</strong>${escapeHtml(cm.text)}`;
+
+      const metaRow = document.createElement('div');
+      metaRow.className = 'comment-meta-row';
+
+      const timeSpan = document.createElement('span');
+      timeSpan.textContent = `${formatThai(cm.createdAt)}${stateBadge}`;
+
+      const cmHeartBtn = document.createElement('button');
+      cmHeartBtn.type = 'button';
+      cmHeartBtn.className = 'btn-heart sm' + (cmLiked ? ' liked' : '');
+      cmHeartBtn.innerHTML = `<span>${cmLiked ? '♥' : '♡'}</span> <span>${cmHearts}</span>`;
+      cmHeartBtn.onclick = () => toggleHeart('comment', cm.commentId, cm);
+
+      const replyBtn = document.createElement('button');
+      replyBtn.type = 'button';
+      replyBtn.className = 'btn-mini-action';
+      replyBtn.textContent = 'ตอบกลับ';
+      replyBtn.onclick = () => {
+        replyTargets[rev.reviewId] = { commentId: cm.commentId, author: cm.author || 'ผู้เล่น' };
+        renderReviewsFeed();
+        setTimeout(() => {
+          const inp = card.querySelector('.comment-form input');
+          if (inp) inp.focus();
+        }, 30);
+      };
+
+      const reportBtn = document.createElement('button');
+      reportBtn.type = 'button';
+      reportBtn.className = 'btn-report-action';
+      reportBtn.textContent = '⚑ แจ้งความไม่สบายใจ';
+      reportBtn.onclick = () => {
+        const rk = `${rev.reviewId}::${cm.commentId}`;
+        activeReportKey = activeReportKey === rk ? null : rk;
+        renderReviewsFeed();
+      };
+
+      metaRow.append(timeSpan, cmHeartBtn, replyBtn, reportBtn);
+      item.append(metaRow);
+
+      const repForm = createCommentReportForm(rev, cm);
+      if (repForm) item.append(repForm);
+
+      threadWrap.append(item);
+
+      const childReplies = repliesByParent[cm.commentId] || [];
+      if (childReplies.length) {
+        const repBox = document.createElement('div');
+        repBox.className = 'reply-list';
+        childReplies.forEach(rp => {
+          const rpLiked = likedSet.has(`comment:${rp.commentId}`);
+          const rpHearts = Number(rp.hearts) || 0;
+          const rpEl = document.createElement('div');
+          rpEl.className = 'reply-item';
+          const mentionTag = rp.replyToAuthor ? `<span style="color:#ff9ea3;font-size:.76rem">@${escapeHtml(rp.replyToAuthor)} </span>` : '';
+          rpEl.innerHTML = `<strong>${escapeHtml(rp.author || 'ผู้เล่น')}:</strong>${mentionTag}${escapeHtml(rp.text)}`;
+
+          const rpMeta = document.createElement('div');
+          rpMeta.className = 'comment-meta-row';
+          const rpTime = document.createElement('span');
+          rpTime.textContent = formatThai(rp.createdAt);
+
+          const rpHeartBtn = document.createElement('button');
+          rpHeartBtn.type = 'button';
+          rpHeartBtn.className = 'btn-heart sm' + (rpLiked ? ' liked' : '');
+          rpHeartBtn.innerHTML = `<span>${rpLiked ? '♥' : '♡'}</span> <span>${rpHearts}</span>`;
+          rpHeartBtn.onclick = () => toggleHeart('comment', rp.commentId, rp);
+
+          const rpReplyBtn = document.createElement('button');
+          rpReplyBtn.type = 'button';
+          rpReplyBtn.className = 'btn-mini-action';
+          rpReplyBtn.textContent = 'ตอบกลับ';
+          rpReplyBtn.onclick = () => {
+            replyTargets[rev.reviewId] = { commentId: cm.commentId, author: rp.author || 'ผู้เล่น' };
+            renderReviewsFeed();
+            setTimeout(() => {
+              const inp = card.querySelector('.comment-form input');
+              if (inp) inp.focus();
+            }, 30);
+          };
+
+          const rpReportBtn = document.createElement('button');
+          rpReportBtn.type = 'button';
+          rpReportBtn.className = 'btn-report-action';
+          rpReportBtn.textContent = '⚑ แจ้งความไม่สบายใจ';
+          rpReportBtn.onclick = () => {
+            const rk = `${rev.reviewId}::${rp.commentId}`;
+            activeReportKey = activeReportKey === rk ? null : rk;
+            renderReviewsFeed();
+          };
+
+          rpMeta.append(rpTime, rpHeartBtn, rpReplyBtn, rpReportBtn);
+          rpEl.append(rpMeta);
+
+          const rpForm = createCommentReportForm(rev, rp);
+          if (rpForm) rpEl.append(rpForm);
+
+          repBox.append(rpEl);
+        });
+        threadWrap.append(repBox);
+      }
+
+      cBox.append(threadWrap);
+    });
+
+    const form = document.createElement('div');
+    form.className = 'comment-form';
+    const cBtn = document.createElement('button');
+    cBtn.type = 'button';
+    cBtn.textContent = activeReply ? 'ส่งคำตอบกลับ' : 'คอมเมนต์';
+
+    const sendComment = async () => {
+      const cText = cInput.value.trim();
+      if (!cText) {
+        statusEl.className = 'comment-status err';
+        statusEl.textContent = 'พิมพ์ข้อความก่อนส่งนะครับ';
+        return;
+      }
+      if (!currentUser) {
+        statusEl.className = 'comment-status err';
+        statusEl.textContent = 'กรุณาเข้าสู่ระบบก่อนคอมเมนต์ครับ';
+        return;
+      }
+      if (containsContactInfo(cText)) {
+        statusEl.className = 'comment-status err';
+        statusEl.textContent = 'ห้ามแปะลิงก์หรือแจกช่องทางติดต่อกันนะครับ';
+        return;
+      }
+
+      cBtn.disabled = true;
+      cInput.value = '';
+      const currentTarget = replyTargets[rev.reviewId] || null;
+      delete replyTargets[rev.reviewId];
+
+      const commentObj = normalizeComment({
+        commentId: 'CMT-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        reviewId: rev.reviewId,
+        parentId: currentTarget ? currentTarget.commentId : '',
+        replyToAuthor: currentTarget ? currentTarget.author : '',
+        accId: currentUser.accId,
+        author: currentUser.nick,
+        text: cText,
+        createdAt: Date.now(),
+        hearts: 0,
+        syncState: 'pending'
+      });
+
+      rev.comments = Array.isArray(rev.comments) ? rev.comments : [];
+      rev.comments.push(commentObj);
+      if (topComments.length + (commentObj.parentId ? 0 : 1) > 2) {
+        expandedReviews.add(rev.reviewId);
+      }
+      saveLocalReviews();
+      renderReviewsFeed();
+
+      await postCommentToSheet(rev, commentObj, null);
+      cBtn.disabled = false;
+    };
+
+    cBtn.onclick = sendComment;
+    cInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendComment();
+      }
+    });
+
+    form.append(cInput, cBtn);
+    cBox.append(form, statusEl);
+    card.append(toolbar, cBox);
+    feed.append(card);
+  });
+}
+
+// ===== CHAT & INBOX LOGIC =====
+$('#generalIssueBtn').onclick = () => openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป', '');
 $('#openInboxBtn').onclick = () => {
   const keys = Object.keys(roomsData);
   if (keys.length) {
     const first = roomsData[keys[0]];
-    openChatRoom(first.app, first.char);
+    openChatRoom(first.app, first.char, first.gif || '');
   } else {
-    openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป');
+    openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป', '');
   }
 };
 
@@ -701,12 +2280,15 @@ function saveLocalRooms() {
   store.set(storageKey(), JSON.stringify(roomsData));
 }
 
-async function openChatRoom(app, charName) {
+async function openChatRoom(app, charName, gifUrl = '') {
   activeApp = app || 'ทั่วไป';
   activeChar = charName || 'แจ้งปัญหาทั่วไป';
   const key = roomKey(activeApp, activeChar);
   if (!roomsData[key]) {
-    roomsData[key] = { app: activeApp, char: activeChar, items: [] };
+    roomsData[key] = { app: activeApp, char: activeChar, gif: gifUrl || '', items: [] };
+    saveLocalRooms();
+  } else if (gifUrl && !roomsData[key].gif) {
+    roomsData[key].gif = gifUrl;
     saveLocalRooms();
   }
 
@@ -730,7 +2312,7 @@ function renderRoomTabs() {
     btn.type = 'button';
     btn.className = 'room-tab' + (k === currentKey ? ' active' : '');
     btn.innerHTML = `${rm.char}<small>${rm.app} · ${rm.items.length} ข้อความ</small>`;
-    btn.onclick = () => openChatRoom(rm.app, rm.char);
+    btn.onclick = () => openChatRoom(rm.app, rm.char, rm.gif || '');
     box.append(btn);
   });
 }
@@ -798,6 +2380,7 @@ async function sendPlayerMessage() {
   input.value = '';
   const msgId = 'M-' + lastSentAt + '-' + Math.random().toString(36).slice(2, 6);
   const key = roomKey(activeApp, activeChar);
+  const currentGif = (roomsData[key] && roomsData[key].gif) || '';
   const item = { msgId, q: text, qAt: lastSentAt, a: '', aAt: 0, status: 'กำลังส่ง…' };
   roomsData[key].items.push(item);
   saveLocalRooms();
@@ -812,6 +2395,7 @@ async function sendPlayerMessage() {
       nick: currentUser.nick,
       app: activeApp,
       character: activeChar,
+      gif: currentGif,
       text
     });
     item.status = 'ส่งถึงนายโถงแล้ว';
@@ -835,7 +2419,7 @@ async function syncMessagesFromSheet() {
     data.messages.forEach(srv => {
       const k = roomKey(srv.app || 'ทั่วไป', srv.char || 'แจ้งปัญหาทั่วไป');
       if (!roomsData[k]) {
-        roomsData[k] = { app: srv.app || 'ทั่วไป', char: srv.char || 'แจ้งปัญหาทั่วไป', items: [] };
+        roomsData[k] = { app: srv.app || 'ทั่วไป', char: srv.char || 'แจ้งปัญหาทั่วไป', gif: srv.gif || '', items: [] };
         updated = true;
       }
       let local = roomsData[k].items.find(x => x.msgId === srv.msgId);
@@ -870,21 +2454,63 @@ async function syncMessagesFromSheet() {
   } catch (e) {}
 }
 
+// ===== ADMIN LOGIC (DISCOMFORT ALERTS + PLAYER THREADS) =====
 const adminKey = new URLSearchParams(location.search).get('admin');
 let currentThread = null;
 let pickedMsg = null;
+
+function renderDiscomfortReports() {
+  const rBox = $('#adminDiscomfortList');
+  if (!discomfortReportsList.length) {
+    rBox.innerHTML = '<p class="lead" style="margin:6px 0 18px">ยังไม่มีการแจ้งเตือนความไม่สบายใจจากคอมเมนต์ครับ</p>';
+    return;
+  }
+
+  rBox.innerHTML = '';
+  discomfortReportsList.forEach(rp => {
+    const el = document.createElement('div');
+    el.className = 'report-alert-card';
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="report-badge">⚑ ${escapeHtml(rp.reason || 'พฤติกรรมทำให้ไม่สบายใจ')}</span>
+        <span style="font-size:.76rem;color:var(--muted)">${formatThai(rp.createdAt)}</span>
+      </div>
+      <div style="margin-top:8px;font-size:.88rem">
+        ผู้แจ้ง: <strong>${escapeHtml(rp.reporterNick || 'ผู้เล่น')}</strong>
+        · คอมเมนต์ของ: <strong>${escapeHtml(rp.targetAuthor || 'ผู้เล่น')}</strong>
+        ${rp.botName ? `· บอท: <strong>@${escapeHtml(rp.botName)}</strong>` : ''}
+      </div>
+      <div style="margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.35);font-size:.84rem;color:#ffd0d4">
+        คอมเมนต์ต้นเรื่อง: "${escapeHtml(rp.commentText || '')}"
+      </div>
+      <div style="margin-top:8px;font-size:.9rem;line-height:1.55">
+        รายละเอียดความไม่สบายใจ: ${escapeHtml(rp.detail || '')}
+      </div>
+    `;
+    rBox.append(el);
+  });
+}
 
 async function loadAdminThreads() {
   showScreen('s-admin');
   const box = $('#adminThreads');
   box.innerHTML = 'กำลังโหลดข้อความของผู้เล่น…';
+  $('#adminDiscomfortList').innerHTML = 'กำลังโหลดรายงานความไม่สบายใจ…';
+
   try {
     const res = await fetch(`${SCRIPT_URL}?action=admin_list&key=${encodeURIComponent(adminKey)}&t=${Date.now()}`);
     const data = await res.json();
     if (!data.ok) {
       box.innerHTML = `<p class="alert-err">${data.error || 'ไม่มีสิทธิ์เข้าถึง'}</p>`;
+      $('#adminDiscomfortList').innerHTML = '';
       return;
     }
+
+    discomfortReportsList = Array.isArray(data.discomfortReports)
+      ? data.discomfortReports
+      : (Array.isArray(data.commentReports) ? data.commentReports : []);
+    renderDiscomfortReports();
+
     if (!data.threads.length) {
       box.innerHTML = '<p class="lead">ยังไม่มีข้อความแจ้งเข้ามาในระบบครับ</p>';
       return;
@@ -896,8 +2522,8 @@ async function loadAdminThreads() {
       card.className = 'admin-card';
       card.innerHTML = `
         <div>
-          <strong>${th.nick}</strong> <span style="opacity:.7;font-size:.85rem">(${th.platform}: ${th.contact})</span>
-          <div style="font-size:.9rem;margin-top:5px">[${last.app} · ${last.char}] ${last.q}</div>
+          <strong>${escapeHtml(th.nick)}</strong> <span style="opacity:.7;font-size:.85rem">(${escapeHtml(th.platform)}: ${escapeHtml(th.contact)})</span>
+          <div style="font-size:.9rem;margin-top:5px">[${escapeHtml(last.app)} · ${escapeHtml(last.char)}] ${escapeHtml(last.q)}</div>
           <small style="opacity:.65">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${formatThai(last.sentAt)}</small>
         </div>
         ${th.unread ? `<span class="badge-wait">รอตอบ ${th.unread}</span>` : '<span style="opacity:.5;font-size:.82rem">ตอบครบแล้ว</span>'}
