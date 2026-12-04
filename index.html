@@ -158,8 +158,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .char-scroller::-webkit-scrollbar{width:7px}
 .char-scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:99px}
 
+/* การ์ดตัวละคร + พื้นหลัง GIF ด้านหลังกรอบเนื้อหาตัวละคร */
 .char-card{
-  background:var(--glass);
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(165deg, rgba(20,5,7,.78), rgba(44,6,9,.72));
   border:1px solid var(--border);
   border-radius:24px;
   padding:14px;
@@ -169,21 +172,37 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 }
 .char-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.5);box-shadow:0 18px 38px rgba(0,0,0,.6)}
 
-/* กรอบตัวละครรองรับลิงก์ GIF พื้นหลังเคลื่อนไหว */
+.char-card-bg-gif{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.36;
+  z-index:0;
+  pointer-events:none;
+}
+.char-card-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(13,2,3,.42) 0%, rgba(20,5,7,.72) 100%);
+  z-index:0;
+  pointer-events:none;
+}
+.char-card > *:not(.char-card-bg-gif):not(.char-card-scrim){
+  position:relative;
+  z-index:1;
+}
+
 .char-poster{
   width:100%;aspect-ratio:3/4;border-radius:18px;
   background:linear-gradient(145deg, #3b0d11, #190406);
   border:1px solid rgba(255,255,255,.15);
   position:relative;overflow:hidden;
 }
-.char-poster-bg-gif{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;z-index:0;opacity:.85;
-  pointer-events:none;
-}
 .char-poster-overlay{
   position:relative;z-index:1;width:100%;height:100%;
-  background:linear-gradient(180deg, rgba(13,2,3,.12) 0%, rgba(13,2,3,.72) 100%);
+  background:linear-gradient(180deg, rgba(13,2,3,.08) 0%, rgba(13,2,3,.65) 100%);
   display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px;
 }
 .char-genre{
@@ -191,24 +210,20 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   padding:4px 10px;border-radius:999px;font-size:.74rem;
   background:rgba(0,0,0,.68);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);
 }
-.char-poster-caption{
-  padding:7px 10px;border-radius:12px;
-  background:rgba(15,3,5,.78);backdrop-filter:blur(6px);
-  border:1px solid rgba(255,255,255,.2);
-  font-size:.78rem;line-height:1.4;color:#fff;
-}
 
 .char-title{
   font-size:1.05rem;font-weight:500;color:#fff;text-decoration:none;
   display:inline-flex;align-items:center;gap:6px;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
 }
 .char-title:hover{text-decoration:underline;color:#ffb8bc}
 .char-intro{
   font-size:.82rem;
   line-height:1.55;
-  color:var(--muted);
-  background:rgba(0,0,0,.32);
-  border:1px solid rgba(255,255,255,.12);
+  color:#fff5f5;
+  background:rgba(12,3,4,.62);
+  backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.15);
   border-radius:12px;
   padding:8px 10px;
   white-space:pre-wrap;
@@ -216,10 +231,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .char-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
 .btn-share{
   padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);
-  background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.82rem;
+  background:rgba(15,4,5,.72);color:#fff;font:inherit;font-size:.82rem;
   text-decoration:none;text-align:center;transition:.2s;display:block;
 }
-.btn-share:hover{background:rgba(255,255,255,.18)}
+.btn-share:hover{background:rgba(255,255,255,.2)}
 .btn-ask{
   padding:10px 12px;border-radius:12px;border:0;
   background:#fff;color:var(--bg-2);font:inherit;font-size:.84rem;font-weight:600;
@@ -283,7 +298,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 }
 .composer button:disabled{opacity:.45;cursor:not-allowed}
 
-/* ===== REVIEW BOARD, @ MENTION, IMAGES, GIF BG, EDIT/DELETE POST, HEART, COMMENT NOTICE & REPORT ===== */
 .no-dm-note{
   padding:10px 14px;border-radius:14px;
   background:rgba(255,59,71,.1);border:1px solid rgba(255,100,110,.3);
@@ -342,20 +356,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   background:rgba(255,255,255,.06);color:#fff;
   font:inherit;font-size:.84rem;cursor:pointer;transition:.2s;
 }
-.btn-upload-img:hover{
-  background:rgba(255,59,71,.18);border-color:#fff;
-}
+.btn-upload-img:hover{background:rgba(255,59,71,.18);border-color:#fff}
 .img-hint{font-size:.76rem;color:var(--muted)}
-.img-preview-grid{
-  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
-}
+.img-preview-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .img-thumb{
   position:relative;width:88px;height:88px;border-radius:14px;overflow:hidden;
   border:1px solid rgba(255,255,255,.28);background:#120304;
 }
-.img-thumb img{
-  width:100%;height:100%;object-fit:cover;display:block;
-}
+.img-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .img-thumb button{
   position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;
   border:0;background:rgba(0,0,0,.78);color:#fff;font-size:.75rem;
@@ -380,12 +388,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   background:rgba(0,0,0,.42);border:1px solid var(--border-glow);
   display:flex;flex-direction:column;gap:10px;
 }
-.edit-post-box textarea{
-  background:rgba(0,0,0,.55);font-size:.9rem;padding:11px 13px;
-}
-.edit-actions-row{
-  display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;
-}
+.edit-post-box textarea{background:rgba(0,0,0,.55);font-size:.9rem;padding:11px 13px}
+.edit-actions-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
 .btn-save-edit{
   padding:8px 16px;border-radius:11px;border:0;
   background:#fff;color:var(--bg-2);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;
@@ -479,11 +483,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   cursor:pointer;
   transition:.18s;
 }
-.btn-expand-comments:hover{
-  background:rgba(255,59,71,.25);
-  border-color:#fff;
-  color:#fff;
-}
+.btn-expand-comments:hover{background:rgba(255,59,71,.25);border-color:#fff;color:#fff}
 .comment-thread{display:flex;flex-direction:column;gap:6px}
 .comment-item{
   padding:9px 13px;border-radius:14px;
@@ -512,9 +512,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   display:flex;flex-direction:column;gap:8px;
 }
 .report-inline-form select,
-.report-inline-form input{
-  padding:8px 11px;font-size:.82rem;border-radius:10px;
-}
+.report-inline-form input{padding:8px 11px;font-size:.82rem;border-radius:10px}
 
 .reply-list{
   margin-left:16px;padding-left:12px;
@@ -534,9 +532,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   background:rgba(255,59,71,.18);border:1px solid var(--border-glow);
   font-size:.78rem;color:#ffd0d4;
 }
-.replying-banner button{
-  border:0;background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;
-}
+.replying-banner button{border:0;background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 
 .comment-form{display:flex;gap:8px;margin-top:4px}
 .comment-form input{padding:10px 14px;font-size:.86rem;border-radius:12px}
@@ -788,7 +784,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
 </div>
 
-<!-- Lightbox ดูรูปขยายเต็มจอ -->
 <div class="lightbox-modal" id="imgLightbox">
   <button type="button" class="lightbox-close" id="closeLightboxBtn" title="ปิด">✕</button>
   <img id="lightboxImg" src="" alt="รูปภาพรีวิว">
@@ -821,6 +816,8 @@ const DISCOMFORT_REASONS = [
   'สปอยล์เนื้อหาหรือใช้ถ้อยคำไม่เหมาะสม'
 ];
 
+const DELETED_REVIEWS_KEY = 'nt_v2_deleted_reviews';
+
 const $ = s => document.querySelector(s);
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -837,7 +834,6 @@ let roomsData = {};
 let pollInterval = null;
 let lastSentAt = 0;
 
-// ===== BOT CATALOG, REVIEWS, IMAGES, GIF BG, EDIT/DELETE, HEART, REPORT & REPLY STATE =====
 let allBotsCache = [];
 let selectedReviewBot = null;
 let selectedVibe = 'โหดจัด เต็มสิบไม่หัก';
@@ -847,7 +843,7 @@ let discomfortReportsList = [];
 let mentionMatches = [];
 let mentionActiveIdx = 0;
 let editingReviewId = null;
-let activeReportKey = null; // `${reviewId}::${commentId}`
+let activeReportKey = null;
 const expandedReviews = new Set();
 const replyTargets = {};
 
@@ -887,8 +883,23 @@ function isSafeMediaUrl(url) {
 }
 
 function getCharGifUrl(c) {
-  const raw = c.gif || c.bgGif || c.bg_gif || c.gifUrl || c.gif_url || '';
+  if (!c) return '';
+  const raw = c.gif || c.bgGif || c.bg_gif || c.gifUrl || c.gif_url || c['ลิงก์ GIF พื้นหลัง'] || c['ลิงก์ GIF'] || '';
   return isSafeMediaUrl(raw) ? raw.trim() : '';
+}
+
+function getDeletedReviewSet() {
+  try {
+    return new Set(JSON.parse(store.get(DELETED_REVIEWS_KEY) || '[]') || []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function addDeletedReviewId(id) {
+  const set = getDeletedReviewSet();
+  set.add(String(id));
+  store.set(DELETED_REVIEWS_KEY, JSON.stringify(Array.from(set).slice(-300)));
 }
 
 function compressImageFile(file, maxDim = 640, quality = 0.72) {
@@ -1141,18 +1152,24 @@ async function openAppCharacters(appName) {
     const card = document.createElement('div');
     card.className = 'char-card';
 
+    // วาง GIF เคลื่อนไหวเป็นพื้นหลังของตัวการ์ด/เนื้อหาตัวละคร
     const gifUrl = getCharGifUrl(c);
+    if (gifUrl) {
+      const bgGifCard = document.createElement('img');
+      bgGifCard.className = 'char-card-bg-gif';
+      bgGifCard.src = gifUrl;
+      bgGifCard.alt = `พื้นหลังเนื้อหาตัวละคร ${c.name || ''}`;
+      bgGifCard.loading = 'lazy';
+      card.append(bgGifCard);
+
+      const scrim = document.createElement('div');
+      scrim.className = 'char-card-scrim';
+      card.append(scrim);
+    }
+
     const poster = document.createElement('div');
     poster.className = 'char-poster';
-
-    if (gifUrl) {
-      const bgGif = document.createElement('img');
-      bgGif.className = 'char-poster-bg-gif';
-      bgGif.src = gifUrl;
-      bgGif.alt = `พื้นหลังเคลื่อนไหว ${c.name || ''}`;
-      bgGif.loading = 'lazy';
-      poster.append(bgGif);
-    } else if (c.img && isSafeMediaUrl(c.img)) {
+    if (c.img && isSafeMediaUrl(c.img)) {
       poster.style.backgroundImage = `url("${c.img.replace(/"/g, '%22')}")`;
       poster.style.backgroundSize = 'cover';
       poster.style.backgroundPosition = 'center';
@@ -1165,15 +1182,6 @@ async function openAppCharacters(appName) {
     genre.className = 'char-genre';
     genre.textContent = c.genre || appName;
     overlay.append(genre);
-
-    const captionText = c.badge || c.caption || c.tagline || (gifUrl ? c.name : '');
-    if (captionText) {
-      const cap = document.createElement('div');
-      cap.className = 'char-poster-caption';
-      cap.textContent = captionText;
-      overlay.append(cap);
-    }
-
     poster.append(overlay);
 
     const hasLink = c.link && /^https?:\/\//i.test(c.link) && c.link !== 'https://';
@@ -1230,7 +1238,6 @@ async function openAppCharacters(appName) {
   });
 }
 
-// ===== REVIEWS, @ MENTION, IMAGES, GIF BG, EDIT/DELETE, HEART, REPORT & REPLY LOGIC =====
 $('#openReviewsFromGuideBtn').onclick = openReviewsScreen;
 $('#openReviewsFromCharsBtn').onclick = openReviewsScreen;
 $('#refreshReviewsBtn').onclick = () => loadReviewsFromSheet(true);
@@ -1306,9 +1313,12 @@ function normalizeReview(r) {
 
 function loadLocalReviews() {
   try {
+    const deleted = getDeletedReviewSet();
     const raw = JSON.parse(store.get(reviewStorageKey()) || '[]');
     if (Array.isArray(raw)) {
-      reviewsList = raw.map(normalizeReview);
+      reviewsList = raw
+        .filter(item => !deleted.has(String(item.reviewId)))
+        .map(normalizeReview);
     }
   } catch (e) {}
 }
@@ -1559,11 +1569,21 @@ $('#submitReviewBtn').onclick = async () => {
 };
 
 async function deleteReviewPost(rev) {
-  if (!currentUser || String(rev.accId) !== String(currentUser.accId)) return;
+  if (!rev || !rev.reviewId) return;
+  if (!currentUser) {
+    alert('กรุณาเข้าสู่ระบบก่อนลบโพสต์ครับ');
+    return;
+  }
+  if (rev.accId && String(rev.accId) !== String(currentUser.accId)) {
+    alert('ลบได้เฉพาะโพสต์ของบัญชีตัวเองเท่านั้นครับ');
+    return;
+  }
+
   const confirmed = confirm('ยืนยันการลบโพสต์รีวิวนี้ใช่ไหมครับ? (ลบแล้วไม่สามารถกู้คืนได้)');
   if (!confirmed) return;
 
-  reviewsList = reviewsList.filter(item => item.reviewId !== rev.reviewId);
+  addDeletedReviewId(rev.reviewId);
+  reviewsList = reviewsList.filter(item => String(item.reviewId) !== String(rev.reviewId));
   if (editingReviewId === rev.reviewId) editingReviewId = null;
   saveLocalReviews();
   renderReviewsFeed();
@@ -1585,14 +1605,17 @@ async function loadReviewsFromSheet(showLoading) {
     const res = await fetch(`${SCRIPT_URL}?action=reviews&t=${Date.now()}`);
     const data = await res.json();
     if (data.ok && Array.isArray(data.reviews)) {
+      const deletedSet = getDeletedReviewSet();
       const byId = new Map();
 
       data.reviews.forEach(rawR => {
+        if (deletedSet.has(String(rawR.reviewId))) return;
         const r = normalizeReview(rawR);
         byId.set(r.reviewId, r);
       });
 
       reviewsList.forEach(localR => {
+        if (deletedSet.has(String(localR.reviewId))) return;
         if (!byId.has(localR.reviewId)) {
           if (Date.now() - (localR.createdAt || 0) < 120000) {
             byId.set(localR.reviewId, localR);
@@ -2255,7 +2278,6 @@ function renderReviewsFeed() {
   });
 }
 
-// ===== CHAT & INBOX LOGIC =====
 $('#generalIssueBtn').onclick = () => openChatRoom(activeApp, 'แจ้งปัญหาทั่วไป', '');
 $('#openInboxBtn').onclick = () => {
   const keys = Object.keys(roomsData);
@@ -2454,7 +2476,6 @@ async function syncMessagesFromSheet() {
   } catch (e) {}
 }
 
-// ===== ADMIN LOGIC (DISCOMFORT ALERTS + PLAYER THREADS) =====
 const adminKey = new URLSearchParams(location.search).get('admin');
 let currentThread = null;
 let pickedMsg = null;
