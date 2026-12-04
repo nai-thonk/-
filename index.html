@@ -57,6 +57,17 @@ h2{font-size:1.55rem}
   box-shadow:0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
 }
 
+.alert-banner-top{
+  display:none;
+  margin-bottom:16px;
+  padding:14px 18px;
+  border-radius:18px;
+  background:linear-gradient(135deg, rgba(255,59,71,.24), rgba(35,6,9,.9));
+  border:1px solid var(--border-glow);
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+.alert-banner-top.show{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
 .mode-switch{
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   padding:14px 16px;border-radius:16px;
@@ -158,7 +169,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .char-scroller::-webkit-scrollbar{width:7px}
 .char-scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:99px}
 
-/* การ์ดตัวละคร + พื้นหลัง GIF ด้านหลังกรอบเนื้อหาตัวละคร */
 .char-card{
   position:relative;
   overflow:hidden;
@@ -173,26 +183,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .char-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.5);box-shadow:0 18px 38px rgba(0,0,0,.6)}
 
 .char-card-bg-gif{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:.36;
-  z-index:0;
-  pointer-events:none;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.36;z-index:0;pointer-events:none;
 }
 .char-card-scrim{
-  position:absolute;
-  inset:0;
+  position:absolute;inset:0;
   background:linear-gradient(180deg, rgba(13,2,3,.42) 0%, rgba(20,5,7,.72) 100%);
-  z-index:0;
-  pointer-events:none;
+  z-index:0;pointer-events:none;
 }
-.char-card > *:not(.char-card-bg-gif):not(.char-card-scrim){
-  position:relative;
-  z-index:1;
-}
+.char-card > *:not(.char-card-bg-gif):not(.char-card-scrim){position:relative;z-index:1}
 
 .char-poster{
   width:100%;aspect-ratio:3/4;border-radius:18px;
@@ -206,26 +205,18 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px;
 }
 .char-genre{
-  align-self:flex-start;
-  padding:4px 10px;border-radius:999px;font-size:.74rem;
+  align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:.74rem;
   background:rgba(0,0,0,.68);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);
 }
-
 .char-title{
   font-size:1.05rem;font-weight:500;color:#fff;text-decoration:none;
-  display:inline-flex;align-items:center;gap:6px;
-  text-shadow:0 2px 10px rgba(0,0,0,.85);
+  display:inline-flex;align-items:center;gap:6px;text-shadow:0 2px 10px rgba(0,0,0,.85);
 }
 .char-title:hover{text-decoration:underline;color:#ffb8bc}
 .char-intro{
-  font-size:.82rem;
-  line-height:1.55;
-  color:#fff5f5;
-  background:rgba(12,3,4,.62);
-  backdrop-filter:blur(4px);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:12px;
-  padding:8px 10px;
+  font-size:.82rem;line-height:1.55;color:#fff5f5;
+  background:rgba(12,3,4,.62);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;
   white-space:pre-wrap;
 }
 .char-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto}
@@ -264,28 +255,22 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   display:flex;flex-direction:column;height:100%;min-width:0;
   background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:14px;
 }
-.chat-stream{
-  flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
-  padding:6px 4px;
-}
+.chat-stream{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 4px}
 .bubble{
   max-width:82%;padding:12px 16px;border-radius:18px;
   line-height:1.6;font-size:.93rem;white-space:pre-wrap;word-break:break-word;
   animation:pop .22s ease;
 }
 .bubble.creator{
-  align-self:flex-start;
-  background:rgba(255,255,255,.13);
-  border:1px solid rgba(255,255,255,.16);
-  border-bottom-left-radius:4px;
+  align-self:flex-start;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.16);border-bottom-left-radius:4px;
 }
 .bubble.creator.reply{
   background:linear-gradient(135deg, rgba(255,59,71,.28), rgba(255,255,255,.16));
   border-color:var(--border-glow);
 }
 .bubble.player{
-  align-self:flex-end;
-  background:#fff;color:var(--bg-2);font-weight:400;
+  align-self:flex-end;background:#fff;color:var(--bg-2);font-weight:400;
   border-bottom-right-radius:4px;
 }
 .bubble small{display:block;font-size:.72rem;opacity:.68;margin-top:5px}
@@ -314,8 +299,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   background:rgba(18,4,6,.96);backdrop-filter:blur(16px);
   border:1px solid var(--border-glow);border-radius:16px;
   max-height:240px;overflow-y:auto;padding:6px;
-  box-shadow:0 18px 40px rgba(0,0,0,.75);
-  display:none;
+  box-shadow:0 18px 40px rgba(0,0,0,.75);display:none;
 }
 .mention-box.open{display:block;animation:pop .14s ease}
 .mention-item{
@@ -333,9 +317,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   padding:6px 12px;border-radius:999px;font-size:.82rem;
   background:rgba(255,59,71,.22);border:1px solid var(--border-glow);color:#fff;
 }
-.selected-bot-chip button{
-  border:0;background:none;color:#ffb8bc;font:inherit;font-weight:600;cursor:pointer;padding:0 2px;
-}
+.selected-bot-chip button{border:0;background:none;color:#ffb8bc;font:inherit;font-weight:600;cursor:pointer;padding:0 2px}
 
 .vibe-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .vibe-btn{
@@ -346,14 +328,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .vibe-btn:hover{border-color:rgba(255,255,255,.45);color:#fff}
 .vibe-btn.active{background:#fff;color:var(--bg-2);border-color:#fff;font-weight:600}
 
-.img-upload-bar{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;
-}
+.img-upload-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .btn-upload-img{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:9px 15px;border-radius:12px;
-  border:1px dashed rgba(255,255,255,.38);
-  background:rgba(255,255,255,.06);color:#fff;
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:12px;
+  border:1px dashed rgba(255,255,255,.38);background:rgba(255,255,255,.06);color:#fff;
   font:inherit;font-size:.84rem;cursor:pointer;transition:.2s;
 }
 .btn-upload-img:hover{background:rgba(255,59,71,.18);border-color:#fff}
@@ -372,8 +350,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .img-thumb button:hover{background:#ff3b47}
 
 .review-gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(140px, 220px));
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 220px));
   gap:10px;margin:12px 0;
 }
 .review-gallery img{
@@ -399,25 +376,20 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   background:transparent;color:#fff;font:inherit;font-size:.84rem;cursor:pointer;
 }
 .btn-edit-post{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:6px 12px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.24);
-  background:rgba(255,255,255,.06);color:#ffd5d8;
+  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#ffd5d8;
   font:inherit;font-size:.78rem;cursor:pointer;transition:.18s;
 }
 .btn-edit-post:hover{border-color:#fff;background:rgba(255,255,255,.16);color:#fff}
 .btn-delete-post{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:6px 12px;border-radius:999px;
-  border:1px solid rgba(255,75,85,.42);
-  background:rgba(255,40,55,.14);color:#ff9ea3;
+  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(255,75,85,.42);background:rgba(255,40,55,.14);color:#ff9ea3;
   font:inherit;font-size:.78rem;cursor:pointer;transition:.18s;
 }
 .btn-delete-post:hover{border-color:#ff3b47;background:rgba(255,59,71,.32);color:#fff}
 
 .lightbox-modal{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
+  position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;padding:20px;
 }
 .lightbox-modal.open{display:flex;animation:pop .18s ease}
@@ -439,31 +411,25 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 }
 .review-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .bot-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:500;
-  background:rgba(255,59,71,.22);border:1px solid var(--border-glow);color:#ffc2c6;
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:.8rem;font-weight:500;background:rgba(255,59,71,.22);
+  border:1px solid var(--border-glow);color:#ffc2c6;
 }
 .vibe-badge{
   padding:4px 10px;border-radius:999px;font-size:.75rem;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
 }
-.review-body{
-  margin:12px 0;font-size:.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;
-}
+.review-body{margin:12px 0;font-size:.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
 .review-meta{font-size:.76rem;color:var(--muted)}
 .review-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 
 .btn-heart{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 13px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.24);
-  background:rgba(255,255,255,.06);color:#fff;
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;
   font:inherit;font-size:.8rem;cursor:pointer;transition:.18s;
 }
 .btn-heart:hover{border-color:#ff6b74;background:rgba(255,59,71,.16)}
-.btn-heart.liked{
-  border-color:#ff3b47;background:rgba(255,59,71,.28);color:#ff9ea3;font-weight:500;
-}
+.btn-heart.liked{border-color:#ff3b47;background:rgba(255,59,71,.28);color:#ff9ea3;font-weight:500}
 .btn-heart.sm{padding:3px 9px;font-size:.73rem;gap:4px}
 
 .comments-box{
@@ -471,30 +437,18 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   display:flex;flex-direction:column;gap:8px;
 }
 .btn-expand-comments{
-  align-self:flex-start;
-  padding:5px 12px;
-  border-radius:999px;
-  border:1px solid rgba(255,120,130,.38);
-  background:rgba(255,59,71,.12);
-  color:#ffc2c6;
-  font:inherit;
-  font-size:.78rem;
-  font-weight:500;
-  cursor:pointer;
-  transition:.18s;
+  align-self:flex-start;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(255,120,130,.38);background:rgba(255,59,71,.12);
+  color:#ffc2c6;font:inherit;font-size:.78rem;font-weight:500;cursor:pointer;transition:.18s;
 }
 .btn-expand-comments:hover{background:rgba(255,59,71,.25);border-color:#fff;color:#fff}
 .comment-thread{display:flex;flex-direction:column;gap:6px}
 .comment-item{
-  padding:9px 13px;border-radius:14px;
-  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.09);
-  font-size:.86rem;line-height:1.55;
+  padding:9px 13px;border-radius:14px;background:rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.09);font-size:.86rem;line-height:1.55;
 }
 .comment-item strong{color:#ffb8bc;font-weight:500;margin-right:6px}
-.comment-meta-row{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  margin-top:5px;font-size:.72rem;color:var(--muted);
-}
+.comment-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:5px;font-size:.72rem;color:var(--muted)}
 .btn-mini-action{
   border:0;background:none;color:#ffb8bc;font:inherit;font-size:.74rem;
   cursor:pointer;padding:0;text-decoration:underline;opacity:.85;
@@ -515,31 +469,27 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .report-inline-form input{padding:8px 11px;font-size:.82rem;border-radius:10px}
 
 .reply-list{
-  margin-left:16px;padding-left:12px;
-  border-left:2px solid rgba(255,80,90,.35);
+  margin-left:16px;padding-left:12px;border-left:2px solid rgba(255,80,90,.35);
   display:flex;flex-direction:column;gap:6px;
 }
 .reply-item{
-  padding:8px 12px;border-radius:12px;
-  background:rgba(255,59,71,.08);border:1px solid rgba(255,255,255,.08);
-  font-size:.83rem;line-height:1.5;
+  padding:8px 12px;border-radius:12px;background:rgba(255,59,71,.08);
+  border:1px solid rgba(255,255,255,.08);font-size:.83rem;line-height:1.5;
 }
 .reply-item strong{color:#ffc8cc;font-weight:500;margin-right:5px}
 
 .replying-banner{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:6px 12px;border-radius:10px;
-  background:rgba(255,59,71,.18);border:1px solid var(--border-glow);
-  font-size:.78rem;color:#ffd0d4;
+  padding:6px 12px;border-radius:10px;background:rgba(255,59,71,.18);
+  border:1px solid var(--border-glow);font-size:.78rem;color:#ffd0d4;
 }
 .replying-banner button{border:0;background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 
 .comment-form{display:flex;gap:8px;margin-top:4px}
 .comment-form input{padding:10px 14px;font-size:.86rem;border-radius:12px}
 .comment-form button{
-  padding:0 16px;border-radius:12px;border:0;
-  background:rgba(255,255,255,.9);color:var(--bg-2);
-  font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;
+  padding:0 16px;border-radius:12px;border:0;background:rgba(255,255,255,.9);
+  color:var(--bg-2);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;
 }
 .comment-form button:hover{background:#fff}
 .comment-status{font-size:.75rem;color:var(--muted);min-height:1.1em}
@@ -547,14 +497,38 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .comment-status.err{color:#ff9ea3}
 
 .admin-section-title{
-  margin:22px 0 12px;font-size:1.15rem;color:#ffc2c6;
-  display:flex;align-items:center;gap:8px;
+  margin:24px 0 12px;font-size:1.15rem;color:#ffc2c6;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
 }
+.admin-toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.admin-toolbar-row input{flex:1;min-width:220px;padding:10px 14px;font-size:.88rem}
+.profile-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;
+}
+.profile-card{
+  background:var(--glass);border:1px solid var(--border);border-radius:18px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:6px;
+}
+.profile-card.highlight-pick{
+  border-color:#ff6b74;box-shadow:0 0 24px rgba(255,59,71,.32);
+}
+.profile-meta{font-size:.78rem;color:var(--muted);word-break:break-all}
+.admin-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn-dm-now{
+  padding:7px 12px;border-radius:10px;border:0;background:#fff;color:var(--bg-2);
+  font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
+}
+.btn-dm-now:hover{background:#ffe3e5}
+.btn-ping-link{
+  padding:7px 12px;border-radius:10px;border:1px solid rgba(255,110,120,.5);
+  background:rgba(255,59,71,.2);color:#ffc8cc;font:inherit;font-size:.78rem;cursor:pointer;
+}
+.btn-ping-link:hover{background:rgba(255,59,71,.35);color:#fff}
+
 .report-alert-card{
   background:linear-gradient(145deg, rgba(255,40,55,.16), rgba(20,5,7,.85));
   border:1px solid rgba(255,95,105,.5);border-radius:18px;
-  padding:15px 18px;margin-bottom:12px;
-  box-shadow:0 12px 28px rgba(0,0,0,.45);
+  padding:15px 18px;margin-bottom:12px;box-shadow:0 12px 28px rgba(0,0,0,.45);
 }
 .report-badge{
   display:inline-block;padding:3px 10px;border-radius:999px;
@@ -594,6 +568,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 </head>
 <body>
 <div class="shell">
+
+  <div class="alert-banner-top" id="incomingAlertBanner">
+    <div>
+      <strong style="color:#ffc2c6">🔔 มีการแจ้งเตือนถึงบัญชีของคุณ</strong>
+      <div id="incomingAlertText" style="font-size:.86rem;margin-top:4px;line-height:1.5"></div>
+    </div>
+    <button type="button" class="btn-ghost" id="dismissAlertBannerBtn">รับทราบ</button>
+  </div>
 
   <section class="screen on" id="s-auth">
     <div class="hero-badge"><span></span> NAITHONG BOT SUPPORT HUB</div>
@@ -758,13 +740,26 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
       <h2>แดชบอร์ดแอดมิน · นายโถง</h2>
       <button type="button" class="btn-ghost" id="refreshAdminBtn">↻ รีเฟรชรายการ</button>
     </div>
-    <p class="lead">ดูการแจ้งเตือนความไม่สบายใจจากคอมเมนต์ และเลือกผู้เล่นด้านล่างเพื่ออ่านคำถามทั้งหมดและพิมพ์คำตอบกลับ</p>
+    <p class="lead">ดูรายงานความไม่สบายใจ สุ่มหรือค้นหารายชื่อโปรไฟล์ผู้สมัคร ทักหาคนนั้นทันที และสร้าง/ยิงลิงก์แจ้งเตือนไปยังช่องทางที่เขาล็อกอินมา</p>
 
     <div class="admin-section-title">🚨 แจ้งเตือนความไม่สบายใจจากคอมเมนต์</div>
     <div id="adminDiscomfortList">กำลังโหลดรายงานความไม่สบายใจ…</div>
 
+    <div class="admin-section-title">
+      <span>🎲 รายชื่อโปรไฟล์คนสมัครทั้งหมด (<span id="profileCountLabel">0</span>)</span>
+      <button type="button" class="btn-ghost" id="randomProfileBtn">🎲 สุ่มเลือกโปรไฟล์</button>
+    </div>
+    <div class="admin-toolbar-row">
+      <input id="profileSearchInput" placeholder="ค้นหาชื่อเล่น / ช่องทาง / ลิงก์ติดต่อ / AccountID…">
+    </div>
+    <div id="adminRandomPickBox"></div>
+    <div class="profile-grid" id="adminProfilesGrid">กำลังโหลดรายชื่อโปรไฟล์…</div>
+
     <div class="admin-section-title">💬 กล่องแชทผู้เล่น</div>
     <div id="adminThreads">กำลังโหลดข้อมูล…</div>
+
+    <div class="admin-section-title">🔗 ประวัติการยิงลิงก์แจ้งเตือนล่าสุด</div>
+    <div id="adminAlertLogs">กำลังโหลดประวัติการแจ้งเตือน…</div>
   </section>
 
   <section class="screen" id="s-admin-room">
@@ -776,7 +771,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
       <div class="chat-stream" id="adminMsgList"></div>
       <div style="font-size:.82rem;color:var(--muted);margin-top:8px" id="adminTargetNote">แตะที่ข้อความของผู้เล่นเพื่อเลือกข้อที่ต้องการตอบกลับ</div>
       <div class="composer">
-        <textarea id="adminReplyInput" maxlength="3500" placeholder="พิมพ์คำตอบยาวๆ ให้น้องผู้เล่นตรงนี้ได้เลยครับ…"></textarea>
+        <textarea id="adminReplyInput" maxlength="3500" placeholder="พิมพ์คำตอบหรือข้อความตักเตือน/ทักทายผู้เล่นตรงนี้ได้เลยครับ…"></textarea>
         <button type="button" id="adminReplyBtn">ส่งคำตอบ</button>
       </div>
     </div>
@@ -840,6 +835,10 @@ let selectedVibe = 'โหดจัด เต็มสิบไม่หัก';
 let pendingReviewImages = [];
 let reviewsList = [];
 let discomfortReportsList = [];
+let profilesList = [];
+let adminThreadsList = [];
+let alertLogsList = [];
+let randomPickedProfile = null;
 let mentionMatches = [];
 let mentionActiveIdx = 0;
 let editingReviewId = null;
@@ -902,6 +901,19 @@ function addDeletedReviewId(id) {
   store.set(DELETED_REVIEWS_KEY, JSON.stringify(Array.from(set).slice(-300)));
 }
 
+function initIncomingAlertBanner() {
+  const params = new URLSearchParams(location.search);
+  const alertMsg = params.get('alertMsg');
+  const alertAcc = params.get('alertAcc');
+  if (alertMsg || alertAcc) {
+    $('#incomingAlertBanner').classList.add('show');
+    $('#incomingAlertText').textContent = alertMsg
+      ? decodeURIComponent(alertMsg)
+      : `บัญชี ${alertAcc} มีการแจ้งเตือนจากนายโถง กรุณาตรวจสอบข้อความและมารยาทการใช้งานครับ`;
+  }
+  $('#dismissAlertBannerBtn').onclick = () => $('#incomingAlertBanner').classList.remove('show');
+}
+
 function compressImageFile(file, maxDim = 640, quality = 0.72) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -927,12 +939,8 @@ function compressImageFile(file, maxDim = 640, quality = 0.72) {
 
         const isPng = file.type === 'image/png';
         let dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
-        if (dataUrl.length > 42000) {
-          dataUrl = canvas.toDataURL('image/webp', 0.72);
-        }
-        if (dataUrl.length > 42000) {
-          dataUrl = canvas.toDataURL('image/jpeg', 0.6);
-        }
+        if (dataUrl.length > 42000) dataUrl = canvas.toDataURL('image/webp', 0.72);
+        if (dataUrl.length > 42000) dataUrl = canvas.toDataURL('image/jpeg', 0.6);
         resolve(dataUrl);
       };
       img.onerror = reject;
@@ -968,18 +976,10 @@ $('#imgLightbox').onclick = e => {
 
 function containsContactInfo(text) {
   const s = String(text || '');
-  if (/https?:\/\/|www\.|t\.me\/|discord\.gg\/|facebook\.com|fb\.com|instagram\.com|ig\.me|line\.me|tiktok\.com|x\.com|twitter\.com|youtube\.com|youtu\.be/i.test(s)) {
-    return true;
-  }
-  if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(s)) {
-    return true;
-  }
-  if (/(?:^|\s)(?:0[689]\d{8}|(?:\+66|66)\d{8,9})(?:\s|$)/.test(s)) {
-    return true;
-  }
-  if (/(?:ทัก|แอด|ไลน์|line|ไอดี|id|เฟส|fb|ไอจี|ig|ดิส|discord|เมล|gmail|เบอร์)\s*[:=]?\s*[@a-zA-Z0-9._-]{3,}/i.test(s)) {
-    return true;
-  }
+  if (/https?:\/\/|www\.|t\.me\/|discord\.gg\/|facebook\.com|fb\.com|instagram\.com|ig\.me|line\.me|tiktok\.com|x\.com|twitter\.com|youtube\.com|youtu\.be/i.test(s)) return true;
+  if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(s)) return true;
+  if (/(?:^|\s)(?:0[689]\d{8}|(?:\+66|66)\d{8,9})(?:\s|$)/.test(s)) return true;
+  if (/(?:ทัก|แอด|ไลน์|line|ไอดี|id|เฟส|fb|ไอจี|ig|ดิส|discord|เมล|gmail|เบอร์)\s*[:=]?\s*[@a-zA-Z0-9._-]{3,}/i.test(s)) return true;
   return false;
 }
 
@@ -1109,9 +1109,7 @@ async function fetchCharactersForApp(appName) {
   try {
     const res = await fetch(`${SCRIPT_URL}?action=characters&app=${encodeURIComponent(appName)}&t=${Date.now()}`);
     const data = await res.json();
-    if (data.ok && Array.isArray(data.characters) && data.characters.length) {
-      list = data.characters;
-    }
+    if (data.ok && Array.isArray(data.characters) && data.characters.length) list = data.characters;
   } catch (e) {}
   if (!list.length) list = FALLBACK_CHARS[appName] || [];
   return list.map(c => ({
@@ -1152,7 +1150,6 @@ async function openAppCharacters(appName) {
     const card = document.createElement('div');
     card.className = 'char-card';
 
-    // วาง GIF เคลื่อนไหวเป็นพื้นหลังของตัวการ์ด/เนื้อหาตัวละคร
     const gifUrl = getCharGifUrl(c);
     if (gifUrl) {
       const bgGifCard = document.createElement('img');
@@ -1259,22 +1256,13 @@ async function openReviewsScreen() {
   await loadReviewsFromSheet(false);
 }
 
-function reviewStorageKey() {
-  return 'nt_v2_reviews_cache';
-}
-function likedStorageKey() {
-  return `nt_v2_liked_${currentUser ? currentUser.accId : 'guest'}`;
-}
+function reviewStorageKey() { return 'nt_v2_reviews_cache'; }
+function likedStorageKey() { return `nt_v2_liked_${currentUser ? currentUser.accId : 'guest'}`; }
 function getLikedSet() {
-  try {
-    return new Set(JSON.parse(store.get(likedStorageKey()) || '[]') || []);
-  } catch (e) {
-    return new Set();
-  }
+  try { return new Set(JSON.parse(store.get(likedStorageKey()) || '[]') || []); }
+  catch (e) { return new Set(); }
 }
-function saveLikedSet(set) {
-  store.set(likedStorageKey(), JSON.stringify(Array.from(set)));
-}
+function saveLikedSet(set) { store.set(likedStorageKey(), JSON.stringify(Array.from(set))); }
 
 function normalizeComment(c) {
   return {
@@ -1316,20 +1304,13 @@ function loadLocalReviews() {
     const deleted = getDeletedReviewSet();
     const raw = JSON.parse(store.get(reviewStorageKey()) || '[]');
     if (Array.isArray(raw)) {
-      reviewsList = raw
-        .filter(item => !deleted.has(String(item.reviewId)))
-        .map(normalizeReview);
+      reviewsList = raw.filter(item => !deleted.has(String(item.reviewId))).map(normalizeReview);
     }
   } catch (e) {}
 }
 function saveLocalReviews() {
-  try {
-    store.set(reviewStorageKey(), JSON.stringify(reviewsList));
-  } catch (e) {
-    try {
-      store.set(reviewStorageKey(), JSON.stringify(reviewsList.slice(0, 20)));
-    } catch (err) {}
-  }
+  try { store.set(reviewStorageKey(), JSON.stringify(reviewsList)); }
+  catch (e) { try { store.set(reviewStorageKey(), JSON.stringify(reviewsList.slice(0, 20))); } catch (err) {} }
 }
 
 function renderNewReviewImgPreview() {
@@ -1347,7 +1328,6 @@ function renderNewReviewImgPreview() {
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.textContent = '✕';
-    delBtn.title = 'ลบรูปนี้';
     delBtn.onclick = () => {
       pendingReviewImages.splice(idx, 1);
       renderNewReviewImgPreview();
@@ -1441,11 +1421,8 @@ $('#botMentionInput').addEventListener('input', e => {
     renderSelectedBotChip();
   }
   const q = getMentionQuery(val);
-  if (q !== null) {
-    renderMentionDropdown(q);
-  } else {
-    $('#mentionBox').classList.remove('open');
-  }
+  if (q !== null) renderMentionDropdown(q);
+  else $('#mentionBox').classList.remove('open');
 });
 
 $('#botMentionInput').addEventListener('keydown', e => {
@@ -1468,9 +1445,7 @@ $('#botMentionInput').addEventListener('keydown', e => {
 });
 
 document.addEventListener('click', e => {
-  if (!e.target.closest('.mention-wrap')) {
-    $('#mentionBox').classList.remove('open');
-  }
+  if (!e.target.closest('.mention-wrap')) $('#mentionBox').classList.remove('open');
 });
 
 document.querySelectorAll('#vibeRow .vibe-btn').forEach(btn => {
@@ -1500,15 +1475,9 @@ $('#submitReviewBtn').onclick = async () => {
   }
 
   const text = $('#reviewTextInput').value.trim();
-  if (!bot) {
-    return err.textContent = 'พิมพ์ @ แล้วเลือกบอทของนายโถงจากรายการก่อนนะครับ';
-  }
-  if (!text && !pendingReviewImages.length) {
-    return err.textContent = 'เขียนเล่าหรือแนบรูปภาพอย่างน้อย 1 อย่างก่อนโพสต์นะครับ';
-  }
-  if (containsContactInfo(text)) {
-    return err.textContent = 'ห้ามแปะลิงก์โซเชียล อีเมล เบอร์โทร หรือช่องทางติดต่อในรีวิวนะครับ';
-  }
+  if (!bot) return err.textContent = 'พิมพ์ @ แล้วเลือกบอทของนายโถงจากรายการก่อนนะครับ';
+  if (!text && !pendingReviewImages.length) return err.textContent = 'เขียนเล่าหรือแนบรูปภาพอย่างน้อย 1 อย่างก่อนโพสต์นะครับ';
+  if (containsContactInfo(text)) return err.textContent = 'ห้ามแปะลิงก์โซเชียล อีเมล เบอร์โทร หรือช่องทางติดต่อในรีวิวนะครับ';
 
   const btn = $('#submitReviewBtn');
   btn.disabled = true;
@@ -1570,17 +1539,12 @@ $('#submitReviewBtn').onclick = async () => {
 
 async function deleteReviewPost(rev) {
   if (!rev || !rev.reviewId) return;
-  if (!currentUser) {
-    alert('กรุณาเข้าสู่ระบบก่อนลบโพสต์ครับ');
-    return;
-  }
+  if (!currentUser) { alert('กรุณาเข้าสู่ระบบก่อนลบโพสต์ครับ'); return; }
   if (rev.accId && String(rev.accId) !== String(currentUser.accId)) {
     alert('ลบได้เฉพาะโพสต์ของบัญชีตัวเองเท่านั้นครับ');
     return;
   }
-
-  const confirmed = confirm('ยืนยันการลบโพสต์รีวิวนี้ใช่ไหมครับ? (ลบแล้วไม่สามารถกู้คืนได้)');
-  if (!confirmed) return;
+  if (!confirm('ยืนยันการลบโพสต์รีวิวนี้ใช่ไหมครับ? (ลบแล้วไม่สามารถกู้คืนได้)')) return;
 
   addDeletedReviewId(rev.reviewId);
   reviewsList = reviewsList.filter(item => String(item.reviewId) !== String(rev.reviewId));
@@ -1589,11 +1553,7 @@ async function deleteReviewPost(rev) {
   renderReviewsFeed();
 
   try {
-    await apiPost({
-      type: 'delete_review',
-      reviewId: rev.reviewId,
-      accId: currentUser.accId
-    });
+    await apiPost({ type: 'delete_review', reviewId: rev.reviewId, accId: currentUser.accId });
   } catch (e) {}
 }
 
@@ -1617,9 +1577,7 @@ async function loadReviewsFromSheet(showLoading) {
       reviewsList.forEach(localR => {
         if (deletedSet.has(String(localR.reviewId))) return;
         if (!byId.has(localR.reviewId)) {
-          if (Date.now() - (localR.createdAt || 0) < 120000) {
-            byId.set(localR.reviewId, localR);
-          }
+          if (Date.now() - (localR.createdAt || 0) < 120000) byId.set(localR.reviewId, localR);
           return;
         }
         const srvR = byId.get(localR.reviewId);
@@ -1636,14 +1594,11 @@ async function loadReviewsFromSheet(showLoading) {
         }
 
         const cMap = new Map();
-        (srvR.comments || []).forEach(c => {
-          cMap.set(c.commentId || `${c.author}-${c.text}-${c.createdAt}`, c);
-        });
+        (srvR.comments || []).forEach(c => cMap.set(c.commentId || `${c.author}-${c.text}-${c.createdAt}`, c));
         (localR.comments || []).forEach(c => {
           const k = c.commentId || `${c.author}-${c.text}-${c.createdAt}`;
-          if (!cMap.has(k)) {
-            cMap.set(k, c);
-          } else {
+          if (!cMap.has(k)) cMap.set(k, c);
+          else {
             const existing = cMap.get(k);
             existing.hearts = Math.max(Number(existing.hearts) || 0, Number(c.hearts) || 0);
             existing.syncState = 'synced';
@@ -1662,20 +1617,14 @@ async function loadReviewsFromSheet(showLoading) {
 }
 
 async function toggleHeart(targetType, targetId, itemObj) {
-  if (!currentUser) {
-    alert('กรุณาเข้าสู่ระบบก่อนกดใจครับ');
-    return;
-  }
+  if (!currentUser) { alert('กรุณาเข้าสู่ระบบก่อนกดใจครับ'); return; }
   const likedSet = getLikedSet();
   const key = `${targetType}:${targetId}`;
   const alreadyLiked = likedSet.has(key);
   const delta = alreadyLiked ? -1 : 1;
 
-  if (alreadyLiked) {
-    likedSet.delete(key);
-  } else {
-    likedSet.add(key);
-  }
+  if (alreadyLiked) likedSet.delete(key);
+  else likedSet.add(key);
   saveLikedSet(likedSet);
 
   itemObj.hearts = Math.max(0, (Number(itemObj.hearts) || 0) + delta);
@@ -1683,21 +1632,12 @@ async function toggleHeart(targetType, targetId, itemObj) {
   renderReviewsFeed();
 
   try {
-    await apiPost({
-      type: 'heart',
-      targetType,
-      targetId,
-      accId: currentUser.accId,
-      delta
-    });
+    await apiPost({ type: 'heart', targetType, targetId, accId: currentUser.accId, delta });
   } catch (e) {}
 }
 
 async function submitDiscomfortReport(rev, commentObj, reason, detail, statusEl) {
-  if (!currentUser) {
-    alert('กรุณาเข้าสู่ระบบก่อนแจ้งรายงานครับ');
-    return;
-  }
+  if (!currentUser) { alert('กรุณาเข้าสู่ระบบก่อนแจ้งรายงานครับ'); return; }
   const cleanDetail = (detail || '').trim();
   if (!cleanDetail) {
     if (statusEl) {
@@ -1769,10 +1709,7 @@ function createCommentReportForm(rev, commentObj) {
   cancelBtn.type = 'button';
   cancelBtn.className = 'btn-cancel-edit';
   cancelBtn.textContent = 'ยกเลิก';
-  cancelBtn.onclick = () => {
-    activeReportKey = null;
-    renderReviewsFeed();
-  };
+  cancelBtn.onclick = () => { activeReportKey = null; renderReviewsFeed(); };
 
   const sendBtn = document.createElement('button');
   sendBtn.type = 'button';
@@ -1904,10 +1841,7 @@ function renderReviewsFeed() {
           const rm = document.createElement('button');
           rm.type = 'button';
           rm.textContent = '✕';
-          rm.onclick = () => {
-            editImages.splice(i, 1);
-            renderEditThumbs();
-          };
+          rm.onclick = () => { editImages.splice(i, 1); renderEditThumbs(); };
           th.append(im, rm);
           previewGrid.append(th);
         });
@@ -1935,10 +1869,7 @@ function renderReviewsFeed() {
       cancelBtn.type = 'button';
       cancelBtn.className = 'btn-cancel-edit';
       cancelBtn.textContent = 'ยกเลิก';
-      cancelBtn.onclick = () => {
-        editingReviewId = null;
-        renderReviewsFeed();
-      };
+      cancelBtn.onclick = () => { editingReviewId = null; renderReviewsFeed(); };
 
       const saveBtn = document.createElement('button');
       saveBtn.type = 'button';
@@ -1955,7 +1886,6 @@ function renderReviewsFeed() {
           editErr.textContent = 'ห้ามแปะลิงก์โซเชียล อีเมล เบอร์โทร หรือช่องทางติดต่อนะครับ';
           return;
         }
-
         saveBtn.disabled = true;
         saveBtn.textContent = 'กำลังบันทึก…';
 
@@ -1990,7 +1920,6 @@ function renderReviewsFeed() {
         body.textContent = rev.text;
         card.append(body);
       }
-
       if (Array.isArray(rev.images) && rev.images.length) {
         const gal = document.createElement('div');
         gal.className = 'review-gallery';
@@ -2020,10 +1949,7 @@ function renderReviewsFeed() {
       editBtn.type = 'button';
       editBtn.className = 'btn-edit-post';
       editBtn.textContent = '✎ แก้ไขโพสต์';
-      editBtn.onclick = () => {
-        editingReviewId = rev.reviewId;
-        renderReviewsFeed();
-      };
+      editBtn.onclick = () => { editingReviewId = rev.reviewId; renderReviewsFeed(); };
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
@@ -2052,9 +1978,7 @@ function renderReviewsFeed() {
 
     const isExpanded = expandedReviews.has(rev.reviewId);
     const hiddenCount = topComments.length > 2 ? topComments.length - 2 : 0;
-    const visibleTop = (!isExpanded && topComments.length > 2)
-      ? topComments.slice(-2)
-      : topComments;
+    const visibleTop = (!isExpanded && topComments.length > 2) ? topComments.slice(-2) : topComments;
 
     if (topComments.length > 2) {
       const toggleBtn = document.createElement('button');
@@ -2064,11 +1988,8 @@ function renderReviewsFeed() {
         ? 'ย่อคอมเมนต์ให้เหลือ 2 เม้นต์ล่าสุด'
         : `อ่านคอมเมนต์เพิ่มเติม (อีก ${hiddenCount} เม้นต์ · ทั้งหมด ${topComments.length})`;
       toggleBtn.onclick = () => {
-        if (expandedReviews.has(rev.reviewId)) {
-          expandedReviews.delete(rev.reviewId);
-        } else {
-          expandedReviews.add(rev.reviewId);
-        }
+        if (expandedReviews.has(rev.reviewId)) expandedReviews.delete(rev.reviewId);
+        else expandedReviews.add(rev.reviewId);
         renderReviewsFeed();
       };
       cBox.append(toggleBtn);
@@ -2086,10 +2007,7 @@ function renderReviewsFeed() {
       const banner = document.createElement('div');
       banner.className = 'replying-banner';
       banner.innerHTML = `<span>กำลังตอบกลับ <strong>${escapeHtml(activeReply.author)}</strong></span><button type="button">✕ ยกเลิก</button>`;
-      banner.querySelector('button').onclick = () => {
-        delete replyTargets[rev.reviewId];
-        renderReviewsFeed();
-      };
+      banner.querySelector('button').onclick = () => { delete replyTargets[rev.reviewId]; renderReviewsFeed(); };
       cBox.append(banner);
       cInput.placeholder = `พิมพ์ตอบกลับ ${activeReply.author}…`;
     }
@@ -2125,10 +2043,7 @@ function renderReviewsFeed() {
       replyBtn.onclick = () => {
         replyTargets[rev.reviewId] = { commentId: cm.commentId, author: cm.author || 'ผู้เล่น' };
         renderReviewsFeed();
-        setTimeout(() => {
-          const inp = card.querySelector('.comment-form input');
-          if (inp) inp.focus();
-        }, 30);
+        setTimeout(() => { const inp = card.querySelector('.comment-form input'); if (inp) inp.focus(); }, 30);
       };
 
       const reportBtn = document.createElement('button');
@@ -2179,10 +2094,7 @@ function renderReviewsFeed() {
           rpReplyBtn.onclick = () => {
             replyTargets[rev.reviewId] = { commentId: cm.commentId, author: rp.author || 'ผู้เล่น' };
             renderReviewsFeed();
-            setTimeout(() => {
-              const inp = card.querySelector('.comment-form input');
-              if (inp) inp.focus();
-            }, 30);
+            setTimeout(() => { const inp = card.querySelector('.comment-form input'); if (inp) inp.focus(); }, 30);
           };
 
           const rpReportBtn = document.createElement('button');
@@ -2253,9 +2165,7 @@ function renderReviewsFeed() {
 
       rev.comments = Array.isArray(rev.comments) ? rev.comments : [];
       rev.comments.push(commentObj);
-      if (topComments.length + (commentObj.parentId ? 0 : 1) > 2) {
-        expandedReviews.add(rev.reviewId);
-      }
+      if (topComments.length + (commentObj.parentId ? 0 : 1) > 2) expandedReviews.add(rev.reviewId);
       saveLocalReviews();
       renderReviewsFeed();
 
@@ -2265,10 +2175,7 @@ function renderReviewsFeed() {
 
     cBtn.onclick = sendComment;
     cInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        sendComment();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); sendComment(); }
     });
 
     form.append(cInput, cBtn);
@@ -2289,18 +2196,12 @@ $('#openInboxBtn').onclick = () => {
   }
 };
 
-function roomKey(app, char) {
-  return `${app}::${char}`;
-}
-function storageKey() {
-  return `nt_v2_rooms_${currentUser ? currentUser.accId : 'guest'}`;
-}
+function roomKey(app, char) { return `${app}::${char}`; }
+function storageKey() { return `nt_v2_rooms_${currentUser ? currentUser.accId : 'guest'}`; }
 function loadLocalRooms() {
   try { roomsData = JSON.parse(store.get(storageKey()) || '{}') || {}; } catch (e) { roomsData = {}; }
 }
-function saveLocalRooms() {
-  store.set(storageKey(), JSON.stringify(roomsData));
-}
+function saveLocalRooms() { store.set(storageKey(), JSON.stringify(roomsData)); }
 
 async function openChatRoom(app, charName, gifUrl = '') {
   activeApp = app || 'ทั่วไป';
@@ -2380,10 +2281,7 @@ function renderChatStream() {
 
 $('#sendMsgBtn').onclick = sendPlayerMessage;
 $('#msgInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendPlayerMessage();
-  }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPlayerMessage(); }
 });
 
 async function sendPlayerMessage() {
@@ -2445,9 +2343,7 @@ async function syncMessagesFromSheet() {
         updated = true;
       }
       let local = roomsData[k].items.find(x => x.msgId === srv.msgId);
-      if (!local) {
-        local = roomsData[k].items.find(x => x.q === srv.q && (!x.a || x.a === srv.a));
-      }
+      if (!local) local = roomsData[k].items.find(x => x.q === srv.q && (!x.a || x.a === srv.a));
       if (!local) {
         roomsData[k].items.push({
           msgId: srv.msgId,
@@ -2480,6 +2376,83 @@ const adminKey = new URLSearchParams(location.search).get('admin');
 let currentThread = null;
 let pickedMsg = null;
 
+function findProfileByAccount(accId, authorName) {
+  if (accId) {
+    const byId = profilesList.find(p => String(p.accId) === String(accId));
+    if (byId) return byId;
+  }
+  if (authorName) {
+    const byNick = profilesList.find(p => String(p.nick).trim().toLowerCase() === String(authorName).trim().toLowerCase());
+    if (byNick) return byNick;
+  }
+  return {
+    accId: accId || '',
+    nick: authorName || 'ผู้เล่น',
+    platform: '-',
+    contact: '-'
+  };
+}
+
+function buildUserAlertUrl(prof, customNote = '') {
+  const baseUrl = location.origin + location.pathname;
+  const note = customNote || 'มีการแจ้งเตือนจากนายโถง กรุณาตรวจสอบข้อความและมารยาทในกระดานครับ';
+  const params = new URLSearchParams();
+  if (prof && prof.accId) params.set('alertAcc', prof.accId);
+  params.set('alertMsg', note);
+  return `${baseUrl}?${params.toString()}`;
+}
+
+async function triggerAlertLinkToUser(prof, customNote = '') {
+  const defaultNote = customNote || `แจ้งเตือนถึง ${prof.nick || 'ผู้เล่น'} กรุณาตรวจสอบข้อความและพฤติกรรมการใช้งานในกระดานด้วยครับ`;
+  const note = prompt('ข้อความแจ้งเตือนที่จะแนบไปกับลิงก์:', defaultNote);
+  if (note === null) return;
+  const finalNote = note.trim() || defaultNote;
+  const alertUrl = buildUserAlertUrl(prof, finalNote);
+
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(alertUrl);
+    }
+  } catch (e) {}
+
+  await apiPost({
+    type: 'send_alert_link',
+    key: adminKey,
+    targetAccId: prof.accId || '',
+    targetNick: prof.nick || 'ผู้เล่น',
+    targetPlatform: prof.platform || '-',
+    targetContact: prof.contact || '-',
+    note: finalNote
+  });
+
+  alert(
+    `สร้างลิงก์แจ้งเตือนและคัดลอกลงคลิปบอร์ดแล้วครับ!\n\n` +
+    `โปรไฟล์: ${prof.nick} (${prof.platform}: ${prof.contact})\n` +
+    `ลิงก์: ${alertUrl}\n` +
+    `(*หากผู้เล่นล็อกอินด้วยอีเมล ระบบส่งเมลแจ้งเตือนตรงไปให้แล้วด้วยครับ)`
+  );
+  setTimeout(loadAdminThreads, 900);
+}
+
+function openAdminDmForUser(prof, presetContext = '') {
+  let th = adminThreadsList.find(t =>
+    (prof.accId && String(t.accId) === String(prof.accId)) ||
+    (t.nick && prof.nick && String(t.nick).trim().toLowerCase() === String(prof.nick).trim().toLowerCase())
+  );
+  if (!th) {
+    th = {
+      accId: prof.accId || ('MANUAL-' + Date.now()),
+      nick: prof.nick || 'ผู้เล่น',
+      platform: prof.platform || '-',
+      contact: prof.contact || '-',
+      unread: 0,
+      msgs: []
+    };
+    adminThreadsList.unshift(th);
+  }
+  openAdminThread(th, presetContext);
+}
+
 function renderDiscomfortReports() {
   const rBox = $('#adminDiscomfortList');
   if (!discomfortReportsList.length) {
@@ -2489,6 +2462,7 @@ function renderDiscomfortReports() {
 
   rBox.innerHTML = '';
   discomfortReportsList.forEach(rp => {
+    const targetProf = findProfileByAccount(rp.targetAccId, rp.targetAuthor);
     const el = document.createElement('div');
     el.className = 'report-alert-card';
     el.innerHTML = `
@@ -2499,6 +2473,7 @@ function renderDiscomfortReports() {
       <div style="margin-top:8px;font-size:.88rem">
         ผู้แจ้ง: <strong>${escapeHtml(rp.reporterNick || 'ผู้เล่น')}</strong>
         · คอมเมนต์ของ: <strong>${escapeHtml(rp.targetAuthor || 'ผู้เล่น')}</strong>
+        <span style="font-size:.78rem;color:var(--muted)">(${escapeHtml(targetProf.platform)}: ${escapeHtml(targetProf.contact)})</span>
         ${rp.botName ? `· บอท: <strong>@${escapeHtml(rp.botName)}</strong>` : ''}
       </div>
       <div style="margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.35);font-size:.84rem;color:#ffd0d4">
@@ -2508,7 +2483,149 @@ function renderDiscomfortReports() {
         รายละเอียดความไม่สบายใจ: ${escapeHtml(rp.detail || '')}
       </div>
     `;
+
+    const actRow = document.createElement('div');
+    actRow.className = 'admin-btn-row';
+
+    const dmBtn = document.createElement('button');
+    dmBtn.type = 'button';
+    dmBtn.className = 'btn-dm-now';
+    dmBtn.textContent = `💬 ทักหา ${targetProf.nick} ทันที`;
+    dmBtn.onclick = () => openAdminDmForUser(targetProf, `แจ้งเตือนเรื่องคอมเมนต์: "${rp.commentText || ''}"`);
+
+    const pingBtn = document.createElement('button');
+    pingBtn.type = 'button';
+    pingBtn.className = 'btn-ping-link';
+    pingBtn.textContent = '🔗 ยิงลิงก์แจ้งเตือนไปที่คนนี้';
+    pingBtn.onclick = () => triggerAlertLinkToUser(
+      targetProf,
+      `มีรายงานความไม่สบายใจเกี่ยวกับคอมเมนต์ "${rp.commentText || ''}" กรุณาตรวจสอบมารยาทและข้อความจากนายโถงครับ`
+    );
+
+    actRow.append(dmBtn, pingBtn);
+    el.append(actRow);
     rBox.append(el);
+  });
+}
+
+function renderProfilesSection() {
+  const q = ($('#profileSearchInput').value || '').trim().toLowerCase();
+  const filtered = profilesList.filter(p =>
+    !q ||
+    (p.nick || '').toLowerCase().includes(q) ||
+    (p.platform || '').toLowerCase().includes(q) ||
+    (p.contact || '').toLowerCase().includes(q) ||
+    (p.accId || '').toLowerCase().includes(q)
+  );
+
+  $('#profileCountLabel').textContent = profilesList.length;
+  const grid = $('#adminProfilesGrid');
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="lead">ไม่พบรายชื่อโปรไฟล์ที่ตรงกับคำค้นหาครับ</p>';
+    return;
+  }
+
+  grid.innerHTML = '';
+  filtered.forEach(prof => {
+    const isPicked = randomPickedProfile && randomPickedProfile.accId === prof.accId && randomPickedProfile.nick === prof.nick;
+    const card = document.createElement('div');
+    card.className = 'profile-card' + (isPicked ? ' highlight-pick' : '');
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <strong>${escapeHtml(prof.nick || 'ผู้เล่น')}</strong>
+        <span class="vibe-badge">${escapeHtml(prof.platform || '-')}</span>
+      </div>
+      <div class="profile-meta">ติดต่อ: ${escapeHtml(prof.contact || '-')}</div>
+      <div class="profile-meta">ID: ${escapeHtml(prof.accId || '-')}</div>
+      ${prof.registeredAt ? `<div class="profile-meta">สมัคร: ${formatThai(prof.registeredAt)}</div>` : ''}
+    `;
+
+    const row = document.createElement('div');
+    row.className = 'admin-btn-row';
+
+    const dmBtn = document.createElement('button');
+    dmBtn.type = 'button';
+    dmBtn.className = 'btn-dm-now';
+    dmBtn.textContent = '💬 ทักหาคนนี้';
+    dmBtn.onclick = () => openAdminDmForUser(prof);
+
+    const pingBtn = document.createElement('button');
+    pingBtn.type = 'button';
+    pingBtn.className = 'btn-ping-link';
+    pingBtn.textContent = '🔗 ยิงลิงก์แจ้งเตือน';
+    pingBtn.onclick = () => triggerAlertLinkToUser(prof);
+
+    row.append(dmBtn, pingBtn);
+    card.append(row);
+    grid.append(card);
+  });
+}
+
+function renderRandomPickBox() {
+  const box = $('#adminRandomPickBox');
+  if (!randomPickedProfile) {
+    box.innerHTML = '';
+    return;
+  }
+  const p = randomPickedProfile;
+  box.innerHTML = `
+    <div class="report-alert-card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="report-badge">🎲 โปรไฟล์ที่สุ่มได้</span>
+        <span style="font-size:.78rem;color:var(--muted)">${escapeHtml(p.platform)} · ${escapeHtml(p.accId)}</span>
+      </div>
+      <div style="margin-top:8px;font-size:1rem"><strong>${escapeHtml(p.nick)}</strong> — <span style="color:var(--muted)">${escapeHtml(p.contact)}</span></div>
+      <div class="admin-btn-row" id="randomPickActions"></div>
+    </div>
+  `;
+  const act = $('#randomPickActions');
+  const dmBtn = document.createElement('button');
+  dmBtn.type = 'button';
+  dmBtn.className = 'btn-dm-now';
+  dmBtn.textContent = '💬 ทักหาโปรไฟล์ที่สุ่มได้ทันที';
+  dmBtn.onclick = () => openAdminDmForUser(p);
+
+  const pingBtn = document.createElement('button');
+  pingBtn.type = 'button';
+  pingBtn.className = 'btn-ping-link';
+  pingBtn.textContent = '🔗 ยิงลิงก์แจ้งเตือนไปที่โปรไฟล์นี้';
+  pingBtn.onclick = () => triggerAlertLinkToUser(p);
+
+  act.append(dmBtn, pingBtn);
+}
+
+$('#randomProfileBtn').onclick = () => {
+  if (!profilesList.length) {
+    alert('ยังไม่มีรายชื่อโปรไฟล์คนสมัครในระบบครับ');
+    return;
+  }
+  const idx = Math.floor(Math.random() * profilesList.length);
+  randomPickedProfile = profilesList[idx];
+  renderRandomPickBox();
+  renderProfilesSection();
+};
+$('#profileSearchInput').addEventListener('input', renderProfilesSection);
+
+function renderAlertLogsSection() {
+  const box = $('#adminAlertLogs');
+  if (!alertLogsList.length) {
+    box.innerHTML = '<p class="lead">ยังไม่มีประวัติการยิงลิงก์แจ้งเตือนครับ</p>';
+    return;
+  }
+  box.innerHTML = '';
+  alertLogsList.slice(0, 15).forEach(al => {
+    const el = document.createElement('div');
+    el.className = 'q-item';
+    el.style.marginBottom = '10px';
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <strong>ถึง: ${escapeHtml(al.targetNick || 'ผู้เล่น')} (${escapeHtml(al.targetPlatform || '-')}: ${escapeHtml(al.targetContact || '-')})</strong>
+        <span style="font-size:.76rem;color:var(--muted)">${formatThai(al.sentAt)} ${al.mailSent ? '· ส่งเมลแล้ว' : ''}</span>
+      </div>
+      <div style="font-size:.84rem;margin-top:5px">ข้อความ: ${escapeHtml(al.note || '')}</div>
+      <div style="font-size:.78rem;color:#ffb8bc;margin-top:4px;word-break:break-all">ลิงก์: ${escapeHtml(al.alertUrl || '')}</div>
+    `;
+    box.append(el);
   });
 }
 
@@ -2517,6 +2634,7 @@ async function loadAdminThreads() {
   const box = $('#adminThreads');
   box.innerHTML = 'กำลังโหลดข้อความของผู้เล่น…';
   $('#adminDiscomfortList').innerHTML = 'กำลังโหลดรายงานความไม่สบายใจ…';
+  $('#adminProfilesGrid').innerHTML = 'กำลังโหลดรายชื่อโปรไฟล์…';
 
   try {
     const res = await fetch(`${SCRIPT_URL}?action=admin_list&key=${encodeURIComponent(adminKey)}&t=${Date.now()}`);
@@ -2524,20 +2642,28 @@ async function loadAdminThreads() {
     if (!data.ok) {
       box.innerHTML = `<p class="alert-err">${data.error || 'ไม่มีสิทธิ์เข้าถึง'}</p>`;
       $('#adminDiscomfortList').innerHTML = '';
+      $('#adminProfilesGrid').innerHTML = '';
       return;
     }
+
+    profilesList = Array.isArray(data.profiles) ? data.profiles : [];
+    alertLogsList = Array.isArray(data.alertLogs) ? data.alertLogs : [];
+    renderProfilesSection();
+    renderRandomPickBox();
+    renderAlertLogsSection();
 
     discomfortReportsList = Array.isArray(data.discomfortReports)
       ? data.discomfortReports
       : (Array.isArray(data.commentReports) ? data.commentReports : []);
     renderDiscomfortReports();
 
-    if (!data.threads.length) {
+    adminThreadsList = Array.isArray(data.threads) ? data.threads : [];
+    if (!adminThreadsList.length) {
       box.innerHTML = '<p class="lead">ยังไม่มีข้อความแจ้งเข้ามาในระบบครับ</p>';
       return;
     }
     box.innerHTML = '';
-    data.threads.forEach(th => {
+    adminThreadsList.forEach(th => {
       const last = th.msgs[th.msgs.length - 1];
       const card = document.createElement('div');
       card.className = 'admin-card';
@@ -2557,10 +2683,13 @@ async function loadAdminThreads() {
   }
 }
 
-function openAdminThread(th) {
+function openAdminThread(th, presetContext = '') {
   currentThread = th;
-  pickedMsg = th.msgs.find(m => !m.a) || th.msgs[th.msgs.length - 1];
+  pickedMsg = th.msgs.find(m => !m.a) || th.msgs[th.msgs.length - 1] || null;
   $('#adminPlayerTitle').textContent = `${th.nick} (${th.platform}: ${th.contact})`;
+  if (presetContext && !$('#adminReplyInput').value.trim()) {
+    $('#adminReplyInput').value = `สวัสดีครับคุณ ${th.nick} นายโถงทักมาคุยเรื่อง: ${presetContext} — `;
+  }
   renderAdminThread();
   showScreen('s-admin-room');
 }
@@ -2568,13 +2697,16 @@ function openAdminThread(th) {
 function renderAdminThread() {
   const list = $('#adminMsgList');
   list.innerHTML = '';
+  if (!currentThread.msgs || !currentThread.msgs.length) {
+    list.innerHTML = '<p class="lead">ยังไม่มีประวัติแชทในห้องนี้ พิมพ์ข้อความทักผู้เล่นด้านล่างได้เลยครับ</p>';
+    $('#adminTargetNote').textContent = `กำลังทักเปิดห้องให้ ${currentThread.nick}`;
+    return;
+  }
+
   currentThread.msgs.forEach((m, idx) => {
     const wrap = document.createElement('div');
     wrap.className = 'q-item' + (pickedMsg && pickedMsg.row === m.row ? ' picked' : '');
-    wrap.onclick = () => {
-      pickedMsg = m;
-      renderAdminThread();
-    };
+    wrap.onclick = () => { pickedMsg = m; renderAdminThread(); };
 
     const q = document.createElement('div');
     q.className = 'bubble creator';
@@ -2606,22 +2738,54 @@ function renderAdminThread() {
 $('#adminReplyBtn').onclick = async () => {
   const input = $('#adminReplyInput');
   const reply = input.value.trim();
-  if (!reply || !pickedMsg) return;
+  if (!reply || !currentThread) return;
 
   input.value = '';
-  pickedMsg.a = reply;
-  pickedMsg.replyAt = Date.now();
-  const targetRow = pickedMsg.row;
-
-  const next = currentThread.msgs.find(m => !m.a);
-  if (next) pickedMsg = next;
-  renderAdminThread();
-
-  await apiPost({ type: 'admin_reply', key: adminKey, row: targetRow, reply });
+  if (pickedMsg) {
+    pickedMsg.a = reply;
+    pickedMsg.replyAt = Date.now();
+    const targetRow = pickedMsg.row;
+    const next = currentThread.msgs.find(m => !m.a);
+    if (next) pickedMsg = next;
+    renderAdminThread();
+    await apiPost({
+      type: 'admin_reply',
+      key: adminKey,
+      row: targetRow,
+      reply,
+      targetAccId: currentThread.accId || '',
+      targetNick: currentThread.nick || 'ผู้เล่น',
+      targetContact: currentThread.contact || ''
+    });
+  } else {
+    const newMsgId = 'ADM-' + Date.now();
+    currentThread.msgs.push({
+      row: 0,
+      msgId: newMsgId,
+      app: 'ทั่วไป',
+      char: 'แจ้งเตือนจากนายโถง',
+      q: '(แอดมินเริ่มทักก่อน)',
+      a: reply,
+      replyAt: Date.now(),
+      sentAt: Date.now()
+    });
+    renderAdminThread();
+    await apiPost({
+      type: 'admin_reply',
+      key: adminKey,
+      row: 0,
+      reply,
+      targetAccId: currentThread.accId || '',
+      targetNick: currentThread.nick || 'ผู้เล่น',
+      targetContact: currentThread.contact || ''
+    });
+  }
 };
 
 $('#refreshAdminBtn').onclick = loadAdminThreads;
 $('#backAdminBtn').onclick = loadAdminThreads;
+
+initIncomingAlertBanner();
 
 if (adminKey) {
   loadAdminThreads();
