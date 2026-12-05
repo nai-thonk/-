@@ -158,6 +158,79 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .app-card strong{display:block;font-family:'Oswald',sans-serif;font-size:1.45rem;letter-spacing:.05em}
 .app-card span{display:block;font-size:.82rem;color:var(--muted);margin-top:5px}
 
+/* แถบเลือกหมวดธง */
+.flag-filter-bar{
+  display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px;
+  padding:12px 14px;border-radius:18px;
+  background:rgba(0,0,0,.35);border:1px solid var(--border);
+  align-items:center;
+}
+.flag-filter-label{font-size:.84rem;color:var(--muted);margin-right:4px}
+.flag-btn{
+  padding:8px 15px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:.84rem;
+  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;
+}
+.flag-btn:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.14)}
+.flag-btn.active{font-weight:600;transform:translateY(-1px)}
+.flag-btn[data-flag="ALL"].active{background:#fff;color:var(--bg-2);border-color:#fff}
+.flag-btn[data-flag="ธงเขียว"].active{background:rgba(34,197,94,.26);border-color:#4ade80;color:#bbf7d0;box-shadow:0 0 16px rgba(74,222,128,.3)}
+.flag-btn[data-flag="ธงสุ่ม"].active{background:rgba(250,204,21,.24);border-color:#fde047;color:#fef08a;box-shadow:0 0 16px rgba(250,204,21,.28)}
+.flag-btn[data-flag="ธงแดง-ดำ"].active{background:linear-gradient(135deg, rgba(220,38,38,.45), rgba(10,10,10,.92));border-color:#ff4d5a;color:#fecaca;box-shadow:0 0 20px rgba(255,59,71,.42)}
+
+.flag-pill{
+  position:absolute;top:10px;right:10px;z-index:2;
+  padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:500;
+  backdrop-filter:blur(6px);
+}
+.flag-pill.green{background:rgba(20,83,45,.82);border:1px solid rgba(74,222,128,.55);color:#bbf7d0}
+.flag-pill.random{background:rgba(113,63,18,.84);border:1px solid rgba(253,224,71,.55);color:#fef08a}
+.flag-pill.redblack{background:linear-gradient(135deg, rgba(153,27,27,.92), rgba(10,5,6,.94));border:1px solid rgba(255,77,90,.75);color:#fecaca}
+
+/* Modal คำเตือน Red Flag Content */
+.redflag-modal{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(5,0,1,.88);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.redflag-modal.open{display:flex;animation:pop .2s ease}
+.redflag-dialog{
+  max-width:660px;width:100%;max-height:90vh;overflow-y:auto;
+  background:linear-gradient(160deg, rgba(45,6,10,.96) 0%, rgba(12,2,4,.98) 100%);
+  border:1.5px solid #ff3b47;border-radius:26px;padding:26px 24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.85), 0 0 40px rgba(255,59,71,.35);
+}
+.redflag-dialog::-webkit-scrollbar{width:6px}
+.redflag-dialog::-webkit-scrollbar-thumb{background:rgba(255,80,90,.45);border-radius:99px}
+.redflag-header{
+  font-family:'Oswald','Prompt',sans-serif;font-size:1.35rem;font-weight:600;
+  color:#ff6b74;letter-spacing:.03em;padding-bottom:12px;margin-bottom:14px;
+  border-bottom:1px solid rgba(255,80,90,.35);
+}
+.redflag-body{font-size:.9rem;line-height:1.75;color:#fff2f3}
+.redflag-body h4{margin:14px 0 6px;font-size:.98rem;color:#ffb3b8;font-weight:600}
+.redflag-body p{margin:0 0 10px}
+.redflag-consent-box{
+  margin-top:16px;padding:14px 16px;border-radius:16px;
+  background:rgba(0,0,0,.45);border:1px solid rgba(255,100,110,.35);
+  font-size:.84rem;line-height:1.65;color:#ffd8db;
+}
+.redflag-btn-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;
+}
+.btn-rf-confirm{
+  padding:13px 16px;border-radius:14px;border:1px solid #4ade80;
+  background:linear-gradient(135deg, rgba(22,101,52,.9), rgba(15,65,35,.95));
+  color:#ecfdf5;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.btn-rf-confirm:hover{background:#16a34a;box-shadow:0 0 22px rgba(74,222,128,.45)}
+.btn-rf-exit{
+  padding:13px 16px;border-radius:14px;border:1px solid #ff4d5a;
+  background:linear-gradient(135deg, rgba(153,27,27,.88), rgba(70,10,15,.95));
+  color:#fff1f2;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.btn-rf-exit:hover{background:#dc2626;box-shadow:0 0 22px rgba(255,59,71,.45)}
+
 .char-scroller{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
@@ -563,6 +636,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 @media (max-width:500px){
   .app-grid{grid-template-columns:1fr 1fr;gap:14px}
   .app-card img{width:115px;height:115px}
+  .redflag-btn-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -651,7 +725,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
     </div>
 
     <h2 id="charHeader">ตัวละครในระบบ</h2>
-    <p class="lead">กดที่ชื่อหรือปุ่มลิงก์แชร์เพื่อเข้าไปเล่นบอทในแอปนั้น หรือกด <strong>"ส่งข้อความหาครีเอตเตอร์นายโถง"</strong> เพื่อแจ้งปัญหาเฉพาะตัวละคร</p>
+    <p class="lead">เลือกหมวดธงที่ต้องการ หรือกดที่ชื่อ/ปุ่มลิงก์แชร์เพื่อเข้าไปเล่นบอทในแอปนั้น หรือกด <strong>"ส่งข้อความหาครีเอตเตอร์นายโถง"</strong> เพื่อแจ้งปัญหาเฉพาะตัวละคร</p>
+
+    <div class="flag-filter-bar" id="flagFilterBar">
+      <span class="flag-filter-label">เลือกหมวดธง:</span>
+      <button type="button" class="flag-btn active" data-flag="ALL">ทั้งหมด</button>
+      <button type="button" class="flag-btn" data-flag="ธงเขียว">🟩 ธงเขียว</button>
+      <button type="button" class="flag-btn" data-flag="ธงสุ่ม">🟨 ธงสุ่ม</button>
+      <button type="button" class="flag-btn" data-flag="ธงแดง-ดำ">🟥⬛ ธงแดง-ดำ</button>
+    </div>
 
     <div class="char-scroller" id="charGrid"></div>
 
@@ -675,7 +757,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
     </div>
 
     <div class="panel">
-      <label for="botMentionInput">1. พิมพ์ @ เพื่อเลือกบอทของนายโถง *</label>
+      <label for="botMentionInput">1. พิม์ @ เพื่อเลือกบอทของนายโถง *</label>
       <div class="mention-wrap">
         <input id="botMentionInput" autocomplete="off" placeholder="พิมพ์ @ แล้วตามด้วยชื่อบอท เช่น @มาเฟีย หรือกด @ เพื่อดูทั้งหมด">
         <div class="mention-box" id="mentionBox"></div>
@@ -779,6 +861,31 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
 </div>
 
+<!-- Pop-up คำเตือนเขตธงแดง-ดำ -->
+<div class="redflag-modal" id="redFlagModal">
+  <div class="redflag-dialog">
+    <div class="redflag-header">⚠️ คำเตือน | RED FLAG CONTENT บังคับอ่านก่อนเล่น</div>
+    <div class="redflag-body">
+      <h4>1. ข้อควรทราบเกี่ยวกับเนื้อหา</h4>
+      <p>บอทในหมวด Red Flag ขึ้นไปไม่ใช่ตัวละครธงเขียว หรือเหลือง และอาจมีพฤติกรรมหรือเนื้อหาที่ไม่เหมาะสม โปรดใช้วิจารณญาณและพิจารณาขอบเขตของตนเองก่อนเริ่มเล่น หากไม่สามารถยอมรับหรือรู้สึกไม่สบายใจกับเนื้อหาดังกล่าว ขอความกรุณางดเล่นและงดวิพากษ์วิจารณ์ครีเอเตอร์ เนื่องจากเป็นเนื้อหาสมมติที่สร้างขึ้นเพื่อการจำลองสถานการณ์หรือกรณีศึกษา ไม่ใช่เพื่อเป็นแบบอย่างในการดำเนินชีวิต</p>
+      <p>โปรดแยกแยะโลกสมมติกับชีวิตจริงอย่างชัดเจน ห้ามนำพฤติกรรมของตัวละครไปเลียนแบบหรือใช้ปฏิบัติต่อบุคคลอื่นในชีวิตจริง เพื่อป้องกันความเสียหายทางจิตใจ ความสัมพันธ์ และผลกระทบทางกฎหมายที่อาจตามมา</p>
+
+      <h4>2. ข้อควรพิจารณาสำหรับผู้เล่น</h4>
+      <p>สำหรับผู้ที่อยู่ในช่วงสภาวะอารมณ์ไม่มั่นคง มีความอ่อนไหวสูง หรือมีสภาพจิตใจที่เปราะบาง ขอความกรุณาทบทวนความพร้อมของตนเองอีกครั้งก่อนเข้าเล่น ทั้งนี้ด้วยความเคารพและคำนึงถึงความปลอดภัยทางใจของผู้เล่นเป็นสำคัญครับ</p>
+
+      <div class="redflag-consent-box">
+        <strong>- ฉันรับทราบคำเตือน เข้าใจขอบเขตของเนื้อหา และยินยอมที่จะเล่นในหมวด Red Flag ขึ้นไป</strong><br>
+        หากคุณได้พิจารณาอย่างถี่ถ้วน เข้าใจลักษณะของเนื้อหา และยืนยันว่าตนเองสามารถยอมรับได้ โปรดยืนยัน<br><br>
+        <span style="color:#ffb3b8">ขอความร่วมมือเคารพสิทธิ์ในการสร้างสรรค์ของครีเอเตอร์ รวมถึงสิทธิ์และขอบเขตของผู้เล่นทุกคน</span>
+      </div>
+    </div>
+    <div class="redflag-btn-row">
+      <button type="button" class="btn-rf-confirm" id="confirmRedFlagBtn">🟩 ยืนยันเข้าเล่นหมวดนี้</button>
+      <button type="button" class="btn-rf-exit" id="exitRedFlagBtn">🟥 ออกจากหมวดนี้</button>
+    </div>
+  </div>
+</div>
+
 <div class="lightbox-modal" id="imgLightbox">
   <button type="button" class="lightbox-close" id="closeLightboxBtn" title="ปิด">✕</button>
   <img id="lightboxImg" src="" alt="รูปภาพรีวิว">
@@ -792,8 +899,8 @@ const AUTO_MSG_1 = 'สวัสดีครับ ผมนายโถง ค�
 const AUTO_MSG_2 = 'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ';
 
 const FALLBACK_CHARS = {
-  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Rubii AI', loreUrl: '' }],
-  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Puean AI', loreUrl: '' }]
+  'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Rubii AI', loreUrl: '', flag: 'ธงเขียว' }],
+  'Puean AI': [{ app: 'Puean AI', name: 'ตัวละครตัวอย่าง Puean', genre: 'แฟนตาซี', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Puean AI', loreUrl: '', flag: 'ธงเขียว' }]
 };
 
 const VIBE_OPTIONS = [
@@ -825,6 +932,11 @@ let selectedPlatform = 'Facebook';
 let currentUser = null;
 let activeApp = 'Rubii AI';
 let activeChar = 'แจ้งปัญหาทั่วไป';
+let currentAppCharsList = [];
+let activeFlagFilter = 'ALL';
+let redFlagApproved = false;
+let pendingRedFlagCallback = null;
+
 let roomsData = {};
 let pollInterval = null;
 let lastSentAt = 0;
@@ -886,6 +998,62 @@ function getCharGifUrl(c) {
   const raw = c.gif || c.bgGif || c.bg_gif || c.gifUrl || c.gif_url || c['ลิงก์ GIF พื้นหลัง'] || c['ลิงก์ GIF'] || '';
   return isSafeMediaUrl(raw) ? raw.trim() : '';
 }
+
+function normalizeFlagLabel(raw) {
+  const s = String(raw || '').trim().toLowerCase();
+  if (!s) return 'ธงเขียว';
+  if (s.includes('แดง') || s.includes('ดำ') || s.includes('red') || s.includes('black')) return 'ธงแดง-ดำ';
+  if (s.includes('สุ่ม') || s.includes('เหลือง') || s.includes('random') || s.includes('yellow')) return 'ธงสุ่ม';
+  return 'ธงเขียว';
+}
+
+function openRedFlagGate(onConfirm) {
+  if (redFlagApproved) {
+    if (typeof onConfirm === 'function') onConfirm();
+    return;
+  }
+  pendingRedFlagCallback = onConfirm;
+  $('#redFlagModal').classList.add('open');
+}
+
+$('#confirmRedFlagBtn').onclick = () => {
+  redFlagApproved = true;
+  $('#redFlagModal').classList.remove('open');
+  const cb = pendingRedFlagCallback;
+  pendingRedFlagCallback = null;
+  if (typeof cb === 'function') cb();
+};
+
+$('#exitRedFlagBtn').onclick = () => {
+  $('#redFlagModal').classList.remove('open');
+  pendingRedFlagCallback = null;
+  if (activeFlagFilter === 'ธงแดง-ดำ') {
+    setFlagFilterUI('ALL');
+    renderAppCharacters();
+  }
+};
+
+function setFlagFilterUI(flagName) {
+  activeFlagFilter = flagName;
+  document.querySelectorAll('#flagFilterBar .flag-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.flag === flagName);
+  });
+}
+
+document.querySelectorAll('#flagFilterBar .flag-btn').forEach(btn => {
+  btn.onclick = () => {
+    const targetFlag = btn.dataset.flag;
+    if (targetFlag === 'ธงแดง-ดำ') {
+      openRedFlagGate(() => {
+        setFlagFilterUI('ธงแดง-ดำ');
+        renderAppCharacters();
+      });
+    } else {
+      setFlagFilterUI(targetFlag);
+      renderAppCharacters();
+    }
+  };
+});
 
 function getDeletedReviewSet() {
   try {
@@ -1074,6 +1242,7 @@ $('#logoutBtn').onclick = () => {
   store.del('nt_v2_user');
   currentUser = null;
   roomsData = {};
+  redFlagApproved = false;
   showScreen('s-auth');
 };
 
@@ -1115,7 +1284,8 @@ async function fetchCharactersForApp(appName) {
   return list.map(c => ({
     ...c,
     app: c.app || appName,
-    gif: getCharGifUrl(c)
+    gif: getCharGifUrl(c),
+    flag: normalizeFlagLabel(c.flag)
   }));
 }
 
@@ -1139,16 +1309,36 @@ async function loadAllBotsCatalog() {
 async function openAppCharacters(appName) {
   activeApp = appName;
   $('#charHeader').textContent = `ตัวละครฝั่ง ${appName}`;
+  setFlagFilterUI('ALL');
   const grid = $('#charGrid');
   grid.innerHTML = '<p class="lead">กำลังโหลดรายชื่อตัวละคร…</p>';
   showScreen('s-chars');
 
-  const list = await fetchCharactersForApp(appName);
+  currentAppCharsList = await fetchCharactersForApp(appName);
+  renderAppCharacters();
+}
+
+function renderAppCharacters() {
+  const grid = $('#charGrid');
   grid.innerHTML = '';
 
-  list.forEach(c => {
+  const filtered = currentAppCharsList.filter(c =>
+    activeFlagFilter === 'ALL' || c.flag === activeFlagFilter
+  );
+
+  if (!filtered.length) {
+    grid.innerHTML = `<p class="lead">ยังไม่มีตัวละครในหมวด <strong>${escapeHtml(activeFlagFilter)}</strong> ของ ${escapeHtml(activeApp)} ครับ</p>`;
+    return;
+  }
+
+  filtered.forEach(c => {
     const card = document.createElement('div');
     card.className = 'char-card';
+
+    const flagBadge = document.createElement('span');
+    flagBadge.className = 'flag-pill ' + (c.flag === 'ธงแดง-ดำ' ? 'redblack' : (c.flag === 'ธงสุ่ม' ? 'random' : 'green'));
+    flagBadge.textContent = c.flag === 'ธงแดง-ดำ' ? '🟥⬛ ธงแดง-ดำ' : (c.flag === 'ธงสุ่ม' ? '🟨 ธงสุ่ม' : '🟩 ธงเขียว');
+    card.append(flagBadge);
 
     const gifUrl = getCharGifUrl(c);
     if (gifUrl) {
@@ -1177,7 +1367,7 @@ async function openAppCharacters(appName) {
 
     const genre = document.createElement('span');
     genre.className = 'char-genre';
-    genre.textContent = c.genre || appName;
+    genre.textContent = c.genre || activeApp;
     overlay.append(genre);
     poster.append(overlay);
 
@@ -1189,6 +1379,14 @@ async function openAppCharacters(appName) {
       titleEl.href = c.link;
       titleEl.target = '_blank';
       titleEl.rel = 'noopener noreferrer';
+      if (c.flag === 'ธงแดง-ดำ') {
+        titleEl.onclick = e => {
+          if (!redFlagApproved) {
+            e.preventDefault();
+            openRedFlagGate(() => window.open(c.link, '_blank', 'noopener,noreferrer'));
+          }
+        };
+      }
     }
 
     card.append(poster, titleEl);
@@ -1209,7 +1407,15 @@ async function openAppCharacters(appName) {
       shareBtn.href = c.link;
       shareBtn.target = '_blank';
       shareBtn.rel = 'noopener noreferrer';
-      shareBtn.textContent = `เข้าเล่นตัวละครใน ${appName} ↗`;
+      shareBtn.textContent = `เข้าเล่นตัวละครใน ${activeApp} ↗`;
+      if (c.flag === 'ธงแดง-ดำ') {
+        shareBtn.onclick = e => {
+          if (!redFlagApproved) {
+            e.preventDefault();
+            openRedFlagGate(() => window.open(c.link, '_blank', 'noopener,noreferrer'));
+          }
+        };
+      }
       actions.append(shareBtn);
     }
 
@@ -1227,7 +1433,7 @@ async function openAppCharacters(appName) {
     askBtn.type = 'button';
     askBtn.className = 'btn-ask';
     askBtn.textContent = 'ส่งข้อความหาครีเอตเตอร์นายโถง';
-    askBtn.onclick = () => openChatRoom(appName, c.name, gifUrl);
+    askBtn.onclick = () => openChatRoom(activeApp, c.name, gifUrl);
     actions.append(askBtn);
 
     card.append(actions);
@@ -1380,7 +1586,7 @@ function renderMentionDropdown(query) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mention-item' + (i === mentionActiveIdx ? ' active' : '');
-    btn.innerHTML = `<span><strong>@${escapeHtml(bot.name)}</strong> <small style="opacity:.65">(${escapeHtml(bot.genre || 'ทั่วไป')})</small></span><span class="mention-app">${escapeHtml(bot.app)}</span>`;
+    btn.innerHTML = `<span><strong>@${escapeHtml(bot.name)}</strong> <small style="opacity:.65">(${escapeHtml(bot.genre || 'ทั่วไป')} · ${escapeHtml(bot.flag || 'ธงเขียว')})</small></span><span class="mention-app">${escapeHtml(bot.app)}</span>`;
     btn.onclick = () => selectBotForReview(bot);
     box.append(btn);
   });
