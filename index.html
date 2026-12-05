@@ -62,9 +62,10 @@ h2{font-size:1.55rem}
   margin-bottom:16px;
   padding:14px 18px;
   border-radius:18px;
-  background:linear-gradient(135deg, rgba(255,59,71,.24), rgba(35,6,9,.9));
-  border:1px solid var(--border-glow);
-  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  background:linear-gradient(135deg, rgba(255,59,71,.28), rgba(35,6,9,.94));
+  border:1.5px solid #ff4d5a;
+  box-shadow:0 12px 30px rgba(255,59,71,.28);
+  animation:pop .25s ease;
 }
 .alert-banner-top.show{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
@@ -308,7 +309,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
 .chat-wrap{
   display:grid;grid-template-columns:240px 1fr;gap:16px;
-  height:calc(100vh - 190px);min-height:430px;
+  height:calc(100vh - 180px);min-height:460px;
 }
 .room-list{
   background:var(--glass);border:1px solid var(--border);border-radius:20px;
@@ -330,7 +331,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 }
 .chat-stream{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 4px}
 .bubble{
-  max-width:82%;padding:12px 16px;border-radius:18px;
+  max-width:84%;padding:12px 16px;border-radius:18px;
   line-height:1.6;font-size:.93rem;white-space:pre-wrap;word-break:break-word;
   animation:pop .22s ease;
 }
@@ -348,10 +349,28 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 }
 .bubble small{display:block;font-size:.72rem;opacity:.68;margin-top:5px}
 
-.composer{display:flex;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.chat-msg-imgs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;
+}
+.chat-msg-imgs img{
+  width:92px;height:92px;object-fit:cover;border-radius:12px;
+  border:1px solid rgba(0,0,0,.22);cursor:zoom-in;transition:transform .18s;
+}
+.chat-msg-imgs img:hover{transform:scale(1.04)}
+
+.chat-quota-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:10px;padding-top:8px;border-top:1px solid var(--border);
+  font-size:.78rem;color:var(--muted);
+}
+.quota-pill{
+  padding:3px 10px;border-radius:999px;
+  background:rgba(255,59,71,.18);border:1px solid var(--border-glow);color:#ffd0d4;font-weight:500;
+}
+.composer{display:flex;gap:10px;margin-top:8px}
 .composer textarea{resize:none;height:54px;border-radius:14px}
 .composer button{
-  padding:0 22px;border-radius:14px;border:0;background:#fff;color:var(--bg-2);
+  padding:0 20px;border-radius:14px;border:0;background:#fff;color:var(--bg-2);
   font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;
 }
 .composer button:disabled{opacity:.45;cursor:not-allowed}
@@ -403,21 +422,21 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
 .img-upload-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .btn-upload-img{
-  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;
   border:1px dashed rgba(255,255,255,.38);background:rgba(255,255,255,.06);color:#fff;
-  font:inherit;font-size:.84rem;cursor:pointer;transition:.2s;
+  font:inherit;font-size:.82rem;cursor:pointer;transition:.2s;
 }
 .btn-upload-img:hover{background:rgba(255,59,71,.18);border-color:#fff}
-.img-hint{font-size:.76rem;color:var(--muted)}
-.img-preview-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.img-hint{font-size:.75rem;color:var(--muted)}
+.img-preview-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .img-thumb{
-  position:relative;width:88px;height:88px;border-radius:14px;overflow:hidden;
+  position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;
   border:1px solid rgba(255,255,255,.28);background:#120304;
 }
 .img-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .img-thumb button{
-  position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;
-  border:0;background:rgba(0,0,0,.78);color:#fff;font-size:.75rem;
+  position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+  border:0;background:rgba(0,0,0,.78);color:#fff;font-size:.7rem;
   cursor:pointer;display:flex;align-items:center;justify-content:center;
 }
 .img-thumb button:hover{background:#ff3b47}
@@ -462,7 +481,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .btn-delete-post:hover{border-color:#ff3b47;background:rgba(255,59,71,.32);color:#fff}
 
 .lightbox-modal{
-  position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
+  position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;padding:20px;
 }
 .lightbox-modal.open{display:flex;animation:pop .18s ease}
@@ -588,15 +607,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 .profile-meta{font-size:.78rem;color:var(--muted);word-break:break-all}
 .admin-btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .btn-dm-now{
-  padding:7px 12px;border-radius:10px;border:0;background:#fff;color:var(--bg-2);
+  padding:7px 14px;border-radius:10px;border:0;background:#fff;color:var(--bg-2);
   font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
 }
 .btn-dm-now:hover{background:#ffe3e5}
-.btn-ping-link{
-  padding:7px 12px;border-radius:10px;border:1px solid rgba(255,110,120,.5);
-  background:rgba(255,59,71,.2);color:#ffc8cc;font:inherit;font-size:.78rem;cursor:pointer;
-}
-.btn-ping-link:hover{background:rgba(255,59,71,.35);color:#fff}
 
 .report-alert-card{
   background:linear-gradient(145deg, rgba(255,40,55,.16), rgba(20,5,7,.85));
@@ -615,7 +629,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
   display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.2s;
 }
 .admin-card:hover{border-color:#fff;transform:translateX(4px)}
-.badge-wait{background:var(--crimson-bright);color:#fff;padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:500}
+.admin-card.waiting{
+  border-color:rgba(255,75,85,.72);
+  background:linear-gradient(135deg, rgba(255,59,71,.2), rgba(22,4,6,.85));
+  box-shadow:0 10px 28px rgba(255,59,71,.22);
+}
+.admin-card.done{
+  opacity:.72;
+}
+.badge-wait{background:var(--crimson-bright);color:#fff;padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.badge-queue{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:3px 10px;border-radius:999px;font-size:.74rem;margin-right:6px}
 .q-item{
   padding:12px;border-radius:14px;border:1px solid var(--border);
   background:rgba(0,0,0,.28);cursor:pointer;
@@ -645,7 +668,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
   <div class="alert-banner-top" id="incomingAlertBanner">
     <div>
-      <strong style="color:#ffc2c6">🔔 มีการแจ้งเตือนถึงบัญชีของคุณ</strong>
+      <strong style="color:#ffc2c6" id="incomingAlertTitle">🔔 แจ้งเตือนจากระบบ</strong>
       <div id="incomingAlertText" style="font-size:.86rem;margin-top:4px;line-height:1.5"></div>
     </div>
     <button type="button" class="btn-ghost" id="dismissAlertBannerBtn">รับทราบ</button>
@@ -757,7 +780,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
     </div>
 
     <div class="panel">
-      <label for="botMentionInput">1. พิม์ @ เพื่อเลือกบอทของนายโถง *</label>
+      <label for="botMentionInput">1. พิมพ์ @ เพื่อเลือกบอทของนายโถง *</label>
       <div class="mention-wrap">
         <input id="botMentionInput" autocomplete="off" placeholder="พิมพ์ @ แล้วตามด้วยชื่อบอท เช่น @มาเฟีย หรือกด @ เพื่อดูทั้งหมด">
         <div class="mention-box" id="mentionBox"></div>
@@ -808,8 +831,19 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
       <div class="chat-box">
         <div class="chat-stream" id="chatStream"></div>
+
+        <div class="chat-quota-bar">
+          <div>
+            <input type="file" id="chatImgInput" accept="image/png,image/jpeg,image/webp,image/*" multiple hidden>
+            <button type="button" class="btn-upload-img" id="pickChatImgBtn">🖼️ แนบรูปปัญหา (สูงสุด 3 รูป)</button>
+            <span class="img-hint" id="chatImgCount" style="margin-left:6px">0/3 รูป</span>
+          </div>
+          <span class="quota-pill" id="chatQuotaBadge">ส่งข้อความได้ 3/3 ครั้งต่อรอบ</span>
+        </div>
+        <div class="img-preview-grid" id="chatImgPreview"></div>
+
         <div class="composer">
-          <textarea id="msgInput" maxlength="1500" placeholder="พิมพ์รายละเอียดปัญหาหรือคำถามถึงนายโถง…"></textarea>
+          <textarea id="msgInput" maxlength="1500" placeholder="พิมพ์รายละเอียดปัญหาหรือคำถามถึงนายโถง (ส่งได้ 3 ครั้งต่อรอบ)…"></textarea>
           <button type="button" id="sendMsgBtn">ส่งข้อความ</button>
         </div>
         <div class="alert-err" id="chatErr"></div>
@@ -822,10 +856,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
       <h2>แดชบอร์ดแอดมิน · นายโถง</h2>
       <button type="button" class="btn-ghost" id="refreshAdminBtn">↻ รีเฟรชรายการ</button>
     </div>
-    <p class="lead">ดูรายงานความไม่สบายใจ สุ่มหรือค้นหารายชื่อโปรไฟล์ผู้สมัคร ทักหาคนนั้นทันที และสร้าง/ยิงลิงก์แจ้งเตือนไปยังช่องทางที่เขาล็อกอินมา</p>
+    <p class="lead">คนที่รอคำตอบจะเด้งขึ้นมาอยู่บนสุดเรียงตามคิว (ทักก่อนได้ตอบก่อน) เมื่อตอบแล้วจะย้ายลงแถวล่างสุดครับ</p>
 
     <div class="admin-section-title">🚨 แจ้งเตือนความไม่สบายใจจากคอมเมนต์</div>
     <div id="adminDiscomfortList">กำลังโหลดรายงานความไม่สบายใจ…</div>
+
+    <div class="admin-section-title">💬 คิวแชทแจ้งปัญหาผู้เล่น (รอคำตอบอยู่บนสุดเรียงตามคิว)</div>
+    <div id="adminThreads">กำลังโหลดข้อมูล…</div>
 
     <div class="admin-section-title">
       <span>🎲 รายชื่อโปรไฟล์คนสมัครทั้งหมด (<span id="profileCountLabel">0</span>)</span>
@@ -836,20 +873,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
     </div>
     <div id="adminRandomPickBox"></div>
     <div class="profile-grid" id="adminProfilesGrid">กำลังโหลดรายชื่อโปรไฟล์…</div>
-
-    <div class="admin-section-title">💬 กล่องแชทผู้เล่น</div>
-    <div id="adminThreads">กำลังโหลดข้อมูล…</div>
-
-    <div class="admin-section-title">🔗 ประวัติการยิงลิงก์แจ้งเตือนล่าสุด</div>
-    <div id="adminAlertLogs">กำลังโหลดประวัติการแจ้งเตือน…</div>
   </section>
 
   <section class="screen" id="s-admin-room">
     <div class="topbar">
-      <button type="button" class="btn-ghost" id="backAdminBtn">← กลับหน้ารวมผู้เล่น</button>
+      <button type="button" class="btn-ghost" id="backAdminBtn">← กลับหน้ารวมคิวผู้เล่น</button>
       <strong id="adminPlayerTitle"></strong>
     </div>
-    <div class="chat-box" style="height:calc(100vh - 190px)">
+    <div class="chat-box" style="height:calc(100vh - 180px)">
       <div class="chat-stream" id="adminMsgList"></div>
       <div style="font-size:.82rem;color:var(--muted);margin-top:8px" id="adminTargetNote">แตะที่ข้อความของผู้เล่นเพื่อเลือกข้อที่ต้องการตอบกลับ</div>
       <div class="composer">
@@ -888,15 +919,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#fff;box-shado
 
 <div class="lightbox-modal" id="imgLightbox">
   <button type="button" class="lightbox-close" id="closeLightboxBtn" title="ปิด">✕</button>
-  <img id="lightboxImg" src="" alt="รูปภาพรีวิว">
+  <img id="lightboxImg" src="" alt="รูปภาพ">
 </div>
 
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKE8RgxYgIsusSlx1XHw_Hf8SdHuRCta53LVcX6nVOIU_c-3TuAEr2F4lTj4C6CYkpBQ/exec';
+const ADMIN_DASHBOARD_URL = 'https://nai-thonk.github.io/-/?admin=naithong1234';
 
 const GUIDE_MESSAGE = 'สวัสดีครับ คุณกำลังเข้าสู่การคุยเนื้อหาแชร์ความคิดเห็น การถามระบบบอทที่รู้สึกว่ายังไม่เคลียร์ไม่เข้าใจ บอทมีปัญหา เมื่อทราบดังนี้แล้ว คุณกดเข้าไปที่แอปที่คุณเจอบอทแล้วพบปัญหาหรือคำถามได้เลย';
-const AUTO_MSG_1 = 'สวัสดีครับ ผมนายโถง คุณมีตรงไหนสงสัยบอทตัวนี้ตรงไหนหรือตัวนี้มีปัญหาอะไร สามารถพิมพ์มาได้เลยนะครับ';
-const AUTO_MSG_2 = 'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่น กรุณารอสักครู่นะครับ ขอให้ไม่ทำการสแปมนะครับ';
+const AUTO_MSG_1 = 'สวัสดีครับ ผมนายโถง คุณมีตรงไหนสงสัยบอทตัวนี้ตรงไหนหรือตัวนี้มีปัญหาอะไร สามารถพิมพ์แจ้งและแนบรูปภาพจุดที่มีปัญหาได้สูงสุด 3 ภาพ (ส่งได้ 3 ครั้งต่อรอบ) เลยนะครับ';
+const AUTO_MSG_2 = 'ผมจะมาอ่านและตอบข้อความของคุณผู้เล่นตามคิวนะครับ เมื่อผมตอบกลับแล้วคุณจะสามารถพิมพ์แจ้งต่อได้อีกครับ';
 
 const FALLBACK_CHARS = {
   'Rubii AI': [{ app: 'Rubii AI', name: 'ตัวละครตัวอย่าง Rubii', genre: 'โรแมนติก', img: '', gif: '', link: '', intro: 'แนะนำตัวละครตัวอย่างใน Rubii AI', loreUrl: '', flag: 'ธงเขียว' }],
@@ -938,7 +970,9 @@ let redFlagApproved = false;
 let pendingRedFlagCallback = null;
 
 let roomsData = {};
+let pendingChatImages = [];
 let pollInterval = null;
+let adminPollInterval = null;
 let lastSentAt = 0;
 
 let allBotsCache = [];
@@ -949,7 +983,6 @@ let reviewsList = [];
 let discomfortReportsList = [];
 let profilesList = [];
 let adminThreadsList = [];
-let alertLogsList = [];
 let randomPickedProfile = null;
 let mentionMatches = [];
 let mentionActiveIdx = 0;
@@ -964,6 +997,10 @@ function showScreen(id) {
   if (id !== 's-chat' && pollInterval) {
     clearInterval(pollInterval);
     pollInterval = null;
+  }
+  if (id !== 's-admin' && adminPollInterval) {
+    clearInterval(adminPollInterval);
+    adminPollInterval = null;
   }
 }
 
@@ -1069,18 +1106,12 @@ function addDeletedReviewId(id) {
   store.set(DELETED_REVIEWS_KEY, JSON.stringify(Array.from(set).slice(-300)));
 }
 
-function initIncomingAlertBanner() {
-  const params = new URLSearchParams(location.search);
-  const alertMsg = params.get('alertMsg');
-  const alertAcc = params.get('alertAcc');
-  if (alertMsg || alertAcc) {
-    $('#incomingAlertBanner').classList.add('show');
-    $('#incomingAlertText').textContent = alertMsg
-      ? decodeURIComponent(alertMsg)
-      : `บัญชี ${alertAcc} มีการแจ้งเตือนจากนายโถง กรุณาตรวจสอบข้อความและมารยาทการใช้งานครับ`;
-  }
-  $('#dismissAlertBannerBtn').onclick = () => $('#incomingAlertBanner').classList.remove('show');
+function showTopAlertBanner(title, text) {
+  $('#incomingAlertTitle').textContent = title;
+  $('#incomingAlertText').textContent = text;
+  $('#incomingAlertBanner').classList.add('show');
 }
+$('#dismissAlertBannerBtn').onclick = () => $('#incomingAlertBanner').classList.remove('show');
 
 function compressImageFile(file, maxDim = 640, quality = 0.72) {
   return new Promise((resolve, reject) => {
@@ -1875,7 +1906,7 @@ async function submitDiscomfortReport(rev, commentObj, reason, detail, statusEl)
 
   try {
     await apiPost(reportPayload);
-    alert('ส่งแจ้งเตือนความไม่สบายใจไปยังหน้าแอดมินเรียบร้อยแล้วครับ');
+    alert(`ส่งแจ้งเตือนความไม่สบายใจไปยังหน้าแอดมิน (${ADMIN_DASHBOARD_URL}) เรียบร้อยแล้วครับ`);
   } catch (e) {
     alert('ส่งรายงานไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ');
   }
@@ -2409,6 +2440,71 @@ function loadLocalRooms() {
 }
 function saveLocalRooms() { store.set(storageKey(), JSON.stringify(roomsData)); }
 
+function renderChatImgPreview() {
+  const box = $('#chatImgPreview');
+  const hint = $('#chatImgCount');
+  box.innerHTML = '';
+  hint.textContent = `${pendingChatImages.length}/3 รูป`;
+
+  pendingChatImages.forEach((src, idx) => {
+    const thumb = document.createElement('div');
+    thumb.className = 'img-thumb';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'รูปภาพปัญหา';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.textContent = '✕';
+    delBtn.onclick = () => {
+      pendingChatImages.splice(idx, 1);
+      renderChatImgPreview();
+    };
+    thumb.append(img, delBtn);
+    box.append(thumb);
+  });
+}
+
+$('#pickChatImgBtn').onclick = () => $('#chatImgInput').click();
+$('#chatImgInput').addEventListener('change', async e => {
+  const err = $('#chatErr');
+  err.textContent = '';
+  if (pendingChatImages.length >= 3) {
+    err.textContent = 'แนบรูปภาพแจ้งปัญหาได้สูงสุด 3 รูปต่อข้อความครับ';
+    e.target.value = '';
+    return;
+  }
+  $('#pickChatImgBtn').textContent = '⏳ กำลังประมวลผลรูป…';
+  pendingChatImages = await processSelectedFiles(e.target.files, pendingChatImages, 3);
+  $('#pickChatImgBtn').textContent = '🖼️ แนบรูปปัญหา (สูงสุด 3 รูป)';
+  e.target.value = '';
+  renderChatImgPreview();
+});
+
+function getUnansweredCountInRoom(rm) {
+  if (!rm || !Array.isArray(rm.items)) return 0;
+  return rm.items.filter(m => !m.a || !String(m.a).trim()).length;
+}
+
+function updateChatQuotaUI() {
+  const key = roomKey(activeApp, activeChar);
+  const rm = roomsData[key] || { items: [] };
+  const waitingCount = getUnansweredCountInRoom(rm);
+  const remaining = Math.max(0, 3 - waitingCount);
+  const badge = $('#chatQuotaBadge');
+  const btn = $('#sendMsgBtn');
+  const inp = $('#msgInput');
+
+  badge.textContent = remaining > 0
+    ? `ส่งข้อความได้ ${remaining}/3 ครั้งต่อรอบ`
+    : 'ครบ 3 ครั้งต่อรอบแล้ว · รอนายโถงตอบกลับก่อนนะครับ';
+
+  btn.disabled = remaining === 0;
+  inp.disabled = remaining === 0;
+  inp.placeholder = remaining > 0
+    ? `พิมพ์รายละเอียดปัญหาหรือคำถามถึงนายโถง (เหลือ ${remaining} ครั้งในรอบนี้)…`
+    : 'คุณส่งครบ 3 ครั้งในรอบนี้แล้ว กรุณารอนายโถงตอบกลับก่อนจึงจะส่งเพิ่มได้ครับ';
+}
+
 async function openChatRoom(app, charName, gifUrl = '') {
   activeApp = app || 'ทั่วไป';
   activeChar = charName || 'แจ้งปัญหาทั่วไป';
@@ -2421,10 +2517,13 @@ async function openChatRoom(app, charName, gifUrl = '') {
     saveLocalRooms();
   }
 
+  pendingChatImages = [];
+  renderChatImgPreview();
   $('#chatHeaderTitle').textContent = `นายโถง · ${activeApp} (${activeChar})`;
   showScreen('s-chat');
   renderRoomTabs();
   renderChatStream();
+  updateChatQuotaUI();
 
   await syncMessagesFromSheet();
   if (pollInterval) clearInterval(pollInterval);
@@ -2465,7 +2564,26 @@ function renderChatStream() {
   rm.items.forEach(m => {
     const qEl = document.createElement('div');
     qEl.className = 'bubble player';
-    qEl.textContent = m.q;
+    if (m.q) {
+      const txtDiv = document.createElement('div');
+      txtDiv.textContent = m.q;
+      qEl.append(txtDiv);
+    }
+
+    const imgs = parseImagesField(m.images);
+    if (imgs.length) {
+      const gal = document.createElement('div');
+      gal.className = 'chat-msg-imgs';
+      imgs.forEach(src => {
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = 'รูปภาพปัญหา';
+        im.onclick = () => openLightbox(src);
+        gal.append(im);
+      });
+      qEl.append(gal);
+    }
+
     const qMeta = document.createElement('small');
     qMeta.textContent = `${formatThai(m.qAt)} · ${m.status || 'ส่งแล้ว'}`;
     qEl.append(qMeta);
@@ -2483,6 +2601,7 @@ function renderChatStream() {
   });
 
   stream.scrollTop = stream.scrollHeight;
+  updateChatQuotaUI();
 }
 
 $('#sendMsgBtn').onclick = sendPlayerMessage;
@@ -2496,18 +2615,42 @@ async function sendPlayerMessage() {
   const text = input.value.trim();
   err.textContent = '';
 
-  if (!text || !currentUser) return;
-  if (Date.now() - lastSentAt < 4000) {
-    err.textContent = 'กรุณารอสักครู่ก่อนส่งข้อความถัดไปเพื่อป้องกันการสแปมนะครับ';
+  if (!currentUser) return;
+  if (!text && !pendingChatImages.length) {
+    err.textContent = 'กรุณาพิมพ์ข้อความหรือแนบรูปภาพปัญหาก่อนส่งครับ';
+    return;
+  }
+
+  const key = roomKey(activeApp, activeChar);
+  const waitingCount = getUnansweredCountInRoom(roomsData[key]);
+  if (waitingCount >= 3) {
+    err.textContent = 'คุณแจ้งปัญหาครบ 3 ครั้งในรอบนี้แล้ว กรุณารอนายโถงตอบกลับก่อนจึงจะส่งเพิ่มได้ครับ';
+    updateChatQuotaUI();
+    return;
+  }
+
+  if (Date.now() - lastSentAt < 2500) {
+    err.textContent = 'กรุณารอสักครู่ก่อนส่งข้อความถัดไปนะครับ';
     return;
   }
 
   lastSentAt = Date.now();
   input.value = '';
+  const imgsToSend = [...pendingChatImages];
+  pendingChatImages = [];
+  renderChatImgPreview();
+
   const msgId = 'M-' + lastSentAt + '-' + Math.random().toString(36).slice(2, 6);
-  const key = roomKey(activeApp, activeChar);
   const currentGif = (roomsData[key] && roomsData[key].gif) || '';
-  const item = { msgId, q: text, qAt: lastSentAt, a: '', aAt: 0, status: 'กำลังส่ง…' };
+  const item = {
+    msgId,
+    q: text,
+    images: imgsToSend,
+    qAt: lastSentAt,
+    a: '',
+    aAt: 0,
+    status: 'กำลังส่ง…'
+  };
   roomsData[key].items.push(item);
   saveLocalRooms();
   renderRoomTabs();
@@ -2522,9 +2665,10 @@ async function sendPlayerMessage() {
       app: activeApp,
       character: activeChar,
       gif: currentGif,
-      text
+      text,
+      images: JSON.stringify(imgsToSend)
     });
-    item.status = 'ส่งถึงนายโถงแล้ว';
+    item.status = 'ส่งถึงนายโถงแล้ว (อยู่ในคิวรอตอบ)';
     saveLocalRooms();
     renderChatStream();
   } catch (e) {
@@ -2554,17 +2698,24 @@ async function syncMessagesFromSheet() {
         roomsData[k].items.push({
           msgId: srv.msgId,
           q: srv.q,
+          images: parseImagesField(srv.images),
           qAt: srv.qAt || Date.now(),
           a: srv.a || '',
           aAt: srv.aAt || 0,
           status: srv.a ? 'นายโถงตอบกลับแล้ว' : 'ส่งถึงนายโถงแล้ว'
         });
         updated = true;
-      } else if (srv.a && local.a !== srv.a) {
-        local.a = srv.a;
-        local.aAt = srv.aAt || Date.now();
-        local.status = 'นายโถงตอบกลับแล้ว';
-        updated = true;
+      } else {
+        if ((!local.images || !local.images.length) && srv.images) {
+          const parsed = parseImagesField(srv.images);
+          if (parsed.length) { local.images = parsed; updated = true; }
+        }
+        if (srv.a && local.a !== srv.a) {
+          local.a = srv.a;
+          local.aAt = srv.aAt || Date.now();
+          local.status = 'นายโถงตอบกลับแล้ว';
+          updated = true;
+        }
       }
     });
 
@@ -2597,47 +2748,6 @@ function findProfileByAccount(accId, authorName) {
     platform: '-',
     contact: '-'
   };
-}
-
-function buildUserAlertUrl(prof, customNote = '') {
-  const baseUrl = location.origin + location.pathname;
-  const note = customNote || 'มีการแจ้งเตือนจากนายโถง กรุณาตรวจสอบข้อความและมารยาทในกระดานครับ';
-  const params = new URLSearchParams();
-  if (prof && prof.accId) params.set('alertAcc', prof.accId);
-  params.set('alertMsg', note);
-  return `${baseUrl}?${params.toString()}`;
-}
-
-async function triggerAlertLinkToUser(prof, customNote = '') {
-  const defaultNote = customNote || `แจ้งเตือนถึง ${prof.nick || 'ผู้เล่น'} กรุณาตรวจสอบข้อความและพฤติกรรมการใช้งานในกระดานด้วยครับ`;
-  const note = prompt('ข้อความแจ้งเตือนที่จะแนบไปกับลิงก์:', defaultNote);
-  if (note === null) return;
-  const finalNote = note.trim() || defaultNote;
-  const alertUrl = buildUserAlertUrl(prof, finalNote);
-
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(alertUrl);
-    }
-  } catch (e) {}
-
-  await apiPost({
-    type: 'send_alert_link',
-    key: adminKey,
-    targetAccId: prof.accId || '',
-    targetNick: prof.nick || 'ผู้เล่น',
-    targetPlatform: prof.platform || '-',
-    targetContact: prof.contact || '-',
-    note: finalNote
-  });
-
-  alert(
-    `สร้างลิงก์แจ้งเตือนและคัดลอกลงคลิปบอร์ดแล้วครับ!\n\n` +
-    `โปรไฟล์: ${prof.nick} (${prof.platform}: ${prof.contact})\n` +
-    `ลิงก์: ${alertUrl}\n` +
-    `(*หากผู้เล่นล็อกอินด้วยอีเมล ระบบส่งเมลแจ้งเตือนตรงไปให้แล้วด้วยครับ)`
-  );
-  setTimeout(loadAdminThreads, 900);
 }
 
 function openAdminDmForUser(prof, presetContext = '') {
@@ -2699,16 +2809,7 @@ function renderDiscomfortReports() {
     dmBtn.textContent = `💬 ทักหา ${targetProf.nick} ทันที`;
     dmBtn.onclick = () => openAdminDmForUser(targetProf, `แจ้งเตือนเรื่องคอมเมนต์: "${rp.commentText || ''}"`);
 
-    const pingBtn = document.createElement('button');
-    pingBtn.type = 'button';
-    pingBtn.className = 'btn-ping-link';
-    pingBtn.textContent = '🔗 ยิงลิงก์แจ้งเตือนไปที่คนนี้';
-    pingBtn.onclick = () => triggerAlertLinkToUser(
-      targetProf,
-      `มีรายงานความไม่สบายใจเกี่ยวกับคอมเมนต์ "${rp.commentText || ''}" กรุณาตรวจสอบมารยาทและข้อความจากนายโถงครับ`
-    );
-
-    actRow.append(dmBtn, pingBtn);
+    actRow.append(dmBtn);
     el.append(actRow);
     rBox.append(el);
   });
@@ -2755,13 +2856,7 @@ function renderProfilesSection() {
     dmBtn.textContent = '💬 ทักหาคนนี้';
     dmBtn.onclick = () => openAdminDmForUser(prof);
 
-    const pingBtn = document.createElement('button');
-    pingBtn.type = 'button';
-    pingBtn.className = 'btn-ping-link';
-    pingBtn.textContent = '🔗 ยิงลิงก์แจ้งเตือน';
-    pingBtn.onclick = () => triggerAlertLinkToUser(prof);
-
-    row.append(dmBtn, pingBtn);
+    row.append(dmBtn);
     card.append(row);
     grid.append(card);
   });
@@ -2791,13 +2886,7 @@ function renderRandomPickBox() {
   dmBtn.textContent = '💬 ทักหาโปรไฟล์ที่สุ่มได้ทันที';
   dmBtn.onclick = () => openAdminDmForUser(p);
 
-  const pingBtn = document.createElement('button');
-  pingBtn.type = 'button';
-  pingBtn.className = 'btn-ping-link';
-  pingBtn.textContent = '🔗 ยิงลิงก์แจ้งเตือนไปที่โปรไฟล์นี้';
-  pingBtn.onclick = () => triggerAlertLinkToUser(p);
-
-  act.append(dmBtn, pingBtn);
+  act.append(dmBtn);
 }
 
 $('#randomProfileBtn').onclick = () => {
@@ -2812,51 +2901,91 @@ $('#randomProfileBtn').onclick = () => {
 };
 $('#profileSearchInput').addEventListener('input', renderProfilesSection);
 
-function renderAlertLogsSection() {
-  const box = $('#adminAlertLogs');
-  if (!alertLogsList.length) {
-    box.innerHTML = '<p class="lead">ยังไม่มีประวัติการยิงลิงก์แจ้งเตือนครับ</p>';
-    return;
-  }
-  box.innerHTML = '';
-  alertLogsList.slice(0, 15).forEach(al => {
-    const el = document.createElement('div');
-    el.className = 'q-item';
-    el.style.marginBottom = '10px';
-    el.innerHTML = `
-      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <strong>ถึง: ${escapeHtml(al.targetNick || 'ผู้เล่น')} (${escapeHtml(al.targetPlatform || '-')}: ${escapeHtml(al.targetContact || '-')})</strong>
-        <span style="font-size:.76rem;color:var(--muted)">${formatThai(al.sentAt)} ${al.mailSent ? '· ส่งเมลแล้ว' : ''}</span>
-      </div>
-      <div style="font-size:.84rem;margin-top:5px">ข้อความ: ${escapeHtml(al.note || '')}</div>
-      <div style="font-size:.78rem;color:#ffb8bc;margin-top:4px;word-break:break-all">ลิงก์: ${escapeHtml(al.alertUrl || '')}</div>
-    `;
-    box.append(el);
+function sortAdminThreadsQueue(list) {
+  return [...list].sort((a, b) => {
+    const aWait = (a.unread || 0) > 0 ? 1 : 0;
+    const bWait = (b.unread || 0) > 0 ? 1 : 0;
+    if (aWait !== bWait) return bWait - aWait;
+    if (aWait === 1) {
+      const aFirst = a.earliestUnreadAt || (a.msgs.find(m => !m.a) || {}).sentAt || 0;
+      const bFirst = b.earliestUnreadAt || (b.msgs.find(m => !m.a) || {}).sentAt || 0;
+      return aFirst - bFirst;
+    }
+    const aLast = a.lastActivityAt || (a.msgs[a.msgs.length - 1] || {}).sentAt || 0;
+    const bLast = b.lastActivityAt || (b.msgs[b.msgs.length - 1] || {}).sentAt || 0;
+    return bLast - aLast;
   });
 }
 
-async function loadAdminThreads() {
-  showScreen('s-admin');
+function renderAdminThreadsList() {
   const box = $('#adminThreads');
-  box.innerHTML = 'กำลังโหลดข้อความของผู้เล่น…';
-  $('#adminDiscomfortList').innerHTML = 'กำลังโหลดรายงานความไม่สบายใจ…';
-  $('#adminProfilesGrid').innerHTML = 'กำลังโหลดรายชื่อโปรไฟล์…';
+  const sorted = sortAdminThreadsQueue(adminThreadsList);
+  adminThreadsList = sorted;
+
+  const waitingThreads = sorted.filter(t => (t.unread || 0) > 0);
+  if (waitingThreads.length > 0) {
+    const names = waitingThreads.map(t => t.nick).join(', ');
+    showTopAlertBanner(
+      `🔔 มี ${waitingThreads.length} คิวรอคำตอบอยู่ด้านบนสุด!`,
+      `คิวถัดไป: ${names} (กดที่การ์ดด้านล่างเพื่อตอบกลับตามคิวได้เลยครับ)`
+    );
+  } else {
+    $('#incomingAlertBanner').classList.remove('show');
+  }
+
+  if (!sorted.length) {
+    box.innerHTML = '<p class="lead">ยังไม่มีข้อความแจ้งเข้ามาในระบบครับ</p>';
+    return;
+  }
+
+  box.innerHTML = '';
+  let queueNum = 0;
+  sorted.forEach(th => {
+    const isWaiting = (th.unread || 0) > 0;
+    if (isWaiting) queueNum += 1;
+
+    const targetPreview = isWaiting
+      ? (th.msgs.find(m => !m.a) || th.msgs[th.msgs.length - 1])
+      : th.msgs[th.msgs.length - 1];
+
+    const imgCount = parseImagesField(targetPreview.images).length;
+    const card = document.createElement('div');
+    card.className = 'admin-card ' + (isWaiting ? 'waiting' : 'done');
+    card.innerHTML = `
+      <div>
+        ${isWaiting ? `<span class="badge-queue">คิวที่ #${queueNum}</span>` : ''}
+        <strong>${escapeHtml(th.nick)}</strong> <span style="opacity:.7;font-size:.85rem">(${escapeHtml(th.platform)}: ${escapeHtml(th.contact)})</span>
+        <div style="font-size:.9rem;margin-top:6px">[${escapeHtml(targetPreview.app)} · ${escapeHtml(targetPreview.char)}] ${escapeHtml(targetPreview.q || '(แนบรูปภาพ)')} ${imgCount ? `🖼️(${imgCount} รูป)` : ''}</div>
+        <small style="opacity:.68">ทั้งหมด ${th.msgs.length} ข้อความ · ${isWaiting ? 'ทักมาเมื่อ ' + formatThai(targetPreview.sentAt) : 'อัปเดตล่าสุด ' + formatThai(targetPreview.replyAt || targetPreview.sentAt)}</small>
+      </div>
+      ${isWaiting ? `<span class="badge-wait">รอตอบ ${th.unread}</span>` : '<span style="opacity:.55;font-size:.82rem">✓ ตอบครบแล้ว</span>'}
+    `;
+    card.onclick = () => openAdminThread(th);
+    box.append(card);
+  });
+}
+
+async function loadAdminThreads(silent = false) {
+  if (!silent) {
+    showScreen('s-admin');
+    $('#adminThreads').innerHTML = 'กำลังโหลดข้อความของผู้เล่น…';
+    $('#adminDiscomfortList').innerHTML = 'กำลังโหลดรายงานความไม่สบายใจ…';
+    $('#adminProfilesGrid').innerHTML = 'กำลังโหลดรายชื่อโปรไฟล์…';
+  }
 
   try {
     const res = await fetch(`${SCRIPT_URL}?action=admin_list&key=${encodeURIComponent(adminKey)}&t=${Date.now()}`);
     const data = await res.json();
     if (!data.ok) {
-      box.innerHTML = `<p class="alert-err">${data.error || 'ไม่มีสิทธิ์เข้าถึง'}</p>`;
+      $('#adminThreads').innerHTML = `<p class="alert-err">${data.error || 'ไม่มีสิทธิ์เข้าถึง'}</p>`;
       $('#adminDiscomfortList').innerHTML = '';
       $('#adminProfilesGrid').innerHTML = '';
       return;
     }
 
     profilesList = Array.isArray(data.profiles) ? data.profiles : [];
-    alertLogsList = Array.isArray(data.alertLogs) ? data.alertLogs : [];
     renderProfilesSection();
     renderRandomPickBox();
-    renderAlertLogsSection();
 
     discomfortReportsList = Array.isArray(data.discomfortReports)
       ? data.discomfortReports
@@ -2864,28 +2993,18 @@ async function loadAdminThreads() {
     renderDiscomfortReports();
 
     adminThreadsList = Array.isArray(data.threads) ? data.threads : [];
-    if (!adminThreadsList.length) {
-      box.innerHTML = '<p class="lead">ยังไม่มีข้อความแจ้งเข้ามาในระบบครับ</p>';
-      return;
+    renderAdminThreadsList();
+
+    if ($('#s-admin').classList.contains('on')) {
+      if (adminPollInterval) clearInterval(adminPollInterval);
+      adminPollInterval = setInterval(() => {
+        if ($('#s-admin').classList.contains('on')) loadAdminThreads(true);
+      }, 6000);
     }
-    box.innerHTML = '';
-    adminThreadsList.forEach(th => {
-      const last = th.msgs[th.msgs.length - 1];
-      const card = document.createElement('div');
-      card.className = 'admin-card';
-      card.innerHTML = `
-        <div>
-          <strong>${escapeHtml(th.nick)}</strong> <span style="opacity:.7;font-size:.85rem">(${escapeHtml(th.platform)}: ${escapeHtml(th.contact)})</span>
-          <div style="font-size:.9rem;margin-top:5px">[${escapeHtml(last.app)} · ${escapeHtml(last.char)}] ${escapeHtml(last.q)}</div>
-          <small style="opacity:.65">ทั้งหมด ${th.msgs.length} ข้อความ · ล่าสุด ${formatThai(last.sentAt)}</small>
-        </div>
-        ${th.unread ? `<span class="badge-wait">รอตอบ ${th.unread}</span>` : '<span style="opacity:.5;font-size:.82rem">ตอบครบแล้ว</span>'}
-      `;
-      card.onclick = () => openAdminThread(th);
-      box.append(card);
-    });
   } catch (e) {
-    box.innerHTML = '<p class="alert-err">โหลดข้อมูลไม่สำเร็จ ตรวจสอบการ Deploy ของ Apps Script</p>';
+    if (!silent) {
+      $('#adminThreads').innerHTML = '<p class="alert-err">โหลดข้อมูลไม่สำเร็จ ตรวจสอบการ Deploy ของ Apps Script</p>';
+    }
   }
 }
 
@@ -2911,12 +3030,29 @@ function renderAdminThread() {
 
   currentThread.msgs.forEach((m, idx) => {
     const wrap = document.createElement('div');
-    wrap.className = 'q-item' + (pickedMsg && pickedMsg.row === m.row ? ' picked' : '');
+    wrap.className = 'q-item' + (pickedMsg && pickedMsg.row === m.row && pickedMsg.msgId === m.msgId ? ' picked' : '');
     wrap.onclick = () => { pickedMsg = m; renderAdminThread(); };
 
     const q = document.createElement('div');
     q.className = 'bubble creator';
-    q.textContent = `#${idx + 1} [${m.app} · ${m.char}]\n${m.q}`;
+    const qTxt = document.createElement('div');
+    qTxt.textContent = `#${idx + 1} [${m.app} · ${m.char}]\n${m.q || '(แนบรูปภาพ)'}`;
+    q.append(qTxt);
+
+    const imgs = parseImagesField(m.images);
+    if (imgs.length) {
+      const gal = document.createElement('div');
+      gal.className = 'chat-msg-imgs';
+      imgs.forEach(src => {
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = 'รูปภาพจากผู้เล่น';
+        im.onclick = ev => { ev.stopPropagation(); openLightbox(src); };
+        gal.append(im);
+      });
+      q.append(gal);
+    }
+
     const qSm = document.createElement('small');
     qSm.textContent = `ส่งเมื่อ ${formatThai(m.sentAt)} (แตะเพื่อเลือกตอบข้อนี้)`;
     q.append(qSm);
@@ -2936,10 +3072,17 @@ function renderAdminThread() {
 
   if (pickedMsg) {
     const num = currentThread.msgs.indexOf(pickedMsg) + 1;
-    $('#adminTargetNote').textContent = `กำลังเลือกตอบข้อที่ #${num} (${pickedMsg.app} · ${pickedMsg.char})`;
+    $('#adminTargetNote').textContent = `กำลังเลือกตอบข้อที่ #${num} (${pickedMsg.app} · ${pickedMsg.char}) — พิมพ์ตอบซ้ำได้ตลอดครับ`;
   }
   list.scrollTop = list.scrollHeight;
 }
+
+$('#adminReplyInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    $('#adminReplyBtn').click();
+  }
+});
 
 $('#adminReplyBtn').onclick = async () => {
   const input = $('#adminReplyInput');
@@ -2947,12 +3090,19 @@ $('#adminReplyBtn').onclick = async () => {
   if (!reply || !currentThread) return;
 
   input.value = '';
-  if (pickedMsg) {
-    pickedMsg.a = reply;
+  if (pickedMsg && pickedMsg.row) {
+    const wasUnanswered = !pickedMsg.a;
+    pickedMsg.a = pickedMsg.a ? `${pickedMsg.a}\n\n[นายโถงตอบเพิ่มเติม]: ${reply}` : reply;
     pickedMsg.replyAt = Date.now();
+    if (wasUnanswered && currentThread.unread > 0) {
+      currentThread.unread -= 1;
+    }
+    currentThread.lastActivityAt = Date.now();
+
     const targetRow = pickedMsg.row;
-    const next = currentThread.msgs.find(m => !m.a);
-    if (next) pickedMsg = next;
+    const nextUnanswered = currentThread.msgs.find(m => !m.a);
+    if (nextUnanswered) pickedMsg = nextUnanswered;
+
     renderAdminThread();
     await apiPost({
       type: 'admin_reply',
@@ -2965,21 +3115,26 @@ $('#adminReplyBtn').onclick = async () => {
     });
   } else {
     const newMsgId = 'ADM-' + Date.now();
-    currentThread.msgs.push({
+    const newItem = {
       row: 0,
       msgId: newMsgId,
       app: 'ทั่วไป',
-      char: 'แจ้งเตือนจากนายโถง',
-      q: '(แอดมินเริ่มทักก่อน)',
+      char: 'ข้อความจากนายโถง',
+      q: '(นายโถงทักหาคุณ)',
+      images: '[]',
       a: reply,
       replyAt: Date.now(),
       sentAt: Date.now()
-    });
+    };
+    currentThread.msgs.push(newItem);
+    currentThread.lastActivityAt = Date.now();
+    pickedMsg = newItem;
     renderAdminThread();
     await apiPost({
       type: 'admin_reply',
       key: adminKey,
       row: 0,
+      msgId: newMsgId,
       reply,
       targetAccId: currentThread.accId || '',
       targetNick: currentThread.nick || 'ผู้เล่น',
@@ -2988,13 +3143,11 @@ $('#adminReplyBtn').onclick = async () => {
   }
 };
 
-$('#refreshAdminBtn').onclick = loadAdminThreads;
-$('#backAdminBtn').onclick = loadAdminThreads;
-
-initIncomingAlertBanner();
+$('#refreshAdminBtn').onclick = () => loadAdminThreads(false);
+$('#backAdminBtn').onclick = () => loadAdminThreads(false);
 
 if (adminKey) {
-  loadAdminThreads();
+  loadAdminThreads(false);
 } else {
   try {
     const saved = JSON.parse(store.get('nt_v2_user') || 'null');
